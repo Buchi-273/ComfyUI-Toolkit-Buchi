@@ -58,7 +58,8 @@ function showInfoModal(node) {
       <div>${mod.tip}</div>
     </div>
     <div style="background:#252a34;border-radius:6px;padding:10px 12px;margin-bottom:10px;">
-      <div style="font-weight:600;margin-bottom:4px;color:#fff;">官方地址</div>
+      <div style="font-weight:600;margin-bottom:4px;color:#fff;">官方地址与更新渠道</div>
+      <div style="margin-bottom:4px;color:#f5c542;">🔒 插件更新关注抖音：<b>66953312173</b></div>
       <div><a href="${REPO_URL}" target="_blank" rel="noopener" style="color:#6cb6ff;text-decoration:none;word-break:break-all;">${REPO_URL}</a></div>
       <div style="margin-top:4px;"><a href="${DOC_ATTR_URL}" target="_blank" rel="noopener" style="color:#6cb6ff;text-decoration:none;font-size:12px;">第三方素材库溯源与下载地址 →</a></div>
     </div>
@@ -121,3 +122,4 @@ app.registerExtension({
     };
   },
 });
+
