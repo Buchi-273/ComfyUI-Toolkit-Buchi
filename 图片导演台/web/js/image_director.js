@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Image Director-Buchi · 节点前端
  * =================================
  *
@@ -36,7 +36,7 @@ const UI_BASE = (() => {
   const p = u.pathname.replace(/\/extensions\/[^/]+\/js\/[^/]*$/, "/buchi_director/ui/");
   return new URL(p === u.pathname ? "../ui/" : p, u.origin);
 })();
-const WATERMARK = "🔒 插件更新关注抖音66953312173";
+const WATERMARK = "🔒 插件更新关注抖音66953312173\nGitHub: https://github.com/Buchi-273/ComfyUI-Toolkit-Buchi";
 
 /* ── 面板尺寸的三个数（2026-10-11 修「拉不动 + 蓝框超框」时定的） ──
  *
@@ -2672,3 +2672,4 @@ try {
     poseJson: (node) => String(getVal(node, "pose_json", "") || ""),
   };
 } catch (e) { /* 暴露失败不影响主流程 */ }
+

@@ -1,4 +1,4 @@
-// -*- coding: utf-8 -*-
+﻿// -*- coding: utf-8 -*-
 // BUCHI Skill Director 前端：节点扩展 + 管理控制台（深色主题）
 // 原则：所有数据来自真实接口，无演示数据；失败显示真实错误。
 import { app } from "../../scripts/app.js";
@@ -1183,7 +1183,7 @@ function applyModeUI(node) {
 // ---------- 节点水印（与其它 Buchi 插件同一套规矩：选中才显示，权威副本在后端） ----------
 // 用户 2026-10-08 定的规矩：点这个节点 → 节点最下方显示水印；点以外任何地方 → 消失。
 const WM = {
-    text: "🔒 插件更新关注抖音66953312173",  // 兜底文案（🔒 由文案自带）
+    text: "🔒 插件更新关注抖音66953312173\nGitHub: https://github.com/Buchi-273/ComfyUI-Toolkit-Buchi",  // 兜底文案（🔒 由文案自带）
     expect: "0x90ae33f4",
 };
 function wmDjb2(text) {
@@ -1528,3 +1528,4 @@ function bsdDialog({ mode = "confirm", title = "", placeholder = "", defaultValu
         if (inp) setTimeout(() => { inp.focus(); inp.select(); }, 20);
     });
 }
+

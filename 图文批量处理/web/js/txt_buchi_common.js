@@ -1,4 +1,4 @@
-// txt_buchi_common.js —— batch-Buchi 三个节点共用的前端工具
+﻿// txt_buchi_common.js —— batch-Buchi 三个节点共用的前端工具
 //
 // 内容：
 //   1) 通用的后端接口调用 / 提示条 / 控件隐藏
@@ -5356,9 +5356,9 @@
     // 5. 水印
     // ==================================================================
     // 拉取失败时的兜底显示。注意 🔒 是文案自带的：后端 watermark.py 的
-    // WATERMARK_TEXT 已经是 "🔒 插件更新关注抖音66953312173"，
+    // WATERMARK_TEXT 已经是 "🔒 插件更新关注抖音66953312173\nGitHub: https://github.com/Buchi-273/ComfyUI-Toolkit-Buchi"，
     // 所以前端**不再另外拼一个 🔒**（以前拼了，页面上会显示成"🔒 🔒 …"）。
-    C.watermarkText = "🔒 插件更新关注抖音66953312173";
+    C.watermarkText = "🔒 插件更新关注抖音66953312173\nGitHub: https://github.com/Buchi-273/ComfyUI-Toolkit-Buchi";
 
     // ------------------------------------------------------------------
     // 水印可见性 —— 「只有点这个节点才显示」
@@ -6451,3 +6451,4 @@
     window.TxtBuchiCommon = C;
     console.log("[batch-Buchi] 公共模块已加载");
 })();
+

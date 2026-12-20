@@ -523,7 +523,8 @@ export class BeautifierPanel {
       drawer.appendChild(hdr);
 
       const wmBar = document.createElement("div");
-      wmBar.textContent = "🔒 插件更新关注抖音66953312173";
+      wmBar.style.whiteSpace = "pre-line";
+      wmBar.textContent = "🔒 插件更新关注抖音66953312173\nGitHub: https://github.com/Buchi-273/ComfyUI-Toolkit-Buchi";
       wmBar.style.cssText = [
         "padding:6px 12px", "text-align:center", "font-size:12.5px", "font-weight:600",
         "color:#e5b84b", "background:rgba(255,255,255,0.02)",
@@ -1133,4 +1134,5 @@ export class BeautifierPanel {
   setTimeout(applyOnBoot, 800);
   setTimeout(applyOnBoot, 2000);
 })();
+
 
