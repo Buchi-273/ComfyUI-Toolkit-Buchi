@@ -71,6 +71,16 @@
 | :---: | :---: |
 | <img src="docs/images/01d-workflow-manager.jpg" alt="工作流管理" width="420" /> | <img src="docs/images/01e-plugin-manager.jpg" alt="插件管理" width="420" /> |
 
+#### 展开详情 & 双栏对比视图
+- **图片详情展开**：大图预览、关联工作流 / 大模型 / LoRA 权重、正向提示词与风格词一键复制、完整采样参数。
+<p align="center"><img src="docs/images/01f-image-detail.jpg" alt="图片详情展开" width="840" /></p>
+
+- **LoRA 双栏对比**：C 站原图与本地实测并排对照、触发词一键复制、自动补全与直达 C 站。
+<p align="center"><img src="docs/images/01g-lora-compare.jpg" alt="LoRA 双栏对比" width="840" /></p>
+
+- **模型双栏对比**：并排对比底模架构、量化精度、体积、修改时间与详细介绍，支持 Civitai / 本地补全。
+<p align="center"><img src="docs/images/01h-model-compare.jpg" alt="模型双栏对比" width="840" /></p>
+
 ---
 
 ### 2. 智能模型路由（换模与 LoRA 联动神器）
@@ -213,6 +223,7 @@ git pull
 <div align="center">
   <sub>更多文档：<a href="插件使用说明书.md">插件使用说明书.md</a> · <a href="docs/素材库溯源.md">素材库溯源.md</a> · <a href="manifest.json">manifest.json</a></sub>
 </div>
+
 
 
 
