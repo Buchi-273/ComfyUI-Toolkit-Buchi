@@ -1,21 +1,27 @@
-MIT License
+﻿ComfyUI-Toolkit-Buchi 许可协议（Personal Use / Non-Commercial License）
 
-Copyright (c) 2026 Buchi
+Copyright (c) 2026 Buchi (Buchi-273 / 不吃谢谢)
+All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+本仓库中的原创代码、文档与工作流（不包含任何第三方素材或模型权重）按以下条款授权：
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. 个人免费使用
+   允许普通个人用户免费下载、安装、学习、研究以及在非商业场景下使用本工具箱。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+2. 允许非商业分享与署名要求
+   在明确保留原作者署名（Buchi / 不吃谢谢）与原仓库链接的前提下，允许个人用户在非商业场景下分享推荐本仓库链接。
+
+3. 禁止未授权行为
+   未经作者书面授权，严禁以下行为：
+   - 任何形式的收费倒卖、打包售卖、付费社群独家搬运或作为收费课程/软件的组成部分分发；
+   - 任何直接或间接的商业用途（含商业代工平台/在线收费服务接入）；
+   - 删除、修改或隐瞒原作者署名及本许可声明，或将本项目冒充为本人原创发布。
+
+4. 商业授权
+   如需商业使用或定制合作，请通过 GitHub 仓库 Issue 或作者公开联系方式获取书面授权。
+
+5. 第三方资源
+   本许可不覆盖任何第三方图片、素材库、模型权重或外部组件，第三方资源版权归各自原作者所有，请遵守其原始许可协议。
+
+6. 免责声明
+   本软件按“现状（AS IS）”提供，不作任何明示或暗示的担保。在任何情况下，作者均不对因使用或无法使用本软件而产生的任何直接、间接、附带或后果性损失承担责任。
