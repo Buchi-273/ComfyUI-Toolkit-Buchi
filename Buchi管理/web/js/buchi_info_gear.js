@@ -2,7 +2,6 @@
 import { app } from "../../scripts/app.js";
 
 const REPO_URL = "https://github.com/Buchi-273/ComfyUI-Toolkit-Buchi";
-const DOC_ATTR_URL = `${REPO_URL}/blob/main/docs/%E7%B4%A0%E6%9D%90%E5%BA%93%E6%BA%AF%E6%BA%90.md`;
 
 const MODULE_TIPS = [
   { test: /H3Smart/i, name: "智能模型路由", tip: "一次挂多个模型与 LoRA 并自动带出触发词；配合「智能路由节点」用模型 / LoRA / 提示词三根线统管整条链。" },
@@ -61,7 +60,6 @@ function showInfoModal(node) {
       <div style="font-weight:600;margin-bottom:4px;color:#fff;">官方地址与更新渠道</div>
       <div style="margin-bottom:4px;color:#f5c542;">🔒 插件更新关注抖音：<b>66953312173</b></div>
       <div><a href="${REPO_URL}" target="_blank" rel="noopener" style="color:#6cb6ff;text-decoration:none;word-break:break-all;">${REPO_URL}</a></div>
-      <div style="margin-top:4px;"><a href="${DOC_ATTR_URL}" target="_blank" rel="noopener" style="color:#6cb6ff;text-decoration:none;font-size:12px;">第三方素材库溯源与下载地址 →</a></div>
     </div>
     <div style="background:#2a2420;border:1px solid #594432;border-radius:6px;padding:10px 12px;font-size:12px;color:#e6cdb5;">
       <div style="font-weight:600;margin-bottom:4px;color:#ffcf86;">授权与免责声明</div>
@@ -122,4 +120,5 @@ app.registerExtension({
     };
   },
 });
+
 
