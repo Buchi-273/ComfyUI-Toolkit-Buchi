@@ -1,4 +1,4 @@
-// panel.js —— 主面板（完整多视图产品界面，隔离原型 P1）
+﻿// panel.js —— 主面板（完整多视图产品界面，隔离原型 P1）
 // 结构：顶部标题栏 + 左侧导航 + 右侧内容区（8 个视图切换）
 // 视图：概览 / 布局方案 / 多方案预览 / 分区编辑 / 节点尺寸 / 高级设置 / 历史记录 / 关于
 
@@ -446,9 +446,7 @@ export class BeautifierPanel {
         dynFontStyle.id = "buchi-global-font-scale-style";
         document.head.appendChild(dynFontStyle);
       }
-      if (Math.abs(fScale - 1) < 0.01) {
-        dynFontStyle.textContent = "";
-      } else {
+      {
         const sc = (px) => `${Math.round(px * fScale * 10) / 10}px`;
         dynFontStyle.textContent = `
           #buchi-settings-drawer,
@@ -1135,3 +1133,4 @@ export class BeautifierPanel {
   setTimeout(applyOnBoot, 800);
   setTimeout(applyOnBoot, 2000);
 })();
+

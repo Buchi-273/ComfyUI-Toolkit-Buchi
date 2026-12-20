@@ -1331,3 +1331,20 @@
 .buchi-bf-root[data-font-size="xs"] .buchi-bf-subtab {
   font-size: 12px !important;
 }
+
+/* 小卡片模式下防止 LoRA / 模型卡片顶部角标（体积、排序号、对比按钮）重叠 */
+.buchi-bf-root[data-card-size="xs"] .buchi-m-card-badges,
+.buchi-bf-root[data-card-size="xs"] .buchi-m-top-row,
+.buchi-bf-root[data-card-size="xs"] .buchi-lora-card-head {
+  gap: 2px !important;
+  flex-wrap: nowrap !important;
+}
+.buchi-bf-root[data-card-size="xs"] .buchi-m-card-badges > *,
+.buchi-bf-root[data-card-size="xs"] .buchi-m-top-row > * {
+  font-size: 9.5px !important;
+  padding: 1px 4px !important;
+  height: 18px !important;
+  line-height: 16px !important;
+  min-width: 0 !important;
+  white-space: nowrap !important;
+}
