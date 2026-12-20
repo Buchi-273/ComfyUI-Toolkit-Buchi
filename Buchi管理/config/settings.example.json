@@ -1,0 +1,40 @@
+{
+  "enabled": true,
+  "auto_detect_on_load": true,
+  "suppress_duplicate_loads": true,
+  "detect_delay_ms": 400,
+  "scan_roots": [
+    {"path": "D:/ComfyUI/models", "tier": "comfy", "enabled": true, "recursive": true, "label": ""},
+    {"path": "F:/下载/模型", "tier": "custom", "enabled": true, "recursive": true, "label": "下载目录"}
+  ],
+  "exclude_dirs": [
+    ".git",
+    "__pycache__",
+    "node_modules",
+    "$RECYCLE.BIN",
+    "System Volume Information",
+    ".cache",
+    "site-packages"
+  ],
+  "exclude_patterns": [
+    "*.crdownload",
+    "*.part",
+    "*.tmp",
+    "*.download",
+    "*.aria2"
+  ],
+  "follow_dir_symlinks": false,
+  "max_scan_depth": 12,
+  "max_indexed_files": 200000,
+  "compute_sha256_on_scan": false,
+  "compute_sha256_on_conflict": true,
+  "max_candidates": 8,
+  "similar_name_threshold": 0.86,
+  "block_relocation_when_queue_running": true,
+  "min_free_space_mb": 2048,
+  "probe_write_lock_before_move": true,
+  "relocate_target": "primary_category_root",
+  "backup_keep": 1,
+  "log_level": "INFO",
+  "language": "zh"
+}

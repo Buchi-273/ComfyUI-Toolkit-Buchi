@@ -1,0 +1,1333 @@
+/* ============================================================
+   styles.css —— 智能工作流整理美化 · 完整设计系统（隔离原型 P1）
+   设计语言：深色专业桌面软件质感，与 ComfyUI 协调但有独立特色
+   ============================================================ */
+
+/* ---------- 设计令牌（同时挂载到 :root 以便 body 下的弹窗/Toast 继承） ---------- */
+:root,
+.buchi-bf-root {
+  /* 颜色 */
+  --bf-bg: #14161a;          /* 主背景 */
+  --bf-bg-2: #1b1e24;        /* 次级背景（卡片） */
+  --bf-bg-3: #23262e;        /* 三级背景（控件/输入） */
+  --bf-bg-hover: #2a2e38;    /* 悬停 */
+  --bf-border: #2e323c;      /* 边框 */
+  --bf-border-strong: #3a3f4b;
+  --bf-text: #e6e9ef;        /* 主文字 */
+  --bf-text-2: #a8b0bd;      /* 次级文字 */
+  --bf-text-3: #6b7280;      /* 弱文字 */
+  --bf-accent: #5b8cff;      /* 主色（品牌蓝紫） */
+  --bf-accent-2: #7c6cff;    /* 次主色 */
+  --bf-accent-soft: rgba(91,140,255,0.14);
+  --bf-success: #3fb950;
+  --bf-warning: #d29922;
+  --bf-danger: #f85149;
+  --bf-info: #58a6ff;
+
+  /* 圆角 */
+  --bf-r-sm: 6px;
+  --bf-r-md: 10px;
+  --bf-r-lg: 14px;
+  --bf-r-xl: 18px;
+
+  /* 间距 */
+  --bf-s-1: 4px;
+  --bf-s-2: 8px;
+  --bf-s-3: 12px;
+  --bf-s-4: 16px;
+  --bf-s-5: 20px;
+  --bf-s-6: 24px;
+  --bf-s-7: 32px;
+
+  /* 字体 */
+  --bf-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --bf-mono: "SF Mono", "JetBrains Mono", Consolas, "Courier New", monospace;
+
+  /* 阴影 */
+  --bf-shadow-sm: 0 1px 2px rgba(0,0,0,0.4);
+  --bf-shadow-md: 0 4px 16px rgba(0,0,0,0.45);
+  --bf-shadow-lg: 0 12px 40px rgba(0,0,0,0.6);
+
+  /* 过渡 */
+  --bf-t: 0.16s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.buchi-bf-root {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--bf-font);
+  font-size: 13px;
+  color: var(--bf-text);
+  background: var(--bf-bg);
+  line-height: 1.5;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+/* 让所有控件继承字体 */
+.buchi-bf-root * { box-sizing: border-box; }
+.buchi-bf-root button, .buchi-bf-root input, .buchi-bf-root select, .buchi-bf-root textarea {
+  font-family: var(--bf-font);
+  font-size: 13px;
+  color: var(--bf-text);
+}
+
+/* 滚动条 */
+.buchi-bf-root ::-webkit-scrollbar { width: 14px; height: 14px; }
+.buchi-bf-root ::-webkit-scrollbar-thumb { background: #475569; border-radius: 7px; border: 2px solid var(--bf-bg); }
+.buchi-bf-root ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+.buchi-bf-root ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+
+/* ============================================================
+   顶部标题栏
+   ============================================================ */
+.buchi-bf-topbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--bf-border);
+  background: var(--bf-bg);
+  flex-shrink: 0;
+}
+.buchi-bf-logo {
+  width: 30px; height: 30px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--bf-accent), var(--bf-accent-2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; color: #fff; flex-shrink: 0;
+}
+.buchi-bf-topbar-title { font-size: 15px; font-weight: 650; letter-spacing: 0.2px; }
+.buchi-bf-topbar-badge {
+  font-size: 10px; padding: 1px 7px; border-radius: 20px;
+  background: var(--bf-accent-soft); color: var(--bf-accent);
+  border: 1px solid rgba(91,140,255,0.3); font-weight: 600;
+}
+.buchi-bf-topbar-spacer { flex: 1; }
+.buchi-bf-graph-stat {
+  display: flex; align-items: center; gap: var(--bf-s-4);
+  font-size: 12px; color: var(--bf-text-2);
+}
+.buchi-bf-graph-stat b { color: var(--bf-text); font-weight: 600; }
+.buchi-bf-stat-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--bf-success); margin-right: 5px; }
+
+/* ============================================================
+   主体：左导航 + 右内容
+   ============================================================ */
+.buchi-bf-body { display: flex; flex: 1; min-height: 0; }
+
+.buchi-bf-nav {
+  width: 176px; flex-shrink: 0;
+  border-right: 1px solid var(--bf-border);
+  background: var(--bf-bg);
+  padding: var(--bf-s-3) var(--bf-s-2);
+  display: flex; flex-direction: column; gap: 2px;
+  overflow-y: auto;
+}
+.buchi-bf-nav-group {
+  font-size: 10px; text-transform: uppercase; letter-spacing: 1px;
+  color: var(--bf-text-3); padding: var(--bf-s-4) var(--bf-s-3) var(--bf-s-2);
+  font-weight: 600;
+}
+.buchi-bf-nav-item {
+  display: flex; align-items: center; gap: var(--bf-s-2);
+  padding: var(--bf-s-2) var(--bf-s-3);
+  border-radius: var(--bf-r-sm);
+  color: var(--bf-text-2); cursor: pointer;
+  font-size: 13px; transition: all var(--bf-t);
+  border: none; background: none; text-align: left; width: 100%;
+}
+.buchi-bf-nav-item:hover { background: var(--bf-bg-hover); color: var(--bf-text); }
+.buchi-bf-nav-item.active {
+  background: var(--bf-accent-soft); color: var(--bf-accent);
+  font-weight: 600;
+}
+.buchi-bf-nav-icon { width: 18px; text-align: center; font-size: 14px; flex-shrink: 0; }
+
+.buchi-bf-content {
+  flex: 1; min-width: 0; overflow-y: auto;
+  padding: var(--bf-s-5);
+  background: var(--bf-bg);
+}
+
+/* ============================================================
+   视图通用
+   ============================================================ */
+.buchi-bf-view { display: none; }
+.buchi-bf-view.active { display: block; animation: bfFadeIn 0.2s ease; }
+@keyframes bfFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.buchi-bf-view-head { margin-bottom: var(--bf-s-5); }
+.buchi-bf-view-title { font-size: 18px; font-weight: 700; letter-spacing: 0.2px; }
+.buchi-bf-view-desc { font-size: 12px; color: var(--bf-text-2); margin-top: 3px; max-width: 620px; }
+
+.buchi-bf-section-title {
+  font-size: 12px; font-weight: 650; color: var(--bf-text-2);
+  text-transform: uppercase; letter-spacing: 0.6px;
+  margin: var(--bf-s-5) 0 var(--bf-s-3);
+  display: flex; align-items: center; gap: var(--bf-s-2);
+}
+.buchi-bf-section-title::after { content: ""; flex: 1; height: 1px; background: var(--bf-border); }
+
+/* ============================================================
+   卡片
+   ============================================================ */
+.buchi-bf-card {
+  background: var(--bf-bg-2); border: 1px solid var(--bf-border);
+  border-radius: var(--bf-r-md); padding: var(--bf-s-4);
+  transition: border-color var(--bf-t), box-shadow var(--bf-t);
+}
+
+/* ============================================================
+   控件
+   ============================================================ */
+.buchi-bf-select, .buchi-bf-input {
+  background: var(--bf-bg-3); border: 1px solid var(--bf-border-strong);
+  border-radius: var(--bf-r-sm); padding: 7px 10px;
+  color: var(--bf-text); outline: none; transition: border-color var(--bf-t);
+  width: 100%;
+}
+.buchi-bf-select:focus, .buchi-bf-input:focus { border-color: var(--bf-accent); }
+.buchi-bf-select:hover, .buchi-bf-input:hover { border-color: var(--bf-border-strong); }
+
+.buchi-bf-field { display: flex; flex-direction: column; gap: var(--bf-s-1); }
+.buchi-bf-field-label { font-size: 12px; color: var(--bf-text-2); font-weight: 550; }
+.buchi-bf-field-hint { font-size: 11px; color: var(--bf-text-3); }
+
+/* 开关 */
+.buchi-bf-switch { position: relative; display: inline-flex; align-items: center; cursor: pointer; }
+.buchi-bf-switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+.buchi-bf-switch-track {
+  width: 36px; height: 20px; border-radius: 20px;
+  background: var(--bf-bg-3); border: 1px solid var(--bf-border-strong);
+  transition: all var(--bf-t); position: relative; flex-shrink: 0;
+}
+.buchi-bf-switch-track::after {
+  content: ""; position: absolute; top: 2px; left: 2px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bf-text-3); transition: all var(--bf-t);
+}
+.buchi-bf-switch input:checked + .buchi-bf-switch-track {
+  background: var(--bf-accent); border-color: var(--bf-accent);
+}
+.buchi-bf-switch input:checked + .buchi-bf-switch-track::after {
+  left: 18px; background: #fff;
+}
+
+/* 复选框行 */
+.buchi-bf-check { display: flex; align-items: center; gap: var(--bf-s-2); cursor: pointer; font-size: 13px; }
+.buchi-bf-check input { accent-color: var(--bf-accent); width: 15px; height: 15px; cursor: pointer; }
+
+/* ============================================================
+   按钮
+   ============================================================ */
+.buchi-bf-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  padding: 8px 16px; border-radius: var(--bf-r-sm);
+  border: 1px solid var(--bf-border-strong); background: var(--bf-bg-3);
+  color: var(--bf-text); cursor: pointer; font-weight: 550;
+  transition: all var(--bf-t); white-space: nowrap;
+}
+.buchi-bf-btn:hover:not(:disabled) { background: var(--bf-bg-hover); border-color: var(--bf-accent); }
+.buchi-bf-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.buchi-bf-btn:active:not(:disabled) { transform: translateY(1px); }
+
+.buchi-bf-btn.primary { background: var(--bf-accent); border-color: var(--bf-accent); color: #fff; }
+.buchi-bf-btn.primary:hover:not(:disabled) { background: #6d9aff; border-color: #6d9aff; }
+.buchi-bf-btn.success { background: var(--bf-success); border-color: var(--bf-success); color: #fff; }
+.buchi-bf-btn.success:hover:not(:disabled) { background: #4cc960; }
+.buchi-bf-btn.danger { background: transparent; border-color: var(--bf-danger); color: var(--bf-danger); }
+.buchi-bf-btn.danger:hover:not(:disabled) { background: rgba(248,81,73,0.12); }
+.buchi-bf-btn.ghost { background: transparent; border-color: transparent; color: var(--bf-text-2); }
+.buchi-bf-btn.ghost:hover:not(:disabled) { background: var(--bf-bg-hover); color: var(--bf-text); }
+.buchi-bf-btn.sm { padding: 5px 10px; font-size: 12px; }
+
+/* ============================================================
+   布局方案卡片（六种）
+   ============================================================ */
+.buchi-bf-scheme-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--bf-s-4);
+}
+.buchi-bf-scheme-card {
+  position: relative; cursor: pointer;
+  background: var(--bf-bg-2); border: 1.5px solid var(--bf-border);
+  border-radius: var(--bf-r-lg); overflow: hidden;
+  transition: all var(--bf-t);
+}
+.buchi-bf-scheme-card:hover { border-color: var(--bf-border-strong); transform: translateY(-2px); box-shadow: var(--bf-shadow-md); }
+.buchi-bf-scheme-card.selected {
+  border-color: var(--bf-accent);
+  box-shadow: 0 0 0 3px var(--bf-accent-soft);
+}
+.buchi-bf-scheme-thumb {
+  height: 96px; background: var(--bf-bg-3);
+  display: flex; align-items: center; justify-content: center;
+  padding: 10px; position: relative;
+}
+.buchi-bf-scheme-thumb svg { width: 100%; height: 100%; }
+.buchi-bf-scheme-body { padding: var(--bf-s-3); }
+.buchi-bf-scheme-name { font-size: 14px; font-weight: 650; display: flex; align-items: center; justify-content: space-between; }
+.buchi-bf-scheme-en { font-size: 9px; color: var(--bf-text-3); letter-spacing: 0.5px; }
+.buchi-bf-scheme-desc { font-size: 12px; color: var(--bf-text-2); margin-top: 3px; }
+.buchi-bf-scheme-scene { font-size: 11px; color: var(--bf-text-3); margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--bf-border); }
+.buchi-bf-scheme-check {
+  position: absolute; top: 8px; right: 8px;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--bf-accent); color: #fff;
+  display: none; align-items: center; justify-content: center; font-size: 12px;
+}
+.buchi-bf-scheme-card.selected .buchi-bf-scheme-check { display: flex; }
+
+/* ============================================================
+   预览缩略图（真实工作流）
+   ============================================================ */
+.buchi-bf-preview-canvas {
+  width: 100%; background: #0d0f13; border: 1px solid var(--bf-border);
+  border-radius: var(--bf-r-md); overflow: hidden; position: relative;
+}
+.buchi-bf-preview-canvas svg { display: block; width: 100%; height: auto; }
+.buchi-bf-preview-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 48px 20px; color: var(--bf-text-3); gap: var(--bf-s-2); text-align: center;
+}
+.buchi-bf-preview-empty .icon { font-size: 36px; opacity: 0.5; }
+
+/* 指标条 */
+.buchi-bf-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: var(--bf-s-3); }
+.buchi-bf-metric {
+  background: var(--bf-bg-2); border: 1px solid var(--bf-border);
+  border-radius: var(--bf-r-md); padding: var(--bf-s-3);
+}
+.buchi-bf-metric-label { font-size: 11px; color: var(--bf-text-3); }
+.buchi-bf-metric-value { font-size: 20px; font-weight: 700; margin-top: 2px; }
+.buchi-bf-metric-value.good { color: var(--bf-success); }
+.buchi-bf-metric-value.mid { color: var(--bf-warning); }
+.buchi-bf-metric-value.bad { color: var(--bf-danger); }
+
+/* ============================================================
+   分区编辑列表
+   ============================================================ */
+.buchi-bf-region-list { display: flex; flex-direction: column; gap: var(--bf-s-2); }
+.buchi-bf-region-item {
+  display: flex; align-items: center; gap: var(--bf-s-3);
+  background: var(--bf-bg-2); border: 1px solid var(--bf-border);
+  border-radius: var(--bf-r-md); padding: var(--bf-s-3);
+  transition: border-color var(--bf-t);
+}
+.buchi-bf-region-item:hover { border-color: var(--bf-border-strong); }
+.buchi-bf-region-swatch { width: 14px; height: 14px; border-radius: 4px; flex-shrink: 0; }
+.buchi-bf-region-name { font-weight: 600; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.buchi-bf-region-count {
+  font-size: 11px; color: var(--bf-text-2); background: var(--bf-bg-3);
+  padding: 1px 8px; border-radius: 20px; flex-shrink: 0;
+}
+.buchi-bf-region-actions { display: flex; gap: var(--bf-s-1); flex-shrink: 0; }
+
+/* 颜色选择 */
+.buchi-bf-color-row { display: flex; flex-wrap: wrap; gap: var(--bf-s-2); }
+.buchi-bf-color-swatch {
+  width: 22px; height: 22px; border-radius: 6px; cursor: pointer;
+  border: 2px solid transparent; transition: all var(--bf-t);
+}
+.buchi-bf-color-swatch:hover { transform: scale(1.1); }
+.buchi-bf-color-swatch.active { border-color: #fff; box-shadow: 0 0 0 2px var(--bf-accent); }
+
+/* ============================================================
+   尺寸规则表
+   ============================================================ */
+.buchi-bf-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.buchi-bf-table th {
+  text-align: left; color: var(--bf-text-3); font-weight: 600;
+  padding: var(--bf-s-2) var(--bf-s-3); border-bottom: 1px solid var(--bf-border);
+  font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.buchi-bf-table td { padding: var(--bf-s-2) var(--bf-s-3); border-bottom: 1px solid var(--bf-border); }
+.buchi-bf-table tr:hover td { background: var(--bf-bg-hover); }
+.buchi-bf-tag {
+  display: inline-block; font-size: 10px; padding: 1px 8px; border-radius: 20px;
+  font-weight: 600;
+}
+.buchi-bf-tag.compact { background: rgba(88,166,255,0.15); color: #58a6ff; }
+.buchi-bf-tag.standard { background: rgba(63,185,80,0.15); color: #3fb950; }
+.buchi-bf-tag.content { background: rgba(210,153,34,0.15); color: #d29922; }
+.buchi-bf-tag.display { background: rgba(124,108,255,0.15); color: #a99bff; }
+.buchi-bf-tag.protected { background: rgba(248,81,73,0.15); color: #f85149; }
+
+/* ============================================================
+   历史记录
+   ============================================================ */
+.buchi-bf-history-list { display: flex; flex-direction: column; gap: var(--bf-s-2); }
+.buchi-bf-history-item {
+  display: flex; align-items: center; gap: var(--bf-s-3);
+  background: var(--bf-bg-2); border: 1px solid var(--bf-border);
+  border-radius: var(--bf-r-md); padding: var(--bf-s-3);
+}
+.buchi-bf-history-time { font-family: var(--bf-mono); font-size: 12px; color: var(--bf-text-3); flex-shrink: 0; }
+.buchi-bf-history-scheme { font-weight: 600; flex: 1; }
+.buchi-bf-history-stat { font-size: 11px; color: var(--bf-text-2); }
+
+/* ============================================================
+   状态提示 / 空态 / 加载
+   ============================================================ */
+.buchi-bf-empty {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 40px 20px; color: var(--bf-text-3); gap: var(--bf-s-3); text-align: center;
+}
+.buchi-bf-empty .icon { font-size: 40px; opacity: 0.45; }
+.buchi-bf-empty .title { font-size: 14px; color: var(--bf-text-2); font-weight: 600; }
+.buchi-bf-empty .hint { font-size: 12px; max-width: 360px; }
+
+.buchi-bf-toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  background: var(--bf-bg-3); border: 1px solid var(--bf-border-strong);
+  border-radius: var(--bf-r-md); padding: 10px 18px;
+  box-shadow: var(--bf-shadow-lg); z-index: 9999;
+  display: flex; align-items: center; gap: var(--bf-s-2); font-size: 13px;
+  animation: bfToastIn 0.25s ease;
+}
+@keyframes bfToastIn { from { opacity: 0; transform: translate(-50%, 10px); } to { opacity: 1; transform: translate(-50%, 0); } }
+.buchi-bf-toast.success { border-left: 3px solid var(--bf-success); }
+.buchi-bf-toast.error { border-left: 3px solid var(--bf-danger); }
+.buchi-bf-toast.info { border-left: 3px solid var(--bf-info); }
+.buchi-bf-toast.warning { border-left: 3px solid var(--bf-warning); }
+
+/* 加载 spinner */
+.buchi-bf-spinner {
+  display: inline-block; width: 16px; height: 16px; border-radius: 50%;
+  border: 2px solid var(--bf-bg-3); border-top-color: var(--bf-accent);
+  animation: bfSpin 0.7s linear infinite;
+}
+@keyframes bfSpin { to { transform: rotate(360deg); } }
+
+/* ============================================================
+   弹窗（模态）
+   ============================================================ */
+.buchi-bf-modal-mask {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+  z-index: 10000; display: flex; align-items: center; justify-content: center;
+  animation: bfFadeIn 0.15s ease;
+}
+.buchi-bf-modal {
+  background: var(--bf-bg-2); border: 1px solid var(--bf-border-strong);
+  border-radius: var(--bf-r-lg); box-shadow: var(--bf-shadow-lg);
+  width: 440px; max-width: 92vw; max-height: 84vh;
+  display: flex; flex-direction: column; overflow: hidden;
+}
+.buchi-bf-modal-head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--bf-s-4) var(--bf-s-5); border-bottom: 1px solid var(--bf-border);
+}
+.buchi-bf-modal-title { font-size: 15px; font-weight: 650; }
+.buchi-bf-modal-body { padding: var(--bf-s-5); overflow-y: auto; }
+.buchi-bf-modal-foot {
+  display: flex; justify-content: flex-end; gap: var(--bf-s-2);
+  padding: var(--bf-s-4) var(--bf-s-5); border-top: 1px solid var(--bf-border);
+}
+.buchi-bf-modal-close {
+  background: none; border: none; color: var(--bf-text-3);
+  font-size: 18px; cursor: pointer; line-height: 1; padding: 4px;
+}
+.buchi-bf-modal-close:hover { color: var(--bf-text); }
+
+/* ============================================================
+   高级设置：范围滑块
+   ============================================================ */
+.buchi-bf-range { -webkit-appearance: none; appearance: none; width: 100%; height: 4px; border-radius: 4px; background: var(--bf-bg-3); outline: none; }
+.buchi-bf-range::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--bf-accent); cursor: pointer; border: 2px solid #fff;
+}
+.buchi-bf-range-value { font-family: var(--bf-mono); font-size: 12px; color: var(--bf-text-2); min-width: 30px; text-align: right; }
+
+/* 高级设置两列布局 */
+.buchi-bf-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--bf-s-4); }
+.buchi-bf-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--bf-s-4); }
+@media (max-width: 640px) { .buchi-bf-grid-2, .buchi-bf-grid-3 { grid-template-columns: 1fr; } }
+
+/* 底部操作栏（粘性） */
+.buchi-bf-footer-bar {
+  position: sticky; bottom: 0;
+  display: flex; align-items: center; gap: var(--bf-s-2);
+  padding: var(--bf-s-3) var(--bf-s-5);
+  background: linear-gradient(transparent, var(--bf-bg) 30%);
+  margin: var(--bf-s-4) calc(-1 * var(--bf-s-5)) calc(-1 * var(--bf-s-5));
+}
+.buchi-bf-footer-bar .spacer { flex: 1; }
+
+/* 演示数据标记 */
+.buchi-bf-demo-badge {
+  display: inline-block; font-size: 10px; padding: 2px 8px; border-radius: 4px;
+  background: rgba(210,153,34,0.15); color: var(--bf-warning);
+  border: 1px dashed rgba(210,153,34,0.4); font-weight: 600;
+}
+
+/* ============================================================
+   视觉优化：强化选中态对比度、统一预览缩略图高度、弹窗兜底与窄栏响应
+   ============================================================ */
+.buchi-bf-modal-mask {
+  background: rgba(8, 10, 14, 0.72) !important;
+  backdrop-filter: blur(4px);
+}
+.buchi-bf-modal {
+  background: #1b1e24 !important;
+  border: 1px solid #3a3f4b !important;
+  border-radius: 12px !important;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.72) !important;
+  color: #e6e9ef !important;
+}
+.buchi-bf-root .buchi-bf-option.selected,
+.buchi-bf-root .buchi-bf-scheme-card.selected,
+.buchi-bf-root .buchi-bf-size-card.selected,
+.buchi-bf-root .buchi-bf-preview-card.selected {
+  border-color: #6c9cff !important;
+  background: rgba(91, 140, 255, 0.18) !important;
+  box-shadow: 0 0 0 1px rgba(108, 156, 255, 0.55) inset, 0 4px 16px rgba(91, 140, 255, 0.18) !important;
+}
+.buchi-bf-root .buchi-bf-preview-canvas,
+.buchi-bf-root .buchi-bf-preview-svg-wrap {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.buchi-bf-root .buchi-bf-preview-canvas svg,
+.buchi-bf-root .buchi-bf-preview-svg-wrap svg {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+.buchi-bf-root .buchi-bf-content,
+.buchi-bf-root .buchi-bf-main {
+  padding-bottom: 64px;
+}
+
+/* 窄侧边栏（ComfyUI 默认 ~312px）容器查询响应式适配 */
+@container (max-width: 560px) {
+  .buchi-bf-header {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px;
+  }
+  .buchi-bf-title {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+  .buchi-bf-badge {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .buchi-bf-stat {
+    width: 100%;
+    font-size: 11px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .buchi-bf-body {
+    flex-direction: column !important;
+  }
+  .buchi-bf-nav {
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid var(--bf-border) !important;
+    padding: 6px 8px !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+  }
+  .buchi-bf-nav-item {
+    width: auto !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    padding: 6px 10px !important;
+    font-size: 12px !important;
+  }
+  .buchi-bf-main,
+  .buchi-bf-content {
+    padding: 12px 12px 24px !important;
+    min-width: 0 !important;
+    width: 100% !important;
+  }
+  .buchi-bf-grid-2,
+  .buchi-bf-grid-3,
+  .buchi-bf-scheme-grid,
+  .buchi-bf-preview-grid,
+  .buchi-bf-size-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .buchi-bf-footer-bar {
+    position: static !important;
+    background: transparent !important;
+    flex-wrap: wrap;
+    padding: 12px 0 4px !important;
+    margin: 12px 0 0 !important;
+  }
+}
+
+/* ============================================================
+   全能管理工具：四大模块一级切换栏 & 管理卡片样式
+   ============================================================ */
+.buchi-bf-modbar {
+  display: flex;
+  gap: 5px;
+  padding: 5px 12px;
+  background: #17191f;
+  border-bottom: 1px solid var(--bf-border);
+  overflow-x: auto;
+  flex-shrink: 0;
+}
+.buchi-bf-modtab {
+  border: 1px solid var(--bf-border);
+  background: var(--bf-bg-2);
+  color: var(--bf-text-2);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: var(--bf-t);
+}
+.buchi-bf-modtab:hover { color: var(--bf-text); border-color: var(--bf-border-strong); }
+.buchi-bf-modtab.active {
+  background: var(--bf-accent);
+  border-color: var(--bf-accent);
+  color: #fff;
+}
+.buchi-bf-mgr-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.buchi-bf-mgr-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.buchi-bf-mgr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+.buchi-bf-mgr-card {
+  background: var(--bf-bg-2);
+  border: 1px solid var(--bf-border);
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: var(--bf-t);
+}
+.buchi-bf-mgr-card:hover { border-color: var(--bf-accent); }
+.buchi-bf-mgr-card.is-sel { border-color: var(--bf-accent); box-shadow: 0 0 0 1px var(--bf-accent) inset; }
+.buchi-bf-mgr-cover {
+  height: 92px;
+  background: linear-gradient(135deg, #1f2430, #161820);
+  position: relative;
+  padding: 8px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.buchi-bf-mgr-badge, .buchi-bf-mgr-arch {
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(0,0,0,0.55);
+  color: #e2e8f0;
+  border: 1px solid rgba(255,255,255,0.12);
+}
+.buchi-bf-mgr-body { padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.buchi-bf-mgr-name { font-size: 12px; font-weight: 600; color: var(--bf-text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.buchi-bf-mgr-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.buchi-bf-mgr-tags span { font-size: 10px; padding: 1px 6px; border-radius: 4px; background: var(--bf-bg-3); color: var(--bf-text-2); }
+.buchi-bf-mgr-note { font-size: 11px; color: var(--bf-text-2); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.buchi-bf-protect-card { border-color: rgba(248, 81, 73, 0.45) !important; }
+.buchi-bf-protect-hdr { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 600; color: #fca5a5; margin-bottom: 10px; }
+.buchi-bf-stars { color: #fbbf24; }
+.buchi-bf-form-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
+.buchi-bf-form-row label { font-size: 11px; color: var(--bf-text-2); }
+.buchi-bf-kv { display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--bf-border); font-size: 12px; }
+.buchi-bf-kv:last-child { border-bottom: none; }
+.buchi-bf-compare-slot { background: var(--bf-bg-3); border: 1px dashed var(--bf-border-strong); border-radius: 8px; padding: 28px 14px; font-size: 12px; text-align: center; color: var(--bf-text); }
+.buchi-bf-split { display: flex; gap: 12px; align-items: flex-start; }
+.buchi-bf-tree { width: 155px; flex-shrink: 0; background: var(--bf-bg-2); border: 1px solid var(--bf-border); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+.buchi-bf-tree-title { font-size: 11px; color: var(--bf-text-3); font-weight: 600; padding: 2px 6px 4px; }
+.buchi-bf-tree-item { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; border-radius: 7px; font-size: 12px; color: var(--bf-text-2); cursor: pointer; transition: var(--bf-t); }
+.buchi-bf-tree-item:hover { background: var(--bf-bg-3); color: var(--bf-text); }
+.buchi-bf-tree-item.active { background: var(--bf-accent-soft); color: #93b4ff; font-weight: 600; }
+.buchi-bf-tree-cnt { font-size: 10px; opacity: 0.75; }
+.buchi-bf-split-main { flex: 1; min-width: 0; }
+.buchi-bf-mgr-cover.tall { height: 132px; flex-direction: column; justify-content: space-between; }
+.buchi-bf-mgr-badges { display: flex; gap: 4px; flex-wrap: wrap; }
+.buchi-bf-mgr-badge.green { background: rgba(6,95,70,0.88); border-color: rgba(16,185,129,0.7); color: #a7f3d0; }
+.buchi-bf-mgr-badge.cyan { background: rgba(8,145,178,0.85); border-color: rgba(103,232,249,0.6); color: #cffafe; }
+.buchi-bf-mgr-badge.amber { background: rgba(180,83,9,0.88); border-color: rgba(251,191,36,0.65); color: #fef3c7; }
+.buchi-bf-mgr-stars { font-size: 11px; color: #fbbf24; align-self: flex-end; }
+.buchi-bf-mgr-wf { font-size: 10px; color: rgba(255,255,255,0.75); background: rgba(0,0,0,0.45); padding: 2px 6px; border-radius: 4px; align-self: flex-start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.buchi-bf-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.buchi-bf-kpi { background: var(--bf-bg-2); border: 1px solid var(--bf-border); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+.buchi-bf-kpi span { font-size: 11px; color: var(--bf-text-2); }
+.buchi-bf-kpi b { font-size: 16px; color: var(--bf-text); }
+.buchi-bf-sample-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 4px; }
+.buchi-bf-sample-slot { height: 74px; border-radius: 8px; background: var(--bf-bg-3); border: 1px solid var(--bf-border); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: var(--bf-text-2); cursor: pointer; }
+.buchi-bf-sample-slot.add { border-style: dashed; color: var(--bf-accent); }
+.buchi-bf-slider-stage { position: relative; height: 180px; border-radius: 10px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--bf-border-strong); }
+.buchi-bf-slider-half { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 600; }
+.buchi-bf-slider-half.left { background: linear-gradient(135deg,#3a2d4f,#1d2233); }
+.buchi-bf-slider-half.right { background: linear-gradient(135deg,#4a3324,#1d1e26); }
+.buchi-bf-slider-divider { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: #fff; transform: translateX(-50%); display: flex; align-items: center; justify-content: center; }
+.buchi-bf-slider-divider span { width: 26px; height: 26px; border-radius: 50%; background: var(--bf-accent); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.5); }
+.buchi-bf-diff-row { background: rgba(245, 158, 11, 0.12); }
+.buchi-bf-img-preview { height: 220px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 13px; font-weight: 600; border: 1px solid var(--bf-border); }
+@container (max-width: 560px) {
+  .buchi-bf-split { flex-direction: column; }
+  .buchi-bf-tree { width: 100%; flex-direction: row; overflow-x: auto; }
+  .buchi-bf-tree-title { display: none; }
+  .buchi-bf-tree-item { white-space: nowrap; flex-shrink: 0; }
+}
+
+
+/* 2026-12-10：所有分类目录统一横向排列，内容区铺满宽度 */
+.buchi-bf-split {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+.buchi-bf-tree {
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 10px !important;
+}
+.buchi-bf-tree-title {
+  margin: 0 4px 0 0 !important;
+  padding: 0 !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+}
+.buchi-bf-tree-item {
+  width: auto !important;
+  padding: 4px 10px !important;
+  border-radius: 6px !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+}
+.buchi-bf-split-main {
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+
+/* 2026-12-10：二级目录（下划线 Tab）与一级目录（胶囊）视觉层级区分 + 紧凑化留白 */
+.buchi-bf-content {
+  padding: 8px 14px 32px !important;
+}
+.buchi-bf-section-title {
+  margin: 4px 0 8px !important;
+}
+.buchi-bf-section-title:first-child {
+  margin-top: 0 !important;
+}
+
+/* 一级目录：高对比度胶囊 */
+.buchi-bf-topbar {
+  padding: 6px 12px !important;
+  gap: 8px !important;
+}
+.buchi-bf-topbar .buchi-bf-modtab {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  padding: 5px 12px !important;
+  border-radius: 7px !important;
+}
+.buchi-bf-topbar .buchi-bf-modtab.active {
+  background: linear-gradient(135deg, #5b7cfa, #4c6ef5) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+  box-shadow: 0 2px 8px rgba(91, 124, 250, 0.35) !important;
+}
+
+/* 二级目录：极简底部下划线 Tab */
+.buchi-bf-modbar {
+  padding: 0 12px !important;
+  gap: 4px !important;
+  background: rgba(15, 17, 23, 0.55) !important;
+  border-bottom: 1px solid var(--bf-border) !important;
+  min-height: 32px !important;
+}
+.buchi-bf-modbar .buchi-bf-modtab {
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 6px 10px !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: var(--bf-text-2) !important;
+  box-shadow: none !important;
+}
+.buchi-bf-modbar .buchi-bf-modtab:hover {
+  color: var(--bf-text) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+.buchi-bf-modbar .buchi-bf-modtab.active {
+  color: #fff !important;
+  font-weight: 600 !important;
+  border-bottom-color: #6c8eff !important;
+  background: transparent !important;
+}
+
+/* 搜索栏与筛选栏紧凑合并 */
+.buchi-bf-mgr-toolbar {
+  margin-bottom: 6px !important;
+  padding: 6px 10px !important;
+  background: var(--bf-bg-2) !important;
+  border: 1px solid var(--bf-border) !important;
+  border-radius: 8px !important;
+  gap: 8px !important;
+}
+.buchi-bf-mgr-toolbar .buchi-bf-input {
+  height: 28px !important;
+  padding: 3px 10px !important;
+  font-size: 12px !important;
+}
+
+/* 2026-12-10：改为悬浮抽屉覆盖画布，不挤压右侧原生顶栏与画布 */
+.buchi-bf-root {
+  position: fixed !important;
+  top: 22px !important;
+  left: 58px !important;
+  width: calc(50vw - 58px) !important;
+  min-width: 520px !important;
+  max-width: none !important;
+  height: calc(100vh - 22px) !important;
+  z-index: 1200 !important;
+  border-radius: 0 12px 12px 0 !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 12px 0 36px rgba(0, 0, 0, 0.55) !important;
+}
+
+/* 2026-12-10：放大一级目录、二级目录、筛选栏文字 */
+.buchi-bf-topbar .buchi-bf-modtab {
+  font-size: 16px !important;
+  padding: 6px 14px !important;
+}
+.buchi-bf-modbar .buchi-bf-modtab {
+  font-size: 15px !important;
+  padding: 7px 14px !important;
+}
+.buchi-bf-mgr-toolbar .buchi-bf-input,
+.buchi-bf-mgr-toolbar select,
+.buchi-bf-mgr-toolbar .buchi-bf-pill,
+.buchi-bf-subbar-right .buchi-bf-input {
+  font-size: 14.5px !important;
+}
+.buchi-bf-mgr-name {
+  font-size: 13.5px !important;
+}
+.buchi-bf-mgr-note {
+  font-size: 13px !important;
+}
+
+/* 2026-12-10：消除二级目录与筛选/分类栏之间的缝隙 */
+.buchi-bf-content {
+  padding-top: 0 !important;
+}
+
+/* 2026-12-10：下滑时冻结筛选/分类/X-Y工具栏 */
+.buchi-bf-mgr-toolbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 15 !important;
+}
+
+/* ===== 2026-12-12：LoRA/模型库右侧「详情 + 对比」栏 ===== */
+.buchi-bf-split-main.has-insp { display: flex; gap: 12px; align-items: flex-start; }
+.buchi-bf-split-main.has-insp > .buchi-bf-mgr-grid { flex: 1 1 auto; min-width: 0; }
+
+.buchi-bf-insp {
+  flex: 0 0 436px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: min(780px, calc(100vh - 208px));
+  min-height: 470px;
+  position: sticky;
+  top: 8px;
+}
+
+.buchi-bf-insp-slot {
+  flex: 1 1 0;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--bf-border);
+  border-radius: 11px;
+  overflow: hidden;
+  background: var(--bf-bg-2);
+}
+.buchi-bf-insp-slot.a { border-color: rgba(90,160,255,.55); box-shadow: 0 0 0 1px rgba(90,160,255,.16) inset; }
+.buchi-bf-insp-slot.b { border-color: rgba(251,191,36,.58); box-shadow: 0 0 0 1px rgba(251,191,36,.15) inset; }
+
+.buchi-bf-insp-empty {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 22px 18px;
+  text-align: center;
+  line-height: 1.8;
+  font-size: 12.5px;
+  color: #6b7488;
+  border: 1px dashed var(--bf-border-strong);
+  border-radius: 11px;
+  background: var(--bf-bg-2);
+}
+.buchi-bf-insp-empty b { font-size: 13px; color: #8b93a7; font-weight: 600; }
+
+/* 卡片右上角「+ 对比」 */
+.buchi-bf-cmp {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  z-index: 3;
+  height: 21px;
+  padding: 0 7px;
+  border-radius: 6px;
+  border: 1px solid rgba(251,191,36,.5);
+  background: rgba(0,0,0,.62);
+  color: #fcd34d;
+  font-size: 10.5px;
+  font-weight: 600;
+  font-family: inherit;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+}
+.buchi-bf-cmp:hover { background: rgba(180,83,9,.92); color: #fff; border-color: #fbbf24; }
+.buchi-bf-cmp.on { background: rgba(180,83,9,.95); color: #fff; border-color: #fbbf24; }
+.buchi-bf-mgr-card.is-cmp { border-color: rgba(251,191,36,.75); box-shadow: 0 0 0 1px rgba(251,191,36,.32) inset; }
+
+@media (max-width: 1180px) {
+  .buchi-bf-split-main.has-insp { flex-direction: column; }
+  .buchi-bf-insp { flex: 0 0 auto; width: 100%; height: auto; min-height: 0; position: static; flex-direction: row; }
+  .buchi-bf-insp-slot { min-height: 360px; }
+}
+
+/* 右栏抽屉挂在 body 下（不在 .buchi-bf-root 内），box-sizing 不会继承，
+   否则 width:100% + padding 会溢出被裁 —— 表现为右侧文字/关闭按钮被切掉 */
+#buchi-bf-right-img-drawer,
+#buchi-bf-right-img-drawer * { box-sizing: border-box; }
+#buchi-bf-right-img-drawer .buchi-bf-card { width: 100%; max-width: 100%; }
+#buchi-bf-right-img-drawer .buchi-bf-textarea,
+#buchi-bf-right-img-drawer textarea { max-width: 100%; }
+#buchi-bf-right-img-drawer ::-webkit-scrollbar { width: 14px; height: 14px; }
+#buchi-bf-right-img-drawer ::-webkit-scrollbar-thumb { background: #475569; border-radius: 7px; border: 2px solid var(--bf-bg); }
+#buchi-bf-right-img-drawer ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+#buchi-bf-right-img-drawer ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+
+/* 2026-12-13：统一放大模型库 / LoRA 库卡片与目录字号；2026-12-15：消除无底部操作栏卡片的 44px 多余留白 */
+.buchi-bf-mgr-card .buchi-bf-mgr-body { padding: 8px 10px 10px !important; }
+.buchi-bf-mgr-card:has(> div[style*="bottom:8px"]) .buchi-bf-mgr-body,
+.buchi-bf-mgr-card:has(.buchi-bf-card-ops) .buchi-bf-mgr-body { padding: 8px 10px 36px !important; }
+.buchi-bf-mgr-card .buchi-bf-mgr-name { font-size: 18px !important; font-weight: 700 !important; line-height: 1.35 !important; }
+.buchi-bf-mgr-card .buchi-bf-mgr-tags,
+.buchi-bf-mgr-card .buchi-bf-mgr-tags span { font-size: 14px !important; line-height: 1.4 !important; }
+.buchi-bf-mgr-card .buchi-bf-mgr-note { font-size: 14px !important; line-height: 1.45 !important; }
+.buchi-bf-mgr-card .buchi-bf-mgr-badge { font-size: 13.5px !important; padding: 3px 9px !important; }
+.buchi-bf-dir-crumb,
+.buchi-bf-dir-crumb button { font-size: 15px !important; }
+
+/* 横排详细列表模式（工作流 / 模型 / LoRA / 图片管理共用） */
+.buchi-bf-list-extra { display: none; }
+.buchi-bf-mgr-grid.is-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+.buchi-bf-mgr-grid.is-list .buchi-bf-mgr-card {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 8px 12px !important;
+  height: auto !important;
+  min-height: 80px;
+  position: relative;
+}
+.buchi-bf-mgr-grid.is-list .buchi-bf-mgr-cover {
+  width: 72px !important;
+  height: 72px !important;
+  aspect-ratio: 1 / 1 !important;
+  flex: 0 0 72px !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+.buchi-bf-mgr-grid.is-list .buchi-bf-mgr-cover .buchi-bf-mgr-badges,
+.buchi-bf-mgr-grid.is-list .buchi-bf-mgr-cover .buchi-bf-mgr-arch,
+.buchi-bf-mgr-grid.is-list .buchi-bf-mgr-cover > span {
+  display: none !important;
+}
+.buchi-bf-mgr-grid.is-list .buchi-bf-mgr-body {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  padding: 0 156px 0 0 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  gap: 4px !important;
+}
+.buchi-bf-mgr-grid.is-list .buchi-bf-mgr-name {
+  font-size: 16px !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.buchi-bf-mgr-grid.is-list .buchi-bf-mgr-note {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.buchi-bf-mgr-grid.is-list .buchi-bf-list-extra {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 12.5px;
+  color: #cbd5e1;
+}
+.buchi-bf-mgr-grid.is-list .buchi-bf-list-extra span {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 5px;
+  padding: 1px 7px;
+  max-width: 280px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.buchi-bf-mgr-grid.is-list .buchi-bf-cmp {
+  top: 8px !important;
+  right: 8px !important;
+}
+
+/* 图片管理规整竖屏网格布局（严格按顺序排列，横图/视频上下黑边补齐不裁切） */
+.buchi-bf-mgr-grid.buchi-img-masonry:not(.is-list) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 10px;
+  align-items: start;
+}
+.buchi-bf-mgr-grid.buchi-img-masonry:not(.is-list) > .buchi-bf-mgr-card {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0;
+  height: auto !important;
+}
+
+/* ===== 2026-12-15：顶部导航栏、二级栏与筛选栏质感美化 ===== */
+.buchi-bf-topbar {
+  background: linear-gradient(180deg, #1a1f2e 0%, #131722 100%) !important;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14) !important;
+  padding: 8px 14px !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.28) !important;
+}
+.buchi-bf-logo {
+  background: linear-gradient(135deg, #6366f1 0%, #3b82f6 100%) !important;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.42) !important;
+  border-radius: 9px !important;
+}
+.buchi-bf-topbar-title {
+  font-weight: 800 !important;
+  letter-spacing: 0.3px !important;
+  background: linear-gradient(90deg, #f8fafc 0%, #cbd5e1 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.buchi-bf-modtabs-inline {
+  background: rgba(9, 12, 18, 0.55) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+  padding: 3px !important;
+  gap: 3px !important;
+}
+.buchi-bf-topbar .buchi-bf-modtabs-inline .buchi-bf-modtab {
+  font-size: 14.5px !important;
+  font-weight: 600 !important;
+  padding: 5px 12px !important;
+  border-radius: 7px !important;
+  border: 1px solid transparent !important;
+  background: transparent !important;
+  color: #94a3b8 !important;
+  transition: all 0.16s ease !important;
+}
+.buchi-bf-topbar .buchi-bf-modtabs-inline .buchi-bf-modtab:hover {
+  color: #f1f5f9 !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+.buchi-bf-topbar .buchi-bf-modtabs-inline .buchi-bf-modtab.active {
+  color: #ffffff !important;
+  background: linear-gradient(180deg, rgba(99, 102, 241, 0.34) 0%, rgba(79, 70, 229, 0.22) 100%) !important;
+  border-color: rgba(129, 140, 248, 0.55) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 4px 14px rgba(79, 70, 229, 0.28) !important;
+}
+.buchi-bf-topbar .buchi-bf-modtabs-inline .buchi-bf-modtab {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 6px 13px !important;
+  border-radius: 8px !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.2px !important;
+  color: #e2e8f0 !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  transition: all 0.16s ease !important;
+}
+.buchi-bf-topbar .buchi-bf-modtabs-inline .buchi-bf-modtab:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.11) !important;
+  border-color: rgba(148, 163, 184, 0.32) !important;
+}
+.buchi-bf-topbar .buchi-bf-modtabs-inline .buchi-bf-modtab.active {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.88) 0%, rgba(59, 130, 246, 0.82) 100%) !important;
+  border-color: rgba(165, 180, 252, 0.78) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 4px 14px rgba(79, 70, 229, 0.42) !important;
+}
+.buchi-bf-topbar-title {
+  font-size: 23px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.4px !important;
+  background: linear-gradient(135deg, #fff7d6 0%, #fbbf24 48%, #f59e0b 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 1px 6px rgba(251, 191, 36, 0.28)) !important;
+}
+.buchi-bf-topbar-ver {
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  padding: 2px 7px !important;
+  border-radius: 999px !important;
+  color: #fef3c7 !important;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.34) 0%, rgba(217, 119, 6, 0.24) 100%) !important;
+  border: 1px solid rgba(251, 191, 36, 0.62) !important;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.24) !important;
+}
+.buchi-bf-topbar .buchi-bf-modtabs-inline .buchi-bf-modtab-ico {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.72;
+  transition: opacity 0.16s ease, color 0.16s ease;
+}
+.buchi-bf-topbar .buchi-bf-modtabs-inline .buchi-bf-modtab:hover .buchi-bf-modtab-ico,
+.buchi-bf-topbar .buchi-bf-modtabs-inline .buchi-bf-modtab.active .buchi-bf-modtab-ico {
+  opacity: 1;
+  color: #a5b4fc;
+}
+.buchi-bf-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 4px;
+}
+.buchi-bf-topbar .buchi-bf-logo {
+  width: 28px !important;
+  height: 28px !important;
+  border-radius: 8px !important;
+  background: linear-gradient(135deg, #6366f1 0%, #3b82f6 55%, #06b6d4 100%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 3px 12px rgba(99, 102, 241, 0.45) !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 14px !important;
+  color: #fff !important;
+}
+.buchi-bf-topbar .buchi-bf-topbar-title {
+  font-size: 23px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.4px !important;
+  background: linear-gradient(135deg, #fff7d6 0%, #fbbf24 48%, #f59e0b 100%) !important;
+  -webkit-background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  filter: drop-shadow(0 1px 6px rgba(251, 191, 36, 0.28)) !important;
+}
+.buchi-bf-topbar-ver {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.18);
+  border: 1px solid rgba(129, 140, 248, 0.35);
+  color: #a5b4fc;
+  letter-spacing: 0.5px;
+}
+.buchi-bf-topbar-div {
+  width: 1px;
+  height: 20px;
+  background: linear-gradient(180deg, transparent, rgba(148, 163, 184, 0.28), transparent);
+  margin: 0 2px;
+}
+.buchi-bf-topbar .buchi-bf-modtabs-inline {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 3px !important;
+  flex-wrap: wrap !important;
+  padding: 3px !important;
+  border-radius: 11px !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+  border: 1px solid rgba(255, 255, 255, 0.07) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.03) !important;
+}
+.buchi-bf-topbar .buchi-bf-top-action {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  padding: 5px 10px !important;
+  border-radius: 8px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #cbd5e1 !important;
+}
+.buchi-bf-topbar .buchi-bf-top-action:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border-color: rgba(148, 163, 184, 0.3) !important;
+}
+.buchi-bf-topbar .buchi-bf-tour-btn {
+  background: rgba(99, 102, 241, 0.16) !important;
+  border-color: rgba(129, 140, 248, 0.38) !important;
+  color: #c7d2fe !important;
+}
+.buchi-bf-topbar .buchi-bf-tour-btn:hover {
+  background: rgba(99, 102, 241, 0.3) !important;
+  color: #fff !important;
+}
+
+/* 二级目录栏更精致 */
+.buchi-bf-modbar {
+  background: rgba(17, 21, 32, 0.88) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+  padding: 0 14px !important;
+}
+.buchi-bf-modbar .buchi-bf-modtab {
+  font-size: 14px !important;
+  padding: 8px 13px !important;
+  border-bottom-width: 2.5px !important;
+}
+.buchi-bf-modbar .buchi-bf-modtab.active {
+  color: #e0e7ff !important;
+  border-bottom-color: #6366f1 !important;
+}
+
+/* 筛选工具栏更紧凑高级 */
+.buchi-bf-mgr-toolbar {
+  background: rgba(20, 24, 36, 0.92) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-radius: 10px !important;
+  padding: 7px 10px !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22) !important;
+}
+.buchi-bf-mgr-toolbar .buchi-bf-input:focus,
+.buchi-bf-mgr-toolbar select:focus {
+  border-color: rgba(108, 142, 255, 0.65) !important;
+  box-shadow: 0 0 0 2px rgba(108, 142, 255, 0.16) !important;
+  outline: none !important;
+}
+
+/* ===== 2026-12-16：全局字号放大、文字清晰提亮与设置变量联动 ===== */
+.buchi-bf-root {
+  font-size: var(--buchi-font-base, 14px) !important;
+  color: #e2e8f0 !important;
+}
+.buchi-bf-topbar .buchi-bf-modtab {
+  color: #cbd5e1 !important;
+  font-size: calc(var(--buchi-font-base, 14px) + 0.5px) !important;
+  font-weight: 600 !important;
+}
+.buchi-bf-topbar .buchi-bf-modtab:hover {
+  color: #ffffff !important;
+}
+.buchi-bf-topbar .buchi-bf-modtab.active {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+.buchi-bf-modbar .buchi-bf-modtab {
+  color: #cbd5e1 !important;
+  font-size: var(--buchi-font-base, 14px) !important;
+}
+.buchi-bf-modbar .buchi-bf-modtab:hover,
+.buchi-bf-modbar .buchi-bf-modtab.active {
+  color: #ffffff !important;
+}
+.buchi-bf-mgr-card .buchi-bf-mgr-name {
+  color: #f1f5f9 !important;
+  font-size: var(--buchi-font-base, 14px) !important;
+}
+.buchi-bf-mgr-card .buchi-bf-mgr-sub,
+.buchi-bf-muted {
+  color: #94a3b8 !important;
+}
+.buchi-bf-btn,
+.buchi-bf-input,
+.buchi-bf-root select {
+  font-size: var(--buchi-font-base, 14px) !important;
+  color: #e2e8f0 !important;
+}
+.buchi-bf-mgr-grid:not(.is-list),
+.buchi-bf-mgr-grid.buchi-img-masonry:not(.is-list) {
+  grid-template-columns: repeat(auto-fill, minmax(var(--buchi-card-min-w, 215px), 1fr)) !important;
+}
+
+/* 卡片「贼小」与文字「倍儿大」极端组合防重叠适配 */
+.buchi-bf-root[data-card-size="xs"] .buchi-img-tl-bar {
+  gap: 2px !important;
+  flex-wrap: nowrap !important;
+  overflow: hidden;
+}
+.buchi-bf-root[data-card-size="xs"] .buchi-img-tl-bar > *,
+.buchi-bf-root[data-card-size="xs"] .buchi-img-tl-bar button:not(.buchi-img-star-btn) {
+  font-size: 10px !important;
+  padding: 1px 4px !important;
+  height: 20px !important;
+  line-height: 18px !important;
+}
+.buchi-bf-root[data-card-size="xs"] .buchi-img-star-btn {
+  font-size: 15px !important;
+  width: 22px !important;
+  height: 22px !important;
+  line-height: 20px !important;
+}
+.buchi-bf-root[data-card-size="xs"] .buchi-img-bl-bar {
+  gap: 2px !important;
+  flex-wrap: nowrap !important;
+  max-width: calc(100% - 42px) !important;
+  overflow: hidden;
+}
+.buchi-bf-root[data-card-size="xs"] .buchi-img-bl-bar button {
+  font-size: 9.5px !important;
+  padding: 1px 3px !important;
+  white-space: nowrap !important;
+}
+.buchi-bf-root[data-card-size="xs"] .buchi-bf-mgr-foot,
+.buchi-bf-root[data-card-size="xs"] .buchi-bf-mgr-foot * {
+  font-size: 10.5px !important;
+  white-space: nowrap !important;
+}
+.buchi-bf-root[data-font-size="xl"] .buchi-bf-modtab,
+.buchi-bf-root[data-font-size="xl"] .buchi-bf-subtab {
+  font-size: 16px !important;
+}
+.buchi-bf-root[data-font-size="xl"] .buchi-bf-input,
+.buchi-bf-root[data-font-size="xl"] .buchi-bf-btn,
+.buchi-bf-root[data-font-size="xl"] .buchi-bf-pill {
+  font-size: 15px !important;
+}
+.buchi-bf-root[data-font-size="xs"] .buchi-bf-modtab,
+.buchi-bf-root[data-font-size="xs"] .buchi-bf-subtab {
+  font-size: 12px !important;
+}

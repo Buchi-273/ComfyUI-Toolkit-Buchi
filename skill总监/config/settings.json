@@ -1,0 +1,17 @@
+{
+  "service_type": "ollama",
+  "base_url": "http://127.0.0.1:11434",
+  "model": "",
+  "api_key": "",
+  "timeout": 30,
+  "retries": 2,
+  "context_length": 8192,
+  "text_capability": true,
+  "vision_capability": false,
+  "max_output_tokens": 1024,
+  "auto_start_service": true,
+  "ollama_executable": "",
+  "ollama_models_dir": "",
+  "skill_models": {},
+  "chunk_threshold_chars": 8000
+}

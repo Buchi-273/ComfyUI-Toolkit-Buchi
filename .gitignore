@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# 备份与临时文件
+*.bak
+*.bak_*
+*.tmp
+*.log
+
+# 系统与编辑器文件
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# 敏感配置与密钥
+.env
+.env.*
+*.key
+*.pem
+*secret*
+*credential*
+
+# 运行时状态与日志
+skill总监/logs/executions.json
+
+# 图片导演台：第三方参考图（版权归原作者，禁止上传）
+图片导演台/web/ui/real_big/
+图片导演台/web/ui/real_thumbs/
+
+# 大体积模型文件（不随仓库分发，请按说明自行下载）
+图片导演台/models/hand_landmarker.task
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx

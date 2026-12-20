@@ -1,0 +1,24 @@
+# H3 Smart LoRA Loader 依赖
+#
+# 本插件只使用 Python 标准库 + ComfyUI 自带的 safetensors,
+# 不需要安装任何新包。
+#
+# 校验命令(在 AKI Python 下运行,应全部显示 "OK"):
+#   python -c "import safetensors, json, struct; print('OK')"
+#
+# 下面列出实际用到的模块,仅作说明,不用于 pip install。
+# 三类依赖（基础运行 / 特定功能可选 / 外部权重与服务）以总说明书 README.md §3.1 为准。
+
+# 标准库
+#   json      读写 lora_notes.json
+#   os        路径处理
+#   struct    解析 safetensors 文件头
+#   time      缓存时间戳
+#   threading 缓存锁
+#   importlib (nodes.py 由 ComfyUI 加载)
+
+# ComfyUI 自带(不需安装)
+#   safetensors  读取 LoRA metadata
+#   folder_paths LoRA 下拉列表与路径解析
+#   comfy.sd      原生 load_lora_for_models
+#   comfy.utils   原生 load_torch_file

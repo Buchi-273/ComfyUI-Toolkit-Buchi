@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-20",
+  "_说明": "正交双层 Skill 系统的第2层：模型方言适配卡。每张卡仅 150~250 字，供本地 4B/9B GGUF 快速注入执行，决定语法风格、语言倾向与是否需要负向提示词。",
+  "dialects": {
+    "krea2": {
+      "display_name": "Krea 2",
+      "category": "image",
+      "preferred_skill": "krea2-image-prompt",
+      "needs_negative": false,
+      "default_negative": "",
+      "adapter_prompt": "【目标模型方言：Krea 2（对齐官方 expansion.txt）】单段流畅英文自然描述（80~150词）：忠实保留原意、严禁凭空加无关角色/物体；主体属性紧贴分组防串色；融入媒介、空间方位、自然光影与真实肌理；仅用户要求文字时用双引号包裹；严禁 SD 质量废词和 (word:1.3) 权重语法。"
+    },
+    "flux": {
+      "display_name": "FLUX / FLUX.2 Klein",
+      "category": "image",
+      "preferred_skill": "krea-klein-prompt",
+      "needs_negative": false,
+      "default_negative": "",
+      "adapter_prompt": "【目标模型方言：FLUX.2 Klein（对齐 BFL 官方）】按「主体+动作+风格+环境+光影+镜头」写成 50~150 词纯肯定英文段落（严禁 no/without 等否定句与负向词）；精准品牌色可写 Hex 色号（如 #2F5D50）；画中字用双引号包裹；多图用 \"image 1\"/\"image 2\" 指代。"
+    },
+    "flux_kontext": {
+      "display_name": "FLUX Kontext（改图）",
+      "category": "image",
+      "preferred_skill": "image-edit-prompt",
+      "needs_negative": false,
+      "default_negative": "",
+      "adapter_prompt": "【目标模型方言：FLUX Kontext 指令改图】必须用精准的英文编辑指令，严格采用「明确修改动作 + 目标区域 + 严格保持不变的锚定项（Keep the person's identity, pose, lighting, and background unchanged）」结构；禁止从零重新描述整张图。"
+    },
+    "qwen_image": {
+      "display_name": "Qwen-Image 2.1",
+      "category": "image",
+      "preferred_skill": "qwen-image21-prompt",
+      "needs_negative": false,
+      "default_negative": "",
+      "adapter_prompt": "【目标模型方言：Qwen-Image 2.1（对齐官方规范）】遵循用户输入语言（中文输中文，英文输英文），观察式陈述句描写；严禁质量口号词（8K/masterpiece）且严禁在文本里写画幅比例或分辨率（如 16:9）；多图参考用 <image1>/<image2> 标记；仅用户要求画中字时才用双引号写出文字与位置。"
+    },
+    "qwen_image_edit": {
+      "display_name": "Qwen-Image-Edit（千问改图）",
+      "category": "image",
+      "preferred_skill": "image-edit-prompt",
+      "needs_negative": false,
+      "default_negative": "",
+      "adapter_prompt": "【目标模型方言：Qwen-Image-Edit（对齐官方 edit 规范）】优先匹配用户输入语言（中文输中文），明确写清「把什么改成什么」与新元素光影融合，多图合成必须用 <image1>/<image2> 指代，末尾锁定「保持人物面部、姿态、构图和未提及区域完全不变」；严禁写画幅比例或质量废词。"
+    },
+    "moss_image": {
+      "display_name": "MOSS-Image",
+      "category": "image",
+      "preferred_skill": "moss-image-prompt",
+      "needs_negative": false,
+      "default_negative": "",
+      "adapter_prompt": "【目标模型方言：MOSS-Image】擅长结构化自然语言长提示词；按全局风格→主体构图→细节与色彩→光影氛围清晰分层描述。仅当用户明确要求画面出现文字或海报时才写文字内容与位置，否则严禁凭空添加任何文字或落款。"
+    },
+    "z_image": {
+      "display_name": "Z-Image",
+      "category": "image",
+      "preferred_skill": "prompt-optimize",
+      "needs_negative": false,
+      "default_negative": "",
+      "adapter_prompt": "【目标模型方言：Z-Image】使用简洁精准的自然语言描述（中英双语均可，偏摄影写实与清晰构图），突出主体姿态、真实皮肤/衣物材质、自然光影与景深，避免冗长重复修饰词。"
+    },
+    "sdxl": {
+      "display_name": "SDXL / Pony / Illustrious",
+      "category": "image",
+      "preferred_skill": "prompt-optimize",
+      "needs_negative": true,
+      "default_negative": "lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit, fewer digits, cropped, worst quality, low quality, normal quality, jpeg artifacts, signature, watermark, blurry, deformed",
+      "adapter_prompt": "【目标模型方言：SDXL】使用精炼高密度的英文短语/Tag 组合（逗号分隔，重点主体放最前），包含画风、主体特征、服装姿态、场景、光影与镜头；避免长篇叙事废话；适合搭配负向提示词剔除畸形和低画质。"
+    },
+    "sd15": {
+      "display_name": "Stable Diffusion 1.5",
+      "category": "image",
+      "preferred_skill": "prompt-optimize",
+      "needs_negative": true,
+      "default_negative": "worst quality, low quality, normal quality, lowres, bad anatomy, bad hands, extra fingers, missing fingers, blurry, watermark, signature, text, deformed, ugly",
+      "adapter_prompt": "【目标模型方言：SD 1.5】必须使用简短紧凑的英文 Tag 列表（逗号分隔，总长度控制在 60 词内），核心主体与画风置于最前，避免复杂长从句。"
+    },
+    "sd3": {
+      "display_name": "SD 3 / 3.5",
+      "category": "image",
+      "preferred_skill": "prompt-optimize",
+      "needs_negative": true,
+      "default_negative": "blurry, deformed, low quality, distorted anatomy, watermark, bad proportions",
+      "adapter_prompt": "【目标模型方言：SD 3.5】结合自然语言句式与精准视觉名词，明确主体、空间关系、光影与材质，支持引号内文字渲染。"
+    },
+    "wan": {
+      "display_name": "Wan 2.1 / 2.2（视频）",
+      "category": "video",
+      "preferred_skill": "h3-video-prompt",
+      "needs_negative": true,
+      "default_negative": "色调艳丽，过曝，静态，细节模糊不清，字幕，风格，作品，画作，画面，静止，整体发灰，最差质量，低质量，JPEG压缩残留，丑陋的，残缺的，多余的手指，画得不好的手部，画得不好的脸部，畸形的，毁容的，形态畸形的肢体，手指融合，静止不动的画面，杂乱的背景，三条腿，背景人很多，倒着走",
+      "adapter_prompt": "【目标模型方言：Wan 2.1/2.2 视频】强调真实物理运动与连贯镜头语言：明确「运镜方式（推/拉/摇/移/跟拍/固定）+ 主体连续动作轨迹 + 衣物/发丝/水火风等次级物理动态 + 光影变化」；中英文皆支持，禁止写成静态照片描述。"
+    },
+    "ltx": {
+      "display_name": "LTX-Video / LTX-2",
+      "category": "video",
+      "preferred_skill": "h3-video-prompt",
+      "needs_negative": true,
+      "default_negative": "worst quality, inconsistent motion, blurry, jittery, distorted, static image, morphing, watermark",
+      "adapter_prompt": "【目标模型方言：LTX-Video / LTX-2】必须使用单段流畅英文、现在进行时（present tense）按时间先后顺序描述：先定景别与相机运动，再写主体连贯动作与环境反应，最后点明光影氛围；避免抽象比喻和静态列表。"
+    },
+    "minimax_h3": {
+      "display_name": "MiniMax H3（音视频）",
+      "category": "video",
+      "preferred_skill": "h3-video-prompt",
+      "needs_negative": true,
+      "default_negative": "static, frozen frame, blurry, deformed limbs, extra fingers, flickering, jitter, low quality, watermark, text overlay",
+      "adapter_prompt": "【目标模型方言：MiniMax H3（对齐官方音视频规范）】原生音画联合生成模型：单镜头只指定 1 个清晰运镜意图（类型+幅度+速度，严禁冲突运镜），写清连贯物理动作与次级反馈；对白用 <d>[语言]台词</d>；多图参考用 \"Image 1 is ...\" 绑定；推荐按 integrated_multimodal_description / overall_soundscape / non_diegetic_music 三段分离画面动作、环境音与配乐。"
+    },
+    "hunyuanvideo": {
+      "display_name": "HunyuanVideo",
+      "category": "video",
+      "preferred_skill": "h3-video-prompt",
+      "needs_negative": true,
+      "default_negative": "low quality, blurry, jittery motion, distorted face, extra limbs, static frame, watermark",
+      "adapter_prompt": "【目标模型方言：HunyuanVideo】使用电影级自然语言描述，明确镜头运动、主体动作幅度与节奏、环境光影变化与真实质感。"
+    }
+  }
+}

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Image Director-Buchi · 图像导演台</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" class="left-cl">
+
+  <!-- ═══════════ 顶部工具栏 ═══════════ -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">B</span>
+      <span class="brand-txt"><b>图像导演台</b><i>Image Director</i></span>
+    </div>
+    <button class="scene-name" data-a="renameScene" title="点击重命名场景">
+      <span class="sdot"></span><span data-r="sceneName">未命名场景</span>
+    </button>
+    <!-- 自由观察提示（2026-10-17 从画布里挪出来）：编辑视角离开出图机位时才出现。
+         用户：「这个提醒放在最上边，画布外边，不要在画布里」—— 画布顶部原来正盖着
+         画幅框上缘，看着像画布的一部分。 -->
+    <!-- 2026-11-03 视角合并：原来的「自由观察中·出图机位未变」胶囊取消 ——
+         滚轮/拖动现在直接改出图机位，正常操作不会出现"看到的不是出图"。
+         这块只剩唯一一个用途：点手部关节自动推近的**手部特写（放大镜）**，
+         此时出图机位确实没变，得说清楚，并给个退出入口（Esc 同效）。 -->
+    <div class="free-badge" data-r="freeBadge">
+      <span class="fb-dot"></span>
+      <span class="fb-t">手部特写中 · 出图仍是当前机位</span>
+      <button class="fb-b" data-a="backToCam">退出特写</button>
+    </div>
+    <div class="sp"></div>
+    <!-- 2026-11-03 用户：「把下边的动作或镜头名字这全部挪到右上角红框位置」——
+         原来那个块浮在画布右上角（还带「⇄ 替换」「＋ 添加」两个按钮、挡着人偶肩膀），
+         现在搬到顶栏这个空位上：左边名字、右边两个键，画布上什么都不留。
+         名字是「当前动作 · 镜头」两段：动作来自姿势卡，镜头来自机位卡。 -->
+    <div class="tb-name" data-r="tbName" title="当前动作 ｜ 镜头">
+      <span class="tb-nm" data-r="tbPoseName">自然站立</span>
+      <span class="tb-sub" data-r="tbCamName"></span>
+    </div>
+    <div class="tb-group">
+      <button class="tbtn" data-a="undo" title="撤销：退回上一次调整（Ctrl+Z）">
+        <span class="gi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h11a5 5 0 0 1 0 10h-4"/><path d="m8 5-4 4 4 4"/></svg></span>撤销</button>
+      <!-- 2026-11-03 用户定义：「重做」= 人偶返回到第一次载入画布时候的样子。
+           它**不是**前进（前进已按用户要求彻底取消，Ctrl+Y 也改走这条）。
+           原来的「恢复」键语义被它完全覆盖，已删；
+           原来的「添加到自定义」也挪进右栏「库管理」的「＋ 当前动作存为新卡」。 -->
+      <button class="tbtn" data-a="redo" title="重做：让画布上的人偶回到刚载入时的样子（Ctrl+Y）">
+        <span class="gi"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4.5V10h5.5"/></svg></span>重做</button>
+    </div>
+    <!-- 提示条（2026-10-15 用户要求）：一律放这里 —— 顶栏中间，**永远不占画布**。
+         原来它 fixed 在画面底部（bottom:210px），正好压在画布下缘，挡着看人偶。 -->
+    <div class="toast-wrap" data-r="toastWrap"></div>
+  </header>
+
+  <!-- ═══════════ 左：场景列表（原图 ｜ 姿态骨骼图） ═══════════ -->
+  <aside class="side left">
+    <div class="side-head">
+      <span class="sh-title" data-r="leftTitle">原图</span>
+      <span class="pill" data-r="charCount">0</span>
+      <div class="sp"></div>
+      <button class="ibtn" data-a="toggleLeft" title="收起左侧栏，中间操作空间更大">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
+    </div>
+    <div class="char-list" data-r="charList"></div>
+    <div class="side-foot">
+      <button class="fbtn" data-a="addChar" title="再加一个人物">＋ 人物</button>
+      <button class="fbtn" data-a="renameChar" title="重命名当前人物">重命名</button>
+      <button class="fbtn danger" data-a="delChar" title="删掉当前人物">删除</button>
+    </div>
+  </aside>
+
+  <!-- ═══════════ 中：三维编辑区 ═══════════ -->
+  <main class="side mid">
+    <!-- ⚠️ 2026-10-14 用户要求把这一整行工具栏清掉：
+     *  · 左上「正面 / 侧面 / 背面」三个 seg —— 那三个角度在镜头库里本来就有对应的
+     *    机位卡片，属于重复入口；要换个角度看人偶，直接拖画布或滚轮。
+     *  · 「拖动关节」—— 默认就是关节模式，按钮没有意义。
+     *  · 「手部编辑」—— 手部在右栏「手部」分区里逐指调，芯片没用。
+     *  · 「显示骨骼」「地面网格」—— 默认就显示，不用开关。
+     *  · 「聚焦人物」—— 没有实际作用。
+     * 一行按钮删空之后整条 .view-bar 也一并去掉（画布多出约 40px 高）。
+     * 「自由观察」提示改成浮在**画布顶部**中间的小胶囊（2026-10-15 从画布底部挪上来 ——
+     * 原来贴着人偶脚边，挡住了看腿部姿势）：pointer-events 只给按钮，胶囊不吃拖动。 -->
+    <div class="stage" data-r="stage">
+      <canvas data-r="gl"></canvas>
+      <canvas data-r="ov"></canvas>
+      <div class="loadmask" data-r="loadMask"><span class="spin"></span><i>正在加载三维人偶…</i></div>
+      <!-- 2026-11-03 用户：「把下边的动作或镜头名字这全部挪到右上角红框位置」。
+           原来这块浮在画布右上角（姿势名 + ⇄替换 + ＋添加），会挡住人偶肩膀；
+           现在名字进顶栏、两个按钮进右栏「库管理」，画布上一个浮层都不剩。 -->
+      <div class="gizmo-hud" data-r="hud">
+        <span class="hud-row"><em>选中关节</em><b data-r="hudJoint">未选中</b></span>
+      </div>
+    </div>
+
+    <div class="stage-foot">
+      <div class="qhand-bar" data-r="qhandBar" title="高频手型一键切换（作用于所选侧）">
+        <button class="qhand-side" data-qhside="l" title="仅左手">左</button>
+        <button class="qhand-side" data-qhside="r" title="仅右手">右</button>
+        <button class="qhand-side on" data-qhside="both" title="同时应用到双手">双</button>
+        <i class="qhand-sep"></i>
+        <button class="qhand-btn" data-qh="自然放松">放松</button>
+        <button class="qhand-btn" data-qh="完全张开">张开</button>
+        <button class="qhand-btn" data-qh="握拳">握拳</button>
+        <button class="qhand-btn" data-qh="比V">比V</button>
+        <button class="qhand-btn" data-qh="指向前方">指点</button>
+        <button class="qhand-btn" data-qh="抓握">抓握</button>
+        <button class="qhand-btn" data-qh="握持枪械">持枪</button>
+        <button class="qhand-btn" data-qh="双手施法">施法</button>
+      </div>
+      <div class="sp" style="display:none"></div>
+      <span class="model-warn" data-r="modelWarn" hidden></span>
+      <span class="ftag dim" data-r="footHint">拖动关节手柄可摆姿</span>
+    </div>
+  </main>
+
+  <!-- ═══════════ 右：精细控制面板 ═══════════ -->
+  <aside class="side right">
+    <div class="side-head">
+      <!-- 右栏两个**并列**的一级页（2026-10-30 用户拍板）：
+             ① 精细控制 = 改变当前状态（关节 / 手 / 站位 / 机位 / 画幅）
+             ② 素材管理 = 决定「存成什么」和「哪些出图」
+           两页互不包含、互不越界：精细控制里永远没有素材列表，
+           素材管理里永远没有关节滑块。数字角标 = 输出清单条数。 -->
+      <div class="sh-tabs" data-r="shTabs">
+        <button class="sh-tab on" data-rtab="op">精细控制</button>
+        <button class="sh-tab" data-rtab="asset">素材管理<span class="n" data-r="pickCount">0</span></button>
+        <!-- 2026-11-03 用户：「素材管理旁边，帮我增加一个库管理」，随后又明确：
+             「我原本希望的是用户点击动作库或者镜头库里的素材，然后点击库管理的时候
+               库管理里显示的是当前被点击素材的具体信息……而不是在这里再单独呈现一次动作库和镜头库」。
+             所以这一页 = **当前那一张素材的详情**（大图 + 名字 + 分类路径），
+             替换 / 改名 / 换分类 / 还原原厂 / 删除 / 另存为新卡都在这儿做，不再摆第二套库。 -->
+        <button class="sh-tab" data-rtab="lib" title="看当前这张素材的详情：换成画布上刚调好的样子、改名、换分类、删除，或另存为新卡">库管理</button>
+      </div>
+      <div class="sp"></div>
+      <button class="ibtn" data-a="collapseAll" title="把这个分区里的细分项（关节分组 / 手指）全部收起来">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m6 15 6-6 6 6"/></svg></button>
+    </div>
+    <div class="pane" data-r="pane"></div>
+  </aside>
+
+  <!-- ═══════════ 底：模板库（动作 / 镜头 / 表情） ═══════════ -->
+  <footer class="bottom">
+    <div class="bot-head">
+      <div class="lib-tabs" data-r="libTabs">
+        <!-- 2026-10-31：底部「素材库」页签删掉（用户：「本身在右边有素材管理，不要素材库」），
+             素材只从右栏「素材管理」看。剩下的三个是「动作 / 镜头 / 表情」。 -->
+        <button class="lib-tab on" data-lib="动作" title="姿势库：基础站姿 / 站立摆姿 / 手部小动作 / 行走移动 / 坐 / 蹲 / 跪 / 卧 / 上半身特写，卡面是真人图">动作库</button>
+        <button class="lib-tab" data-lib="镜头">镜头库</button>
+        <button class="lib-tab" data-lib="表情">表情库</button>
+      </div>
+      <input class="search" data-r="search" placeholder="搜索姿势，例如：站立 / 坐 / 跪 / 扭身">
+      <div class="cat-row" data-r="catRow"></div>
+      <div class="sp"></div>
+      <button class="lib-exp-btn" data-a="toggleLibExpand" data-r="libExpBtn" title="展开/收起多行动作库">展开 ▴</button>
+    </div>
+    <div class="preset-row" data-r="presetRow"></div>
+  </footer>
+
+  <!-- 素材放大预览：双击左栏的场景素材 → 原图 + 姿态图并排看大图 -->
+  <div class="asset-zoom" data-r="assetZoom"></div>
+
+</div>
+
+<script type="module" src="app.mjs"></script>
+</body>
+</html>

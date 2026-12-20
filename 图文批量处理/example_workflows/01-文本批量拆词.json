@@ -1,0 +1,176 @@
+{
+ "last_node_id": 3,
+ "last_link_id": 2,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "TXTBuchiTextLoad",
+   "pos": [
+    60,
+    200
+   ],
+   "size": [
+    400,
+    240
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "提示词",
+     "type": "STRING",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TXTBuchiTextLoad"
+   },
+   "widgets_values": [
+    "[]",
+    "",
+    true,
+    "",
+    false
+   ]
+  },
+  {
+   "id": 2,
+   "type": "TXTBuchiTextBatch",
+   "pos": [
+    520,
+    180
+   ],
+   "size": [
+    420,
+    520
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "文本处理",
+     "type": "STRING",
+     "link": null
+    },
+    {
+     "name": "文本批量加载",
+     "type": "STRING",
+     "link": 1
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null
+    }
+   ],
+   "outputs": [
+    {
+     "name": "提示词",
+     "type": "STRING",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "条件",
+     "type": "CONDITIONING",
+     "links": [],
+     "slot_index": 1
+    },
+    {
+     "name": "配对批量图片",
+     "type": "TB_PAIR",
+     "links": [],
+     "slot_index": 2
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TXTBuchiTextBatch"
+   },
+   "widgets_values": [
+    "[]",
+    0,
+    "out",
+    "smart",
+    "|",
+    true,
+    "170x132",
+    false,
+    "",
+    "",
+    false
+   ]
+  },
+  {
+   "id": 3,
+   "type": "PreviewAny",
+   "pos": [
+    1000,
+    240
+   ],
+   "size": [
+    300,
+    160
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": []
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   1,
+   "STRING"
+  ],
+  [
+   2,
+   2,
+   0,
+   3,
+   0,
+   "STRING"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.85,
+   "offset": [
+    0,
+    0
+   ]
+  }
+ },
+ "version": 0.4
+}

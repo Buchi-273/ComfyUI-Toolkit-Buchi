@@ -1,0 +1,16 @@
+[project]
+name = "comfyui-image-director-buchi"
+version = "0.1.0"
+description = "Image Director-Buchi —— 三维人物姿态 / 站位 / 镜头导演台。为 AI 漫剧与分镜制作提供可编辑、可保存、可复用的姿态与构图工具。"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+# 不由本包自动安装任何 pip 依赖。
+# 姿势识别所需 onnxruntime 与模型权重需用户自备，见总说明书 README.md §3.1。
+dependencies = []
+
+# 本项目未设公开代码仓库，故不声明 Repository / project.urls 字段。
+
+[tool.comfy]
+PublisherId = "buchi"
+DisplayName = "Image Director-Buchi"
+Icon = ""

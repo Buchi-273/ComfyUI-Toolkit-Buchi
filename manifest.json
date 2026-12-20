@@ -1,0 +1,227 @@
+{
+  "name": "ComfyUI-Toolkit-Buchi",
+  "display_name": "不吃谢谢 Buchi 插件工具箱",
+  "version": "4.0.0",
+  "schema_version": 2,
+  "updated": "2026-12-19",
+  "manual": "README.md",
+  "agent_instruction": "读到本文件时：1) 先用一两句话告诉用户这个工具箱装了哪几个插件；2) 按 plugins[].purpose 逐个说明用途，并给出 plugins[].nodes[].display 作为菜单里能搜到的名字；3) 告诉用户 example_workflows 里的示例可以直接拖进画布；4) 用户追问细节时再读对应 docs 文件。不要逐字念全文，不要念路径。",
+  "search_keywords": [
+    "buchi",
+    "Buchi",
+    "不吃",
+    "不吃谢谢"
+  ],
+  "identity_rules": {
+    "directory": "中文目录名，给人看的，可以随时改",
+    "id": "英文插件 ID，程序的真实身份，前端 URL 与数据目录都用它，不改",
+    "node_type": "NODE_CLASS_MAPPINGS 的 key，旧工作流靠它，永久不改"
+  },
+  "data_root": "<ComfyUI 当前用户目录>/ComfyUI-Toolkit-Buchi-Data（跟随 --user-directory；可用 BUCHI_TOOLKIT_DATA_ROOT 覆盖）",
+  "load_mechanism": "custom_nodes 只扫一层，本目录的 __init__.py 按 manifest 把每个二级目录当独立插件包导入，合并 NODE_CLASS_MAPPINGS / NODE_DISPLAY_NAME_MAPPINGS，并以固定英文 ID 注册 EXTENSION_WEB_DIRS；加载结果写入数据根目录的 load_status.json",
+  "plugins": [
+    {
+      "id": "buchi_manager",
+      "name": "Buchi管理",
+      "directory": "Buchi管理",
+      "module_path": "Buchi管理/__init__.py",
+      "entrypoint": "__init__.py",
+      "version": "1.0.0",
+      "purpose": "ComfyUI 综合管理台：当前工作流美化与模型自动校准（原模型自动填充）、工作流库、模型管理、LoRA 管理与图片管理。",
+      "entry": "左侧边栏「Buchi管理」入口（没有节点）",
+      "web": {
+        "key": "buchi_manager",
+        "directory": "./web"
+      },
+      "data": {
+        "root": "model_auto_adapter",
+        "migrate_from": [
+          "user/default/Model-Auto-Adapter-Buchi-Data"
+        ]
+      },
+      "enabled": true,
+      "dependencies": [],
+      "nodes": [],
+      "example_workflows": [],
+      "docs": "docs/01-Model-Auto-Adapter-Buchi.md"
+    },
+    {
+      "id": "smart_buchi",
+      "name": "智能模型路由",
+      "directory": "智能模型路由",
+      "module_path": "智能模型路由/__init__.py",
+      "entrypoint": "__init__.py",
+      "version": "1.0.0",
+      "purpose": "一次挂多个模型与多个 LoRA（按 order 叠加强度），自动带出触发词与备注；『智能路由节点』用模型控制/LoRA控制/提示词三根线统管整条链。",
+      "web": {
+        "key": "smart_buchi",
+        "directory": "./web"
+      },
+      "data": {
+        "root": "smart_buchi",
+        "migrate_from": [
+          "model_notes.json",
+          "lora_notes.json",
+          "smart_routes.json",
+          "function_templates.json"
+        ]
+      },
+      "enabled": true,
+      "dependencies": [],
+      "nodes": [
+        {
+          "type": "H3SmartModelLoader",
+          "display": "不吃谢谢😊-智能模型加载（Buchi）"
+        },
+        {
+          "type": "H3SmartLoRALoader",
+          "display": "不吃谢谢😊-智能Lora加载（Buchi）"
+        },
+        {
+          "type": "H3SmartRouter",
+          "display": "不吃谢谢😊-智能路由节点（Buchi）"
+        }
+      ],
+      "example_workflows": [
+        "智能模型路由/example_workflows/01-智能加载-文生图.json"
+      ],
+      "docs": "docs/02-Smart-Buchi.md"
+    },
+    {
+      "id": "batch_buchi",
+      "name": "图文批量处理",
+      "directory": "图文批量处理",
+      "module_path": "图文批量处理/__init__.py",
+      "entrypoint": "__init__.py",
+      "version": "1.0.0",
+      "purpose": "卡片式管理提示词与图片：读文件夹汇总文本、拆 TXT、按序号批量驱动生图、图配文批量配对。",
+      "web": {
+        "key": "batch_buchi",
+        "directory": "./web"
+      },
+      "data": {
+        "root": "batch_buchi",
+        "migrate_from": [
+          {
+            "from": "custom_nodes/ComfyUI-Toolkit-Buchi/图文批量处理/_files",
+            "to": "_files"
+          },
+          {
+            "from": "custom_nodes/ComfyUI-Toolkit-Buchi/图文批量处理/_tmp",
+            "to": "_tmp"
+          }
+        ]
+      },
+      "enabled": true,
+      "dependencies": [],
+      "nodes": [
+        {
+          "type": "TXTBuchiTextBatch",
+          "display": "不吃谢谢😊-文本批量处理（Buchi）"
+        },
+        {
+          "type": "TXTBuchiTextLoad",
+          "display": "不吃谢谢😊-文本批量加载（Buchi）"
+        },
+        {
+          "type": "TXTBuchiImageBatch",
+          "display": "不吃谢谢😊-图片批量加载（Buchi）"
+        }
+      ],
+      "example_workflows": [
+        "图文批量处理/example_workflows/01-文本批量拆词.json",
+        "图文批量处理/example_workflows/02-图片批量收集.json"
+      ],
+      "docs": "docs/03-batch-Buchi.md"
+    },
+    {
+      "id": "image_director_buchi",
+      "name": "图片导演台",
+      "directory": "图片导演台",
+      "module_path": "图片导演台/__init__.py",
+      "entrypoint": "__init__.py",
+      "version": "1.0.0",
+      "purpose": "三维人偶摆姿势/站位/镜头，输出 OpenPose 18 点骨架图（接 ControlNet）与同姿势人偶图；外部识别好的姿态可从 pose_in 传入。",
+      "web": {
+        "key": "image_director_buchi",
+        "directory": "./web"
+      },
+      "data": {
+        "root": "image_director_buchi",
+        "migrate_from": [
+          {
+            "from": "custom_nodes/ComfyUI-Toolkit-Buchi/图片导演台/data",
+            "to": "data"
+          },
+          {
+            "from": "custom_nodes/ComfyUI-Toolkit-Buchi/图片导演台/models",
+            "to": "models"
+          }
+        ]
+      },
+      "enabled": true,
+      "dependencies": [],
+      "nodes": [
+        {
+          "type": "ImageDirectorBuchi",
+          "display": "不吃谢谢😊-图像导演台（Buchi）"
+        }
+      ],
+      "example_workflows": [
+        "图片导演台/example_workflows/01-导演台-姿态骨架图.json"
+      ],
+      "docs": "docs/04-Image-Director-Buchi.md"
+    },
+    {
+      "id": "skill_director_buchi",
+      "name": "skill总监",
+      "directory": "skill总监",
+      "module_path": "skill总监/__init__.py",
+      "entrypoint": "__init__.py",
+      "version": "1.0.0",
+      "purpose": "在工作流里调大模型（Ollama / OpenAI 兼容）按 Skill 处理文本或反推图片，输出处理后文本；带管理控制台。",
+      "web": {
+        "key": "skill_director_buchi",
+        "directory": "./web/js"
+      },
+      "data": {
+        "root": "skill_director_buchi",
+        "migrate_from": [
+          {
+            "from": "custom_nodes/ComfyUI-Toolkit-Buchi/skill总监/skills",
+            "to": "skills"
+          },
+          {
+            "from": "custom_nodes/ComfyUI-Toolkit-Buchi/skill总监/config",
+            "to": "config"
+          },
+          {
+            "from": "custom_nodes/ComfyUI-Toolkit-Buchi/skill总监/logs",
+            "to": "logs"
+          },
+          {
+            "from": "custom_nodes/ComfyUI-Toolkit-Buchi/skill总监/registries",
+            "to": "registries"
+          }
+        ]
+      },
+      "enabled": true,
+      "dependencies": [],
+      "nodes": [
+        {
+          "type": "不吃谢谢🙂-Skill总监",
+          "display": "不吃谢谢🙂-Skill总监（Buchi）"
+        }
+      ],
+      "example_workflows": [
+        "skill总监/example_workflows/01-Skill总监-文本处理.json"
+      ],
+      "docs": "docs/05-SkillDirector-Buchi.md"
+    }
+  ],
+  "totals": {
+    "plugins": 5,
+    "nodes": 8,
+    "example_workflows": 6
+  }
+}

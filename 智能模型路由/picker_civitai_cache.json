@@ -1,0 +1,742 @@
+{
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Krea2\\Krea2-moodyKrea2Mix_v8_int8_convrot.safetensors": {
+    "sig": "13789287384:1790171168",
+    "url": "https://civitai.com/models/2731187?modelVersionId=3327244"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Krea2\\Krea2-大师pornmasterKrea2_v25Turbo_int8_convrot.safetensors": {
+    "sig": "14132261795:1790169307",
+    "url": "https://civitai.com/models/2735032?modelVersionId=3171380"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Minimax_H3\\fl2va-T2V  I2V FL2V\\minimax_h3_fl2va_pruned_int8_convrot.safetensors": {
+    "sig": "20970379616:1786267549",
+    "url": "https://civitai.com/models/2830065?modelVersionId=3193337"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Minimax_H3\\ref2va- R2V  V2V  RV2V\\minimax_h3_ref2va_pruned_int8_convrot.safetensors": {
+    "sig": "20970379616:1786267757",
+    "url": "https://civitai.com/models/2830065?modelVersionId=3193385"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Minimax_H3\\二次放大用\\minimax_h3_fl2va_pruned_w4a8_mixed.safetensors": {
+    "sig": "12540858008:1788678879",
+    "url": "https://civitai.com/models/2830065?modelVersionId=3207975"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Minimax_H3\\二次放大用\\minimax_h3_ref2va_pruned_w4a8_mixed.safetensors": {
+    "sig": "11770657048:1788679018",
+    "url": "https://civitai.com/models/2830065?modelVersionId=3207975"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Moss\\Moss-snofsMossV1SFT_int8ConvRot-25步★★★.safetensors": {
+    "sig": "5413694664:1795886429",
+    "url": "https://civitai.com/models/3057904?modelVersionId=3479119"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Moss\\Moss-绮真RefinedRealism_v3050steps_int8-25步★★★.safetensors": {
+    "sig": "5413861200:1795886313",
+    "url": "https://civitai.com/models/3013588?modelVersionId=3457906"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Moss\\Moss_Turbo-winpic_v1_int8-8步★★.safetensors": {
+    "sig": "5413685832:1795886794",
+    "url": "https://civitai.com/models/3054983?modelVersionId=3474936"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Qwen\\Qwen21-noctQUncensoredRealismBuiltOn_v40Base_int8_convrot.safetensors": {
+    "sig": "7256784368:1790956355",
+    "url": "https://civitai.com/models/2958896?modelVersionId=3372040"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Qwen\\qwen_image_2.1_turbo_int8_convrot.safetensors": {
+    "sig": "7256783064:1794129284",
+    "url": "https://civitai.com/models/2951557?modelVersionId=3394623"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\flux-2-klein\\flux-2-klein-9b-fp8.safetensors": {
+    "sig": "9433061528:1784990894",
+    "url": "https://civitai.com/models/2363950?modelVersionId=2658598"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\zimage\\ZiT-超越真实BEYOND REALITY-V30.safetensors": {
+    "sig": "12309881296:1795886944",
+    "url": "https://civitai.com/models/1090420?modelVersionId=2648189"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\zimage\\moodyProMix_collectorsEdition（W）.safetensors": {
+    "sig": "12309876368:1788194785",
+    "url": "https://civitai.com/models/620406?modelVersionId=3161628"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\zimage\\z_image_turbo_bf16.safetensors": {
+    "sig": "12309866400:1795268794",
+    "url": "https://civitai.com/models/2168935?modelVersionId=2442439"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-KREA2turboNSW.safetensors": {
+    "sig": "28654368:1784987409",
+    "url": "https://civitai.com/models/2740033?modelVersionId=3081369"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-MysticXXX_v2.safetensors": {
+    "sig": "228587728:1784987427",
+    "url": "https://civitai.com/models/2728644?modelVersionId=3083062"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-MysticXXX_v2_轻量.safetensors": {
+    "sig": "13837280:1784987411",
+    "url": "https://civitai.com/models/2742336?modelVersionId=3084226"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-NSW+.safetensors": {
+    "sig": "799898240:1784987534",
+    "url": "https://civitai.com/models/2742640?modelVersionId=3084588"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-nud3.safetensors": {
+    "sig": "228587712:1784987482",
+    "url": "https://civitai.com/models/2174081?modelVersionId=3066702"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-realism_engine_v2.safetensors": {
+    "sig": "1562410296:1784987627",
+    "url": "https://civitai.com/models/2688234?modelVersionId=3070702"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-realism_engine_v2_轻量.safetensors": {
+    "sig": "42939840:1784987570",
+    "url": "https://civitai.com/models/2742336?modelVersionId=3086201"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-snofs_v1.safetensors": {
+    "sig": "1562410272:1784987702",
+    "url": "https://civitai.com/models/1972981?modelVersionId=3072664"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-snofs_v1_轻量.safetensors": {
+    "sig": "42939816:1784987625",
+    "url": "https://civitai.com/models/2742336?modelVersionId=3089248"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-功能\\Krea2-BBW型thickness.safetensors": {
+    "sig": "228587776:1784987359",
+    "url": "https://civitai.com/models/2478103?modelVersionId=3081382"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-功能\\Krea2-nice_body.safetensors": {
+    "sig": "234681088:1784987400",
+    "url": "https://civitai.com/models/2745000?modelVersionId=3087536"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-功能\\Krea2-滑块-肤色skintone_krea2_loraholic.safetensors": {
+    "sig": "7202992:1784983029",
+    "url": "https://civitai.com/models/2540631?modelVersionId=3090199"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-功能\\Krea2-滑块-胸尺寸breast_size_krea2_loraholic.safetensors": {
+    "sig": "21486728:1784987329",
+    "url": "https://civitai.com/models/2540187?modelVersionId=3070456"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-功能\\Krea2-腰T比pawg_krea2.safetensors": {
+    "sig": "114325232:1784987382",
+    "url": "https://civitai.com/models/1888846?modelVersionId=3071384"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-功能\\Krea2-足美学Barphot_K2_V1.safetensors": {
+    "sig": "228587712:1784987449",
+    "url": "https://civitai.com/models/2391597?modelVersionId=3087419"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-风格\\Krea2-25D动漫Semi_Real_Anime_V2_NSW.safetensors": {
+    "sig": "228587792:1784986960",
+    "url": "https://civitai.com/models/2741736?modelVersionId=3093169"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\w配合原版模型使用\\Qwen21-NSW Qwen by TheseAlpacas V2.safetensors": {
+    "sig": "79744352:1790955462",
+    "url": "https://civitai.com/models/2958918?modelVersionId=3357315"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-Mystic-XXX-ZIT-V6.safetensors": {
+    "sig": "222198192:1788435869",
+    "url": "https://civitai.com/models/2206377?modelVersionId=2834408"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-滑块-衣服naked_loraholic.safetensors": {
+    "sig": "202082016:1788436096",
+    "url": "https://civitai.com/models/2629992?modelVersionId=2952826"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-身材body-BBW.safetensors": {
+    "sig": "140160108:1788435863",
+    "url": "https://civitai.com/models/2496035?modelVersionId=2805884"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块-杯尺寸breast_size_v2_loraholic.safetensors": {
+    "sig": "32014184:1788436069",
+    "url": "https://civitai.com/models/2540187?modelVersionId=2942237"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax-H3-image\\moss_sft_4step_chk60000_rank_64_lora_comfyui.safetensors": {
+    "sig": "594633680:1796482170",
+    "url": "https://civitai.com/models/3006599?modelVersionId=3501275"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\H3电影感V2.0.safetensors": {
+    "sig": "155110296:1794576738",
+    "url": "https://civitai.com/models/2890588?modelVersionId=3417955"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\H3真实质感影帝表演lora.safetensors": {
+    "sig": "310168776:1794576792",
+    "url": "https://civitai.com/models/3038259?modelVersionId=3452732"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\Motion_Repair_V2（连续动作修复）.safetensors": {
+    "sig": "155110272:1791363259",
+    "url": "https://civitai.com/models/2890788?modelVersionId=3366092"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\加速\\minimax_h3_dmad_full_dareties_v4_step600_comfy_fro（金鱼推）.safetensors": {
+    "sig": "956743688:1792160104",
+    "url": "https://civitai.com/models/2837571?modelVersionId=3391964"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\加速\\minimax_h3_turbo_4step_ema_ckpt850_pruned_comfyui.safetensors": {
+    "sig": "620285592:1788676745",
+    "url": "https://civitai.com/models/2837571?modelVersionId=3202732"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\打斗\\H3_Fight_Flow_V1（打斗流畅度）.safetensors": {
+    "sig": "155110296:1792159976",
+    "url": "https://civitai.com/models/2989579?modelVersionId=3389879"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\打斗\\JOKER141 Bunny_weapon_combatV1（武器战斗）.safetensors": {
+    "sig": "155110272:1790512979",
+    "url": "https://civitai.com/models/2904053?modelVersionId=3283995"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\打斗\\JOKER141H3_Combat_V2（基础战斗）.safetensors": {
+    "sig": "155110280:1790518152",
+    "url": "https://civitai.com/models/2853878?modelVersionId=3246572"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\Qwen2.1_万物移除Remove_GH.safetensors": {
+    "sig": "159436392:1794118177",
+    "url": ""
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\Qwen2.1 一致性无偏移_GH_V1.0.safetensors": {
+    "sig": "159436400:1794117948",
+    "url": ""
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Krea2\\Krea2-大师pornmasterKrea2_v31_int8_convrot.safetensors": {
+    "sig": "14132268176:1796406642",
+    "url": "https://civitai.com/models/2735032?modelVersionId=3248918"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Krea2\\Krea2-大师pornmasterKrea2_v4_int8_convrot.safetensors": {
+    "sig": "14132270197:1796406940",
+    "url": "https://civitai.com/models/2735032?modelVersionId=3373630"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\滑块\\Krea2-足美学Barphot_K2_V1.safetensors": {
+    "sig": "228587712:1784987449",
+    "url": "https://civitai.com/models/2391597?modelVersionId=3087419"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\Krea-2-Turbo_Style_midjourney_GildedLuminous_Mugi_v1.0_c1-st6000.safetensors": {
+    "sig": "234680656:1796643110",
+    "url": ""
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\小红书经典款.safetensors": {
+    "sig": "228616016:1796644026",
+    "url": "https://civitai.com/models/2933016?modelVersionId=3327891"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\diffusion_models\\Krea2\\Kroma\\Krea2-Kroma-IntoRealismKrea2V6_int8_convrot-★★★真实高清.safetensors": {
+    "sig": "13494716472:1796561751",
+    "url": "https://civitai.com/models/3068321?modelVersionId=3495142"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\skindetails_krea2_loraholic.safetensors": {
+    "sig": "7203000:1796834598",
+    "url": "https://civitai.com/models/2682644?modelVersionId=3097834"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\效果风格\\krea2_style_reference.safetensors": {
+    "sig": "457111760:1796646101",
+    "url": "https://civitai.com/models/2764349?modelVersionId=3111281"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\效果风格\\krea2_单色水墨画风darkbrush.safetensors": {
+    "sig": "469291992:1796646078",
+    "url": "https://civitai.com/models/2726235?modelVersionId=3064381"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\krea2_bloomGirlsUltraRealism(BloomGirls超写实)-coolstrad-1.0.safetensors": {
+    "sig": "469315368:1796834914",
+    "url": "https://civitai.com/models/2735553?modelVersionId=3191538"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\krea2_lenovoUltraReal(联想UltraReal)-Narugoku-1.0.safetensors": {
+    "sig": "114324736:1796834528",
+    "url": "https://civitai.com/models/1662740?modelVersionId=3075606"
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\krea2_暗底空灵发光dark-ethereal-luminous.safetensors": {
+    "sig": "234676792:1796999775",
+    "url": ""
+  },
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\krea2_液态铬全息iridescent-chrome-holographic.safetensors": {
+    "sig": "234676792:1796999802",
+    "url": ""
+  },
+  "F:/ComfyUI-aki-v3/ComfyUI/models\\loras\\Krea2_LoRA\\视觉风格\\krea2_暗底空灵发光dark-ethereal-luminous.safetensors": {
+    "sig": "234676792:1796999775",
+    "url": "https://huggingface.co/ilkerzgi/krea-2-dark-ethereal-luminous-lora",
+    "src": "sidecar",
+    "site": "huggingface"
+  },
+  "F:/ComfyUI-aki-v3/ComfyUI/models\\loras\\Krea2_LoRA\\视觉风格\\krea2_液态铬全息iridescent-chrome-holographic.safetensors": {
+    "sig": "234676792:1796999802",
+    "url": "https://huggingface.co/ilkerzgi/krea-2-iridescent-chrome-holographic-lora",
+    "src": "sidecar",
+    "site": "huggingface"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\flux-2-klein\\flux_2-turbo-lora_comfyui.safetensors": {
+    "sig": "2760814880:1782034502",
+    "url": "https://civitai.com/models/2267613",
+    "src": "search",
+    "civName": "FLUX2.D Turbo 8-Step Lora for ComfyUI",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\flux-2-klein\\klein 一致性增强.safetensors": {
+    "sig": "331379600:1795257648",
+    "url": "https://civitai.com/models/2324991",
+    "src": "search",
+    "civName": "Klein Anatomy / Quality Fixer",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\krea2-n\\krea2-realism-v2【真实感v2】.safetensors": {
+    "sig": "1562410344:1784987619",
+    "url": "https://civitai.com/models/3016926",
+    "src": "search",
+    "civName": "Krea2_Realism_Fusion",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\krea2-编辑\\krea2-编辑identity_edit_v1_2.safetensors": {
+    "sig": "1828256432:1787480833",
+    "url": "https://civitai.com/models/2761113",
+    "src": "search",
+    "civName": "Krea 2 Identity Edit",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\krea2-编辑\\krea2_identity_edit_v2_r128【换脸一致r128】.safetensors": {
+    "sig": "914188768:1796407924",
+    "url": "https://civitai.com/models/2761113",
+    "src": "search",
+    "civName": "Krea 2 Identity Edit",
+    "score": 0.75,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\krea2-编辑\\krea2_identity_edit_v2【换脸一致】.safetensors": {
+    "sig": "1828285728:1796407944",
+    "url": "https://civitai.com/models/2761113",
+    "src": "search",
+    "civName": "Krea 2 Identity Edit",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\写实\\realism 真实感.safetensors": {
+    "sig": "6719408:1796642677",
+    "url": "https://civitai.com/models/166609",
+    "src": "search",
+    "civName": "Realism By Stable Yogi (Pony)",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\动漫-2d\\krea2-missile228风格_c1-st5000.safetensors": {
+    "sig": "234680592:1784987097",
+    "url": "https://civitai.com/models/2752302",
+    "src": "search",
+    "civName": "[krea2] MISSILE228 style",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\动漫-2d\\krea2-动漫umina_krea2_v1.safetensors": {
+    "sig": "229932352:1784986916",
+    "url": "https://civitai.com/models/2686522",
+    "src": "search",
+    "civName": "AI画风 umina style 1【anima/krea2/moss】",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\动漫-2d\\krea2-动漫yukan-style.safetensors": {
+    "sig": "234680584:1784986952",
+    "url": "https://civitai.com/models/2746952",
+    "src": "search",
+    "civName": "[krea2]yukan-style",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\动漫-2d\\krea2-动漫角色融合anime character fusion.safetensors": {
+    "sig": "228587712:1784986872",
+    "url": "https://civitai.com/models/3071573",
+    "src": "search",
+    "civName": "Gingerbread Gothic Maid - Anime Character [Krea 2]",
+    "score": 0.75,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\动漫-2d\\krea2-奇幻现实fantasyrealism.safetensors": {
+    "sig": "234704064:1784987143",
+    "url": "https://civitai.com/models/2732631",
+    "src": "search",
+    "civName": "Krea2_FantasyRealism",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\动漫-2d\\krea2-朋克现实cyperpunk_krea_2.safetensors": {
+    "sig": "228587728:1784987128",
+    "url": "https://civitai.com/models/2961785",
+    "src": "search",
+    "civName": "[Krea2] Quadra from \"Cyperpunk 2077\"",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\动漫-2d\\krea2-绘画美学风格painterly render style.safetensors": {
+    "sig": "228587824:1784987049",
+    "url": "https://civitai.com/models/1717308",
+    "src": "search",
+    "civName": "Azuma Yasuo painterly style [KREA2, Illustrious]",
+    "score": 0.75,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\动漫2.5-3d\\japanese-semi-realistic-anime-krea2-v1【日式半写实】.safetensors": {
+    "sig": "228615912:1797014286",
+    "url": "https://civitai.com/models/2965293",
+    "src": "search",
+    "civName": "Japanese Semi-Realistic Anime",
+    "score": 0.8,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\动漫2.5-3d\\krea2_phantomglow_3dcg【3dcg发光】.safetensors": {
+    "sig": "234680584:1796402900",
+    "url": "https://civitai.com/models/2847858",
+    "src": "search",
+    "civName": "Krea2_PhantomGlow_3DCG",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\捏人\\五官\\eyebrow浓眉哥.safetensors": {
+    "sig": "14344752:1796646137",
+    "url": "https://civitai.com/models/2936587",
+    "src": "search",
+    "civName": "Eyebrow Density Slider - Krea 2",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\捏人\\五官\\hair_volume卷发.safetensors": {
+    "sig": "14344776:1796646147",
+    "url": "https://civitai.com/models/2541071",
+    "src": "search",
+    "civName": "Hair Volume Slider - (Krea2 + ZIT)",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\捏人\\年龄\\age年龄.safetensors": {
+    "sig": "7202976:1796642677",
+    "url": "https://civitai.com/models/65214",
+    "src": "search",
+    "civName": "Age Slider",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\捏人\\皮肤\\skin detail皮肤细节.safetensors": {
+    "sig": "7203000:1796642681",
+    "url": "https://civitai.red/models/2727636/realistic-slider-krea-2-rank1-7mb",
+    "src": "sidecar",
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\捏人\\皮肤\\skin tone肤色.safetensors": {
+    "sig": "14345096:1796646162",
+    "url": "https://civitai.com/models/2540631",
+    "src": "search",
+    "civName": "Skin Tone Slider - (Krea2 + ZIT)",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\捏人\\细节\\detail细节.safetensors": {
+    "sig": "11524152:1796646126",
+    "url": "https://civitai.com/models/122359",
+    "src": "search",
+    "civName": "Detail Tweaker XL",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\捏人\\身材\\breast胸膛.safetensors": {
+    "sig": "10088216:1796646119",
+    "url": "https://civitai.com/models/131864",
+    "src": "search",
+    "civName": "breast size slider",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\捏人\\身材\\head_size头部尺寸.safetensors": {
+    "sig": "14344736:1796646155",
+    "url": "https://civitai.com/models/1722715",
+    "src": "search",
+    "civName": "Head size slider",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\捏人\\身材\\height身高.safetensors": {
+    "sig": "7202984:1796642676",
+    "url": "https://civitai.com/models/1890782",
+    "src": "search",
+    "civName": "Height Ratio Slider Illustrious 頭身スライダー",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\效果风格\\krea2-炭笔素描.safetensors": {
+    "sig": "228587744:1784987157",
+    "url": "https://civitai.com/models/2656567",
+    "src": "search",
+    "civName": "Krea 2",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\效果风格\\krea2_style_reference【风格参考】.safetensors": {
+    "sig": "457111760:1796646101",
+    "url": "https://civitai.com/models/2764349",
+    "src": "search",
+    "civName": "Krea 2 Style Reference LoRA",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\滑块\\amateur业余拍摄.safetensors": {
+    "sig": "6696848:1796642676",
+    "url": "https://civitai.com/models/1410317",
+    "src": "search",
+    "civName": "Amateur style - slider",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\滑块\\zoom变焦.safetensors": {
+    "sig": "57193888:1796646143",
+    "url": "https://civitai.com/models/114460",
+    "src": "search",
+    "civName": "Zoom Slider - LoRA",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\滑块\\衣服ms_clothing_slider_kr2_v1.safetensors": {
+    "sig": "28627769:1796836409",
+    "url": "https://civitai.com/models/2867270",
+    "src": "search",
+    "civName": "MS_clothing_slider_KR2_v1",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\脸模\\hina_krea2turbo_lora_tqd_v4.0亚洲.safetensors": {
+    "sig": "234702424:1796646167",
+    "url": "https://civitai.red/models/2185778/z-image-turbo-asian-mix-lora",
+    "src": "sidecar",
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\脸模\\krea2_enhancer【脸模增强】.safetensors": {
+    "sig": "469292360:1796646207",
+    "url": "https://civitai.com/models/2730896",
+    "src": "search",
+    "civName": "Krea2_Enhancer",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\视觉风格\\iridescent-glossy-neo-anime【虹彩光泽】.safetensors": {
+    "sig": "457140288:1797014262",
+    "url": "https://civitai.com/models/2971842",
+    "src": "search",
+    "civName": "Iridescent Glossy Anime",
+    "score": 0.75,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\视觉风格\\krea2_瓷肌朦胧柔雾ethereal-porcelain-mist.safetensors": {
+    "sig": "469287984:1796999791",
+    "url": "https://huggingface.co/ilkerzgi/krea-2-ethereal-porcelain-mist-lora",
+    "src": "sidecar",
+    "site": "huggingface"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\krea2_lora\\转真人\\krea2_anything2realcharacters-v3【漫转真人】.safetensors": {
+    "sig": "228587720:1791134471",
+    "url": "https://civitai.com/models/2881049",
+    "src": "search",
+    "civName": "Krea2_Anything2RealCharacters-V3-Workflows",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\minimax_h3\\h3-realism-people-t2v-i2v-r2v（去油）.safetensors": {
+    "sig": "131229656:1790930448",
+    "url": "https://civitai.com/models/2994195",
+    "src": "search",
+    "civName": "fal/MiniMax-H3-Realism-People-LoRA",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\minimax_h3\\h3_character_swap_v1.5（视频换人）.safetensors": {
+    "sig": "155110792:1792297374",
+    "url": "https://civitai.com/models/2988187",
+    "src": "search",
+    "civName": "MiniMax H3 Character Swap Workflow",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\moss\\moss-image-sft-8-steps.safetensors": {
+    "sig": "1189176800:1793713590",
+    "url": "https://civitai.com/models/3077665",
+    "src": "search",
+    "civName": "MOSS-Image-SFT Mini Turbo LoRAs (3/4/8 Steps)",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\qwen\\qwen2.1角色卡-4.safetensors": {
+    "sig": "335602856:1796402960",
+    "url": "https://civitai.com/models/2618083",
+    "src": "search",
+    "civName": "RLY Thot Shot - Helena (MOSS + QWEN2.1 + KREA 2 + Ideogram 4 + ZiB/ZiT + K9B)",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\qwen\\w配合原版模型使用\\qwen-image-2.1 nsw image edit.safetensors": {
+    "sig": "83943552:1790955431",
+    "url": "https://civitai.com/models/2962616",
+    "src": "search",
+    "civName": "Qwen Image 2.1 Generate + Edit | Full Model, Auto Prompt",
+    "score": 0.75,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\qwen\\加速\\qwen-image-2.1-viggle-turbo-4step-lora-r64.safetensors": {
+    "sig": "339832808:1790173227",
+    "url": "https://civitai.com/models/2990142",
+    "src": "search",
+    "civName": "Qwen-Image-2.1-viggle-turbo-v0.3-6step-lora",
+    "score": 0.86,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\qwen\\加速\\qwen-image-2.1-viggle-turbo-v0.2-5step-lora-r256.safetensors": {
+    "sig": "1359147904:1790256830",
+    "url": "https://civitai.com/models/2990142",
+    "src": "search",
+    "civName": "Qwen-Image-2.1-viggle-turbo-v0.3-6step-lora",
+    "score": 0.86,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\z-image\\zit-伦勃朗光线rembrandt_zit_tyler_x_harris.safetensors": {
+    "sig": "42577736:1788436100",
+    "url": "https://civitai.com/models/2558820",
+    "src": "search",
+    "civName": "rembrandt_ZIT_tyler_x_harris",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\z-image\\zit-手脚身体皮肤v1.1.safetensors": {
+    "sig": "170127808:1788435892",
+    "url": "https://civitai.com/models/2315296",
+    "src": "search",
+    "civName": "ZIT_Papoc1_V1",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\z-image\\zit-电影光cinematic chiaroscuro lighting.safetensors": {
+    "sig": "170128272:1788436098",
+    "url": "https://civitai.com/models/391031",
+    "src": "search",
+    "civName": "Silhouette (cinematic lighting) style XL + F1D + zit",
+    "score": 0.75,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\z-image\\人\\zit-滑块-侧脸side_view_loraholic.safetensors": {
+    "sig": "42643400:1788436058",
+    "url": "https://civitai.com/models/2609445",
+    "src": "search",
+    "civName": "Side View Slider - (ZIT)",
+    "score": 0.75,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\z-image\\人\\zit-滑块-哭泣红眼post_cry_2_loraholic.safetensors": {
+    "sig": "5440685:1788435865",
+    "url": "https://civitai.com/models/2590083",
+    "src": "search",
+    "civName": "Post Cry Red Eyes Slider - (ZIT)",
+    "score": 0.75,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\z-image\\人\\zit-滑块-眼睛eye_size_loraholic.safetensors": {
+    "sig": "10754933:1788436071",
+    "url": "https://civitai.com/models/2624045",
+    "src": "search",
+    "civName": "Eye Size Slider - (ZIT)",
+    "score": 0.75,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\z-image\\人\\zit-滑块-肌肉muscle_tone_loraholic.safetensors": {
+    "sig": "5374888:1788435864",
+    "url": "https://civitai.com/models/2563675",
+    "src": "search",
+    "civName": "Muscle Tone Slider - (ZIT)",
+    "score": 0.75,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\z-image\\人\\zit-滑块-脸红red_face_loraholic.safetensors": {
+    "sig": "5440691:1788435867",
+    "url": "https://civitai.com/models/2590036",
+    "src": "search",
+    "civName": "Blush/Red Face Slider - (ZIT)",
+    "score": 0.75,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\loras\\z-image\\人\\zit-滑块-青橙teal-orange_loraholic.safetensors": {
+    "sig": "10754937:1788436064",
+    "url": "https://civitai.com/models/2597847",
+    "src": "search",
+    "civName": "Teal & Orange Color Slider - (ZIT)",
+    "score": 0.75,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\diffusion_models\\flux2-klein-9b-true-v3-fp8mixed(替换）.safetensors": {
+    "sig": "9433058560:1796142530",
+    "url": "https://civitai.com/models/2339723",
+    "src": "search",
+    "civName": "Flux2-Klein-9B-True",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\diffusion_models\\krea2\\krea2-moody-mix-premium_int8_convrot（尊享版）.safetensors": {
+    "sig": "14125456360:1789134464",
+    "url": "https://civitai.com/models/2731187",
+    "src": "search",
+    "civName": "Moody Krea 2 Mix - V9 is here - V8SE Free免费!",
+    "score": 0.75,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\diffusion_models\\krea2\\krea2-moodyredkrea2nsfwsfw_krea2v10_fp8.safetensors": {
+    "sig": "13141826368:1791135050",
+    "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_turbo_fp8_scaled.safetensors",
+    "src": "safetensors",
+    "site": "huggingface"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\diffusion_models\\krea2\\krea2_turbo_int8_convrot.safetensors": {
+    "sig": "13492686496:1791135069",
+    "url": "https://civitai.com/models/2723583",
+    "src": "search",
+    "civName": "Krea2 Turbo_FP8",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\diffusion_models\\minimax_h3\\minimax_h3_hybrid_fl2va_ref2va_b25-49-int8.safetensors": {
+    "sig": "20970379632:1791363352",
+    "url": "https://civitai.com/models/3079569",
+    "src": "search",
+    "civName": "MiniMax H3 Hybrid (FL2VA + Ref2VA AdaLN 25-49) — Keyframes + 3-View + Music Workflow",
+    "score": 0.85,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\diffusion_models\\moss\\moss-moody-mix-v6_int8_convrot-25步★★★.safetensors": {
+    "sig": "5088901904:1795885582",
+    "url": "https://civitai.com/models/3007871",
+    "src": "search",
+    "civName": "Moody Moss Mix (Free download 免费下载)",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\diffusion_models\\moss\\moss-paxsinica_v2_int8_convrot-25步★★★★.safetensors": {
+    "sig": "5413698798:1795885929",
+    "url": "https://civitai.com/models/3042397",
+    "src": "search",
+    "civName": "Moss-PaxSinica",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\diffusion_models\\moss\\moss-paxsinica_v3_int8_convrot-25步★★★★.safetensors": {
+    "sig": "5413698798:1795886282",
+    "url": "https://civitai.com/models/3042397",
+    "src": "search",
+    "civName": "Moss-PaxSinica",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\diffusion_models\\moss\\moss_image_sft_int8_convrot.safetensors": {
+    "sig": "5413698958:1793728090",
+    "url": "https://civitai.com/models/3077665",
+    "src": "search",
+    "civName": "MOSS-Image-SFT Mini Turbo LoRAs (3/4/8 Steps)",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\diffusion_models\\qwen\\qwen_image_2.1_int8_convrot.safetensors": {
+    "sig": "7256783064:1790173466",
+    "url": "https://civitai.com/models/2954443",
+    "src": "search",
+    "civName": "Qwen Image 2.1",
+    "score": 1.0,
+    "site": "civitai"
+  },
+  "f:\\comfyui-aki-v3\\comfyui\\models\\diffusion_models\\seed\\seedvr2_7b_int8_convrot.safetensors": {
+    "sig": "8334897976:1789401948",
+    "url": "https://civitai.com/models/1769163",
+    "src": "search",
+    "civName": "SeedVR2: one-step 4X video/image upscaling (and beyond) with BlockSwap and great temporal consistency",
+    "score": 1.0,
+    "site": "civitai"
+  }
+}

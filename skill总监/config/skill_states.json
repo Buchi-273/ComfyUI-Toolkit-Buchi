@@ -1,0 +1,15 @@
+{
+  "image-caption": true,
+  "manju-storyboard": true,
+  "prompt-optimize": true,
+  "prompt-translate": true,
+  "text-segment": true,
+  "video-shot-split": true,
+  "h3-video-prompt": true,
+  "krea-klein-prompt": true,
+  "qwen-image21-prompt": true,
+  "style-extract": true,
+  "skill-optimize": true,
+  "moss-image-prompt": true,
+  "krea2-image-prompt": true
+}

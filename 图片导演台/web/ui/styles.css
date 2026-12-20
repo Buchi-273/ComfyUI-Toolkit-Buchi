@@ -1,0 +1,1769 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Image Director-Buchi · 界面样式 v2
+   ───────────────────────────────────────────────────────────────────
+   设计取向：
+     · 深空暗色，靠「表面明度层级」而不是靠边框来分层 → 不再一片糊
+     · 单一强调色（蓝→紫渐变），只在"当前"和"主要动作"上出现
+     · 大圆角 + 柔和阴影 + 顶部内高光 → 有实体感，不是扁平色块
+     · 动效统一 140ms，只做位移/明度/阴影三类，不炫技
+
+   技术约束（改这份文件时务必守住）：
+     · 全部样式跑在 :root（独立页）或 Shadow DOM（装进 ComfyUI 浮层）里，
+       所以主题变量必须挂在 `:root, :host` 上，两边都吃得到。
+     · app.js 里**没有任何内联样式**，视觉 100% 由本文件控制；
+       反过来说，本文件里的类名一个都不能少，少一个对应元素就裸奔。
+     · 类名与 DOM 结构由 app.js 动态生成，改样式可以，别改名。
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ─────────────── 主题变量 ─────────────── */
+:root, :host {
+  /* 表面：从最深（画布）到最浅（悬停峰值），拉开层级 */
+  --bg:      #0a0b0f;
+  --panel:   #101218;
+  --panel2:  #171a21;
+  --panel3:  #1f232c;
+  --panel4:  #272c37;
+
+  /* 描边：低对比，只用来"提边"，不用来"分隔" */
+  --line:    rgba(255, 255, 255, .065);
+  --line2:   rgba(255, 255, 255, .125);
+
+  /* 文字四级 —— 2026-10-18 整体提亮一档：
+     用户反馈「字体颜色和背景太像，看着不清晰」。原四级在 #0a0b0f 上
+     对比度只有约 2~6:1，缩到一屏看就发灰；提亮后主/次文字都够读，
+     层级关系仍然保留（tx > tx2 > tx3 > tx4）。 */
+  --tx:      #eef1f7;
+  --tx2:     #b8c2d4;
+  --tx3:     #8e99ad;
+  --tx4:     #6d7789;
+
+  /* 强调：蓝为主，紫做渐变尾巴 */
+  --acc:      #5b8cff;
+  --accd:     #3f74f0;
+  --acc2:     #a06bff;
+  --acc-soft: rgba(91, 140, 255, .13);
+  --acc-line: rgba(91, 140, 255, .42);
+  --grad:     linear-gradient(135deg, #5b8cff 0%, #a06bff 100%);
+
+  --warm:      #ffaa44;
+  --warm-soft: rgba(255, 170, 68, .13);
+  --ok:        #34d399;
+  --danger:    #ff5f56;
+
+  /* 圆角 / 阴影 / 节奏 */
+  --r:     8px;
+  --r-sm:  6px;
+  --r-lg:  12px;
+  --r-xl:  16px;
+  --hi:    inset 0 1px 0 rgba(255, 255, 255, .055);      /* 顶边内高光 */
+  --sh-1:  0 1px 2px rgba(0, 0, 0, .4);
+  --sh-2:  0 6px 18px rgba(0, 0, 0, .42);
+  --sh-3:  0 14px 40px rgba(0, 0, 0, .55);
+  --ease:  cubic-bezier(.32, .72, .38, 1);
+  --t:     .14s var(--ease);
+}
+
+* { box-sizing: border-box; }
+html, body, #buchi-mount { height: 100%; margin: 0; }
+body, #buchi-mount {
+  background: var(--bg);
+  color: var(--tx);
+  font: 13px/1.5 "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+#buchi-mount { display: flex; flex-direction: column; }
+button, input { font-family: inherit; }
+button { outline: none; }
+button:focus-visible, input:focus-visible { box-shadow: 0 0 0 2px var(--acc-line); }
+.sp { flex: 1; }
+
+/* ── 总布局：顶 / 中右（隐藏左栏，省出空间给右侧参考大图） / 底 ── */
+#app {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 460px;
+  grid-template-rows: 52px minmax(0, 1fr) 188px;
+  grid-template-areas:
+    "top    top"
+    "mid    right"
+    "bottom bottom";
+  height: 100%;
+  min-height: 0;
+  background: var(--bg);
+}
+.left { display: none !important; }
+
+/* ═══════════════════════ 顶部工具栏 ═══════════════════════ */
+.topbar {
+  grid-area: top;
+  position: relative;                 /* 提示条 toast-wrap 绝对定位在它中间 */
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 14px;
+  background: linear-gradient(180deg, #14161d 0%, #101218 100%);
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--hi);
+  z-index: 5;
+}
+.brand { display: flex; align-items: center; gap: 9px; flex: 0 0 auto; }
+.logo {
+  width: 28px; height: 28px; border-radius: 9px;
+  background: var(--grad);
+  color: #fff; font-weight: 800; font-size: 14px;
+  display: grid; place-items: center;
+  box-shadow: 0 3px 12px rgba(91, 140, 255, .38), inset 0 1px 0 rgba(255, 255, 255, .3);
+  letter-spacing: -.5px;
+}
+.brand-txt { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-txt b { font-size: 13px; font-weight: 600; letter-spacing: .1px; }
+.brand-txt i {
+  font-style: normal; font-size: 9.5px; color: var(--tx4);
+  letter-spacing: .6px; text-transform: uppercase;
+}
+
+.scene-name {
+  display: flex; align-items: center; gap: 7px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid var(--line);
+  color: var(--tx2); font-size: 12px;
+  padding: 5px 11px; border-radius: 999px; cursor: pointer;
+  transition: var(--t);
+  max-width: 220px;
+}
+.scene-name:hover { border-color: var(--line2); color: var(--tx); background: rgba(255, 255, 255, .075); }
+.sdot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--ok);
+  box-shadow: 0 0 8px rgba(52, 211, 153, .75); flex: 0 0 auto;
+}
+
+.tb-group { display: flex; gap: 3px; flex: 0 0 auto; }
+.tb-sep { width: 1px; height: 22px; background: var(--line); flex: 0 0 auto; margin: 0 3px; }
+
+.tbtn {
+  display: flex; align-items: center; gap: 6px;
+  background: transparent; color: var(--tx2);
+  border: 1px solid transparent; border-radius: var(--r);
+  padding: 6px 11px; font-size: 12px; cursor: pointer;
+  transition: var(--t); white-space: nowrap;
+}
+.tbtn:hover { background: rgba(255, 255, 255, .07); color: var(--tx); border-color: var(--line); }
+.tbtn:active { transform: translateY(1px); }
+.tbtn .gi { display: flex; opacity: .8; }
+.tbtn .gi svg, .tbtn svg { display: block; }
+.tbtn:hover .gi { opacity: 1; }
+.tbtn.pri {
+  background: var(--grad); border-color: transparent; color: #fff;
+  font-weight: 600;
+  box-shadow: 0 3px 14px rgba(91, 140, 255, .35), inset 0 1px 0 rgba(255, 255, 255, .22);
+}
+.tbtn.pri:hover { filter: brightness(1.09); background: var(--grad); border-color: transparent; }
+.tbtn.off { opacity: .32; cursor: default; }
+.tbtn.off:hover { background: transparent; border-color: transparent; color: var(--tx2); }
+
+/* ═══════════════════════ 左右侧栏通用 ═══════════════════════ */
+.side { display: flex; flex-direction: column; min-height: 0; background: var(--panel); }
+.side.left  { grid-area: left;  border-right: 1px solid var(--line); }
+.side.right { grid-area: right; border-left: 1px solid var(--line); }
+
+.side-head {
+  display: flex; align-items: center; gap: 7px;
+  padding: 10px 12px 9px; border-bottom: 1px solid var(--line);
+  flex: 0 0 auto;
+}
+.sh-title {
+  font-size: 12px; font-weight: 600; color: var(--tx);
+  letter-spacing: .2px;
+}
+/* 「精细控制 ｜ 已选姿态」两个切页（2026-10-29 用户要求「精准控制旁边增加一个已选姿态」）。
+   做成分段控件而不是两个按钮：它们是互斥的两个视图，不是两个动作。 */
+.sh-tabs {
+  display: flex; gap: 2px; padding: 2px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid var(--line); border-radius: 999px;
+}
+.sh-tab {
+  display: flex; align-items: center; gap: 4px;
+  background: transparent; border: 0; color: var(--tx3);
+  font-size: 11.5px; font-weight: 500; padding: 3px 10px;
+  border-radius: 999px; cursor: pointer; transition: var(--t);
+  white-space: nowrap;
+}
+.sh-tab:hover { color: var(--tx2); }
+.sh-tab.on { background: rgba(255, 255, 255, .1); color: var(--tx); box-shadow: var(--hi); }
+.sh-tab .n {
+  font-size: 9.5px; min-width: 14px; height: 14px; line-height: 14px;
+  padding: 0 4px; border-radius: 999px; text-align: center;
+  background: rgba(255, 255, 255, .1); color: var(--tx2);
+  font-variant-numeric: tabular-nums;
+}
+.sh-tab.on .n { background: var(--acc); color: #fff; }
+
+/* ── 已选姿态面板（右栏第二个切页） ──
+   卡片和节点外面的方案区一个样子（3:4 骨骼图 + 序号 + 名字），
+   因为两边本来就是同一份数据，长得一样才不会让人以为是两个地方。 */
+.pk-list { display: flex; flex-direction: column; gap: 7px; }
+.pk-card {
+  display: flex; gap: 8px; align-items: center;
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line); border-radius: var(--r);
+  padding: 6px; cursor: pointer; transition: var(--t);
+}
+.pk-card:hover { background: rgba(255, 255, 255, .07); border-color: var(--line2); }
+.pk-card.on { border-color: var(--acc-line); background: var(--acc-soft); }
+.pk-thumb {
+  width: 42px; height: 56px; flex: 0 0 auto; border-radius: 5px;
+  background: #000; object-fit: contain; display: block;
+}
+.pk-thumb.ph {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: var(--tx4);
+}
+.pk-main { min-width: 0; flex: 1 1 auto; }
+.pk-nm {
+  font-size: 11.5px; color: var(--tx); font-weight: 500;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.pk-meta { font-size: 9.5px; color: var(--tx4); margin-top: 2px; }
+.pk-x {
+  flex: 0 0 auto; width: 20px; height: 20px; border-radius: 5px;
+  border: 1px solid var(--line); background: rgba(255, 255, 255, .04);
+  color: var(--tx3); font-size: 11px; line-height: 1; cursor: pointer;
+  transition: var(--t);
+}
+.pk-x:hover { color: var(--danger); border-color: rgba(255, 95, 86, .5); }
+.pk-empty { font-size: 11px; color: var(--tx4); line-height: 1.7; padding: 4px 2px; }
+.pill {
+  font-size: 10px; padding: 1px 7px; border-radius: 999px;
+  background: rgba(255, 255, 255, .07); color: var(--tx2);
+  font-variant-numeric: tabular-nums;
+}
+.ibtn {
+  background: rgba(255, 255, 255, .045); border: 1px solid var(--line);
+  color: var(--tx2); width: 25px; height: 25px; border-radius: var(--r-sm);
+  cursor: pointer; font-size: 13px; line-height: 1; display: grid; place-items: center;
+  transition: var(--t); flex: 0 0 auto;
+}
+.ibtn:hover { background: var(--panel3); color: var(--tx); border-color: var(--line2); }
+.ibtn svg { display: block; }
+
+/* ═══════════════════════ 人物列表 ═══════════════════════ */
+.char-list { flex: 1; overflow-y: auto; padding: 10px; }
+.char-card {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px; margin-bottom: 7px; border-radius: var(--r-lg);
+  background: var(--panel2); border: 1px solid transparent;
+  cursor: pointer; position: relative; transition: var(--t);
+}
+.char-card:hover { background: var(--panel3); }
+.char-card.on {
+  border-color: var(--acc-line);
+  background: linear-gradient(90deg, var(--acc-soft), rgba(91, 140, 255, .03));
+  box-shadow: var(--hi);
+}
+.char-card.on::before {
+  content: ''; position: absolute; left: -1px; top: 12px; bottom: 12px;
+  width: 3px; border-radius: 0 3px 3px 0; background: var(--grad);
+  box-shadow: 0 0 10px rgba(91, 140, 255, .6);
+}
+.cc-thumb {
+  width: 40px; height: 52px; flex: 0 0 40px; border-radius: var(--r-sm);
+  background: #0c0d13 center/cover no-repeat;
+  border: 1px solid var(--line); display: grid; place-items: center;
+  color: var(--tx4); font-size: 15px; overflow: hidden;
+}
+.cc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cc-body { min-width: 0; flex: 1; }
+.cc-name {
+  font-size: 12.5px; color: var(--tx); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis; font-weight: 500;
+}
+.cc-meta { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.cc-no { font-size: 10px; color: var(--tx4); font-variant-numeric: tabular-nums; }
+.cc-badge {
+  font-size: 9.5px; padding: 1px 6px; border-radius: 999px;
+  color: var(--ok); background: rgba(52, 211, 153, .13);
+}
+.cc-badge.warn { color: var(--warm); background: var(--warm-soft); }
+
+.side-foot {
+  flex: 0 0 auto; display: flex; gap: 5px;
+  padding: 10px; border-top: 1px solid var(--line);
+}
+.fbtn {
+  flex: 1; background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--line); color: var(--tx2);
+  border-radius: var(--r); padding: 6px 8px;
+  font-size: 11.5px; cursor: pointer; transition: var(--t); white-space: nowrap;
+}
+.fbtn:hover { background: var(--panel3); color: var(--tx); border-color: var(--line2); }
+.fbtn.danger:hover { background: rgba(255, 95, 86, .14); border-color: rgba(255, 95, 86, .45); color: var(--danger); }
+
+/* ═══════════════════════ 中央三维编辑区 ═══════════════════════ */
+.side.mid {
+  grid-area: mid; background: var(--bg);
+  display: flex; flex-direction: column; min-height: 0;
+}
+/* ⚠️ 2026-10-14：原来这里还有 .view-bar / .seg-group / .seg / .chip 四条规则，
+   对应画布上方那一整行工具栏。用户要求把「正面/侧面/背面」「拖动关节」「手部编辑」
+   「显示骨骼」「地面网格」「聚焦人物」六项一次删光，那一行就空了 —— 整条 .view-bar
+   连同这些规则一起删掉，画布直接多吃约 40px 高。 */
+
+.stage {
+  flex: 1; position: relative; min-height: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(1100px 620px at 50% 8%,  #1a1e29 0%, rgba(26, 30, 41, 0) 62%),
+    radial-gradient(900px 560px at 50% 108%, #14171f 0%, rgba(20, 23, 31, 0) 70%),
+    var(--bg);
+}
+.stage canvas {
+  position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block;
+}
+.stage canvas[data-r="gl"] { z-index: 0; }
+.stage canvas[data-r="ov"] { z-index: 1; cursor: grab; }
+.stage canvas[data-r="ov"].grabbing { cursor: grabbing; }
+.stage canvas[data-r="ov"].joint { cursor: crosshair; }
+/* 按住 Ctrl / ⌘ = 现在拖动就是平移（2026-11-01 动作库接入 Ctrl+拖之后加的提示）。
+   优先级要压在 .joint 之下不是问题 —— 用两条等权规则后者生效的顺序不保险，
+   所以直接提高特异性：.joint.panready 双类。
+   只在一个库里挂这个类（见 app.mjs 的 bindCanvas），镜头库里 Ctrl+拖人偶是转身，
+   统一变抓手反而误导。 */
+.stage canvas[data-r="ov"].joint.panready { cursor: grab; }
+.stage canvas[data-r="ov"].joint.panready.grabbing { cursor: grabbing; }
+
+/* 画布左下角原来那条常驻操作提示（.stage-tip）2026-10-14 整块删掉：
+   用户说「字去掉」—— 提示改由底部库条上的说明条（.lib-hint）承担，
+   画布上不再压任何文字。这里保留一条说明，防止以后又有人加回来。 */
+
+/* 自由观察提示：视角离开出图机位时出现在顶部工具栏那一行。
+   放在工具栏里而不是画布上 —— 画布顶部居中的浮条会挡住人偶头/肩（用户 2026-10-13 反馈）。 */
+/* 自由观察提示：浮在画布底部中间（绝对定位，脱离文档流）。
+ * ⚠️ 两个关键点，改之前先看清楚：
+ *  ① 绝对定位 → 它出现/消失**完全不改变画布尺寸**，不会触发画布重排、不需要 resize()；
+ *  ② pointer-events: none → 胶囊本身不吃鼠标，压在哪儿都能拖着画布穿过去，
+ *     只有「回到出图机位」按钮自己收事件。否则就重演了「一条东西压在人偶脚上拖不动」。 */
+.free-badge {
+  /* ⚠️ 2026-10-17：从画布里挪到**顶栏**（scene-name 右边的空白处）。
+     用户：「放在最上边，画布外边，不要在画布里」—— 它原来盖着画幅框上缘，
+     看着像画布的一部分。现在是顶栏的一个内联元素，flex 排布、不再绝对定位。 */
+  display: none; align-items: center; gap: 9px;
+  pointer-events: none; flex: 0 0 auto; margin-left: 10px;
+  background: rgba(30, 22, 12, .82);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 170, 68, .38);
+  border-radius: 999px; padding: 4px 7px 4px 13px;
+  font-size: 11px; color: var(--tx2); white-space: nowrap;
+  box-shadow: var(--sh-2);
+}
+.free-badge.show { display: inline-flex; animation: fbIn .2s var(--ease); }
+@keyframes fbIn { from { opacity: 0; } }
+.fb-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--warm); box-shadow: 0 0 9px rgba(255, 170, 68, .8);
+  animation: fbp 1.6s ease-in-out infinite;
+}
+@keyframes fbp { 0%, 100% { opacity: 1 } 50% { opacity: .3 } }
+.fb-b {
+  pointer-events: auto;
+  background: var(--warm-soft); border: 1px solid rgba(255, 170, 68, .4);
+  color: var(--warm); border-radius: 999px; padding: 3px 11px;
+  font-size: 11px; cursor: pointer; font-family: inherit; transition: var(--t);
+}
+.fb-b:hover { background: rgba(255, 170, 68, .26); }
+
+/* ── 画布右上角：当前姿势名 + 「加入输出」勾选框（2026-10-29 用户要求） ──
+ * 为什么单独做一张卡而不是塞进 gizmo-hud：这两件事优先级不同 ——
+ * 「我现在摆的是哪个姿势、要不要出图」是操作主线，得比「选中关节」更显眼；
+ * 名字用 13px 实心白，勾选框带实心方块，扫一眼就知道状态。
+ * 位置固定在右上角，hud 让到它下面（见 .gizmo-hud 的 top）。 */
+.pose-tag {
+  position: absolute; right: 14px; top: 14px; z-index: 3;
+  min-width: 176px; max-width: 300px;
+  background: rgba(16, 18, 24, .72);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid var(--line2);
+  border-radius: var(--r-lg); padding: 8px 11px 9px;
+  box-shadow: var(--sh-2);
+  display: flex; flex-direction: column; gap: 4px;
+}
+/* 名字那一排（2026-10-30 用户：「叉腰和加入输出放到一排，叉腰字体大一点」）。
+   勾选框贴左、名字贴右并占满剩余宽度 —— 名字才是这一块的主体。 */
+.pt-head { display: flex; align-items: center; gap: 10px; }
+.pose-tag.on { border-color: var(--acc-line); box-shadow: var(--sh-2), 0 0 0 1px var(--acc-soft); }
+.pt-pick {
+  display: flex; align-items: center; gap: 6px;
+  cursor: pointer; user-select: none;
+  font-size: 11px; color: var(--tx3);
+}
+/* 「＋ 添加」按钮（2026-10-31 从勾选框改过来）：按钮默认带边框和背景，
+   在这个 15px 高的小标签行里会显得像块砖，全部清零，只留文字和加号。 */
+.pt-pick.pt-add {
+  border: 0; background: none; padding: 0; font: inherit; font-size: 11px;
+  color: var(--tx3); border-radius: 5px;
+}
+.pt-pick.pt-add:hover { color: var(--acc); }
+.pt-pick.pt-add:active { transform: translateY(1px); }
+/* 「⇄ 替换」（2026-11-03）：和「添加」并排，视觉上必须能一眼分开 ——
+   添加是"再存一张"（会变多），替换是"覆盖这张"（数量不变，有破坏性）。
+   所以替换用中性色 + 悬停转暖橙（warn 色），不用主色，
+   免得手滑把它当加号点。
+   ⚠️ 两个按钮都必须 nowrap + 不收缩：卡片名字一长（"站立・发丝飘扬"），
+   flex 会把「替换」压成竖排的"替/换"两行 —— 实测踩到过。 */
+.pt-pick.pt-add, .pt-pick.pt-repl { flex: 0 0 auto; white-space: nowrap; }
+.pt-pick.pt-repl {
+  border: 0; background: none; padding: 0; font: inherit; font-size: 11px;
+  color: var(--tx3); border-radius: 5px;
+}
+.pt-pick.pt-repl .pt-plus { color: var(--tx3); font-weight: 600; }
+.pt-pick.pt-repl:hover { color: #e8934a; }
+.pt-pick.pt-repl:hover .pt-plus { color: #e8934a; }
+.pt-pick.pt-repl:active { transform: translateY(1px); }
+/* 当前没有从动作库载入卡时不可用（没有替换目标） */
+.pt-pick.pt-repl:disabled { opacity: .38; cursor: default; }
+.pt-pick.pt-repl:disabled:hover { color: var(--tx3); }
+.pt-pick.pt-repl:disabled:hover .pt-plus { color: var(--tx3); }
+.pt-plus {
+  font-size: 13px; font-weight: 700; line-height: 1;
+  color: var(--acc); display: inline-block;
+}
+.pt-pick:hover { color: var(--tx2); }
+/* 原生 checkbox 藏掉，用自绘方块 —— 各浏览器默认样式在暗底上一片白，很跳 */
+.pt-pick input { position: absolute; opacity: 0; width: 0; height: 0; }
+.pt-box {
+  width: 15px; height: 15px; border-radius: 4px; flex: 0 0 auto;
+  border: 1.5px solid rgba(255, 255, 255, .34);
+  background: rgba(0, 0, 0, .32); color: transparent;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--t);
+}
+.pt-box svg { display: block; }
+.pt-pick input:checked + .pt-box {
+  background: var(--acc); border-color: var(--acc); color: #fff;
+  box-shadow: 0 0 0 3px var(--acc-soft);
+}
+.pt-pick input:focus-visible + .pt-box { box-shadow: 0 0 0 2px var(--acc-line); }
+.pt-pick input:checked ~ .pt-lb { color: var(--acc); }
+.pt-name {
+  flex: 1 1 auto; min-width: 0; text-align: right;
+  font-size: 15px; font-weight: 600; color: var(--tx); line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* 第二行只放**机位**（2026-10-30 用户：「点镜头库里的镜头，右上角也能显示镜头名字」）。
+   原来这里是「动作库 · 站姿」这种分类面包屑 —— 用户要求去掉那行字：
+   分类在底部库的标签条上已经有了，浮层里重复一遍只会挤掉真正要看的名字。
+   机位不是每时每刻都有（手动拖过滑块就是自定义），所以这一行会空着、由 JS 控 display。 */
+.pt-sub { font-size: 11px; color: var(--tx3); text-align: right; letter-spacing: .2px; }
+.pt-sub:empty { display: none; }
+.pose-tag.empty .pt-name { color: var(--tx3); font-weight: 500; }
+
+.gizmo-hud {
+  position: absolute; right: 14px; top: 78px; z-index: 3;
+  background: rgba(16, 18, 24, .66);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg); padding: 9px 13px; pointer-events: none;
+  display: flex; flex-direction: column; gap: 6px;
+  box-shadow: var(--sh-2);
+}
+/* 2026-10-31：没选中关节时整块 HUD 不画。
+   原来它常驻显示「选中关节 未选中」—— 那句话对用户零信息量，
+   还跟画布上方的方案标签抢视线。`.gizmo-hud` 自己写了 display:flex，
+   所以不能靠 `hidden` 属性，必须另给一条 display:none。 */
+.gizmo-hud.off { display: none; }
+.hud-row { display: flex; gap: 14px; font-size: 11px; }
+.hud-row em { color: var(--tx4); font-style: normal; }
+.hud-row b { color: var(--warm); font-weight: 500; margin-left: auto; }
+
+.loadmask {
+  position: absolute; inset: 0; z-index: 4; display: none;
+  align-items: center; justify-content: center; gap: 10px;
+  background: rgba(10, 11, 15, .88);
+  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  color: var(--tx2); font-size: 12px;
+}
+.loadmask.show { display: flex; }
+.loadmask i { font-style: normal; }
+.spin {
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, .14); border-top-color: var(--acc);
+  animation: sp .8s linear infinite;
+}
+@keyframes sp { to { transform: rotate(360deg); } }
+
+.stage-foot {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 16px;
+  padding: 7px 14px; background: var(--panel); border-top: 1px solid var(--line);
+}
+.ftag { font-size: 11px; color: var(--tx4); display: flex; align-items: center; gap: 6px; }
+.ftag b { color: var(--tx2); font-weight: 500; }
+.ftag:not(.dim)::before {
+  content: ''; width: 5px; height: 5px; border-radius: 50%;
+  background: var(--tx4); flex: 0 0 auto;
+}
+.ftag:nth-child(1)::before { background: var(--acc); box-shadow: 0 0 7px rgba(91, 140, 255, .7); }
+.ftag:nth-child(2)::before { background: var(--warm); }
+.ftag.dim { color: var(--tx4); opacity: .75; }
+
+/* ═══════════════════════ 右栏精细控制 ═══════════════════════ */
+.pane { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 12px 20px; }
+.grp {
+  margin-bottom: 8px; border: 1px solid var(--line); border-radius: var(--r-lg);
+  overflow: hidden; background: var(--panel2); transition: var(--t);
+}
+.grp:hover { border-color: var(--line2); }
+.grp-h {
+  display: flex; align-items: center; gap: 8px;
+  padding: 10px 12px; cursor: pointer; font-size: 12px;
+  color: var(--tx); font-weight: 500; background: transparent;
+  transition: var(--t); user-select: none;
+}
+.grp-h:hover { background: rgba(255, 255, 255, .035); }
+.grp-h .ar { font-size: 8px; transition: transform .18s var(--ease); color: var(--tx4); }
+.grp.cl .grp-h .ar { transform: rotate(-90deg); }
+.grp-h .cnt {
+  margin-left: auto; font-size: 10px; color: var(--tx3);
+  background: rgba(255, 255, 255, .06); padding: 1px 7px; border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+.grp-b { padding: 4px 12px 12px; border-top: 1px solid var(--line); }
+.grp.cl .grp-b { display: none; }
+
+.note {
+  font-size: 11px; color: var(--tx3); line-height: 1.8;
+  padding: 9px 11px; background: rgba(255, 255, 255, .035);
+  border-radius: var(--r); border-left: 2px solid var(--acc);
+  margin: 5px 0 10px;
+}
+.note.warn { border-left-color: var(--warm); }
+
+/* 分区内的分段小标题（2026-11-01「镜头」分区合并进站位后，一页里有两组参数：
+   上面摆人偶、下面定机位，不给个分隔就分不清哪个滑杆管什么）。 */
+.sec-sub {
+  display: flex; align-items: center; gap: 8px;
+  margin: 12px 2px 8px; font-size: 11px; color: var(--tx3);
+  letter-spacing: .5px; font-weight: 600;
+}
+.sec-sub::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.sec-sub:first-child { margin-top: 2px; }
+.note.ok { border-left-color: var(--ok); color: var(--tx2); }
+.note b { color: var(--tx2); font-weight: 500; }
+
+.ctl { margin-bottom: 11px; }
+.ctl-h { display: flex; align-items: baseline; gap: 7px; margin-bottom: 5px; }
+.ctl-h .n { font-size: 11px; color: var(--tx2); }
+.ctl-h .v {
+  margin-left: auto; font-size: 11px; color: var(--acc);
+  font-variant-numeric: tabular-nums; font-weight: 500;
+}
+.ctl input[type=range] {
+  width: 100%; height: 14px; display: block; cursor: pointer;
+  -webkit-appearance: none; appearance: none; background: transparent;
+}
+.ctl input[type=range]::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 3px;
+  background: rgba(255, 255, 255, .1);
+}
+.ctl input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 13px; height: 13px; border-radius: 50%;
+  background: #fff; margin-top: -4.5px;
+  border: 0; box-shadow: 0 1px 5px rgba(0, 0, 0, .55), 0 0 0 3px rgba(91, 140, 255, 0);
+  transition: box-shadow .14s var(--ease);
+}
+.ctl input[type=range]:hover::-webkit-slider-thumb { box-shadow: 0 1px 5px rgba(0, 0, 0, .55), 0 0 0 4px rgba(91, 140, 255, .25); }
+.ctl input[type=range]:active::-webkit-slider-thumb { box-shadow: 0 1px 5px rgba(0, 0, 0, .55), 0 0 0 6px rgba(91, 140, 255, .3); }
+.ctl input[type=range]:disabled { opacity: .3; cursor: not-allowed; }
+
+.row { display: flex; align-items: center; gap: 9px; padding: 6px 0; font-size: 11.5px; }
+.row .lbl { color: var(--tx2); }
+.row .sp { flex: 1; }
+.sw {
+  width: 32px; height: 18px; border-radius: 999px;
+  background: rgba(255, 255, 255, .1); cursor: pointer; position: relative;
+  flex: 0 0 32px; transition: var(--t);
+}
+.sw::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--tx3); transition: .18s var(--ease);
+}
+.sw.on { background: var(--accd); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
+.sw.on::after { left: 16px; background: #fff; box-shadow: 0 1px 4px rgba(0, 0, 0, .5); }
+
+.btn {
+  background: rgba(255, 255, 255, .05); border: 1px solid var(--line);
+  color: var(--tx2); border-radius: var(--r); padding: 6px 11px;
+  font-size: 11.5px; cursor: pointer; transition: var(--t); white-space: nowrap;
+}
+.btn:hover { background: var(--panel4); color: var(--tx); border-color: var(--line2); }
+.btn:active { transform: translateY(1px); }
+.btn.pri {
+  background: var(--accd); border-color: transparent; color: #fff;
+  box-shadow: 0 2px 10px rgba(63, 116, 240, .35);
+}
+.btn.pri:hover { filter: brightness(1.1); background: var(--accd); }
+.btn.full { width: 100%; }
+.btn.sm { padding: 4px 9px; font-size: 11px; }
+.btn.on {
+  background: var(--acc-soft); border-color: var(--acc-line); color: var(--acc);
+  font-weight: 500;
+}
+
+/* ── 输出画幅：宽×高手填 ──
+   比例文字跟在尺寸后面，所以不能再吃 margin-left:auto（两个 auto 会把空白对半分）。 */
+.ctl-h .v.ratio { margin-left: 6px; color: var(--tx3); font-weight: 400; }
+.whrow { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.whrow .whl { font-size: 11px; color: var(--tx2); }
+.whrow .whx { font-size: 11px; color: var(--tx3); }
+.whin {
+  width: 58px; padding: 4px 6px; text-align: center;
+  background: rgba(0, 0, 0, .25); border: 1px solid var(--line);
+  border-radius: var(--r); color: var(--tx); font-size: 11.5px;
+  font-variant-numeric: tabular-nums; transition: var(--t);
+  -moz-appearance: textfield; appearance: textfield;
+}
+.whin:hover { border-color: var(--line2); }
+.whin:focus { outline: none; border-color: var(--acc-line); background: rgba(0, 0, 0, .35); }
+/* 数字框自带的步进箭头在暗色面板里很扎眼，而且宽高本来就会自动取整，收掉 */
+.whin::-webkit-outer-spin-button,
+.whin::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.whrow .lock { margin-left: auto; }
+
+.seg2 { display: flex; gap: 6px; margin-bottom: 11px; }
+.seg2 > * { flex: 1; text-align: center; }
+
+.jnt-card {
+  background: linear-gradient(180deg, rgba(91, 140, 255, .09), rgba(91, 140, 255, .03));
+  border: 1px solid var(--acc-line);
+  border-radius: var(--r-lg); padding: 11px 12px; margin-bottom: 11px;
+  box-shadow: var(--hi);
+}
+.jnt-card .jh { display: flex; align-items: center; gap: 7px; margin-bottom: 9px; }
+.jnt-card .jh .t { font-size: 12px; color: var(--acc); font-weight: 500; }
+.jnt-card .jh .x {
+  margin-left: auto; cursor: pointer; color: var(--tx3);
+  padding: 1px 5px; border-radius: var(--r-sm); transition: var(--t);
+}
+.jnt-card .jh .x:hover { color: var(--tx); background: rgba(255, 255, 255, .12); }
+.chain {
+  display: flex; align-items: center; gap: 5px; font-size: 10.5px;
+  color: var(--tx3); margin-bottom: 9px;
+}
+.chain s { text-decoration: none; color: var(--warm); }
+
+/* 手指编辑 */
+.hand-head { display: flex; gap: 6px; margin-bottom: 11px; }
+.fing { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+.fing:first-child { border-top: 0; margin-top: 0; padding-top: 0; }
+.fing-h { display: flex; align-items: center; gap: 7px; cursor: pointer; padding: 4px 0; }
+.fing-h .fn { font-size: 11.5px; color: var(--tx2); }
+.fing-h .ar { font-size: 8px; color: var(--tx4); transition: transform .18s var(--ease); }
+.fing.op .ar { transform: rotate(-90deg); }
+.fing-h .mini { margin-left: auto; font-size: 10px; color: var(--tx4); }
+.fing-b { display: none; padding-left: 5px; }
+.fing.op .fing-b { display: block; }
+.fing-2 { display: grid; grid-template-columns: auto 1fr auto 1fr; align-items: center; gap: 0 9px; }
+.fing-2 .k { font-size: 10.5px; color: var(--tx4); }
+
+/* ═══════════════════════ 底部动作预设库 ═══════════════════════ */
+.bottom {
+  grid-area: bottom; display: flex; flex-direction: column; min-height: 0;
+  background: var(--panel); border-top: 1px solid var(--line);
+}
+.bot-head { display: flex; align-items: center; gap: 9px; padding: 9px 14px 7px; flex: 0 0 auto; }
+
+.lib-tabs {
+  display: flex; gap: 2px; flex: 0 0 auto;
+  background: rgba(0, 0, 0, .32); border: 1px solid var(--line);
+  border-radius: var(--r); padding: 2px;
+}
+.lib-tab {
+  background: transparent; border: 0; color: var(--tx3);
+  border-radius: var(--r-sm); padding: 4px 13px; font-size: 12.5px;
+  cursor: pointer; transition: var(--t);
+}
+.lib-tab:hover { color: var(--tx2); background: rgba(255, 255, 255, .05); }
+.lib-tab.on {
+  color: #fff; background: var(--accd);
+  box-shadow: 0 2px 8px rgba(63, 116, 240, .38), inset 0 1px 0 rgba(255, 255, 255, .18);
+  font-weight: 500;
+}
+
+/* 注意 flex：bot-head 是一行 flex，里面 4 段东西的伸缩必须显式指定，
+   否则 cat-row 会被压扁、右侧两个按钮会被 .fbtn 的 flex:1 拉长。 */
+.bot-head > * { flex: 0 0 auto; }
+.bot-head .cat-row { flex: 1 1 auto; min-width: 0; }
+.bot-head .fbtn { flex: 0 0 auto; padding: 5px 13px; }
+
+.search {
+  width: 200px; flex: 0 0 200px; background: rgba(255, 255, 255, .05);
+  border: 1px solid var(--line); color: var(--tx);
+  border-radius: 999px; padding: 5px 13px 5px 30px; font-size: 11.5px; outline: none;
+  transition: var(--t);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%236a7385' stroke-width='2.2' stroke-linecap='round'><circle cx='11' cy='11' r='7'/><path d='M20 20l-3.6-3.6'/></svg>");
+  background-repeat: no-repeat; background-position: 11px center;
+}
+.search:focus { border-color: var(--acc-line); background-color: rgba(255, 255, 255, .07); }
+.search::placeholder { color: var(--tx4); }
+
+.cat-row { display: flex; gap: 5px; overflow-x: auto; padding-bottom: 1px; }
+.cat {
+  flex: 0 0 auto;
+  white-space: nowrap; background: rgba(255, 255, 255, .045);
+  border: 1px solid var(--line); color: var(--tx2);
+  border-radius: 999px; padding: 4px 12px; font-size: 12px;
+  cursor: pointer; transition: var(--t);
+}
+.cat:hover { color: var(--tx); border-color: var(--line2); background: rgba(255, 255, 255, .075); }
+.cat.on { background: var(--acc-soft); border-color: var(--acc-line); color: var(--acc); font-weight: 500; }
+.cat .n { color: var(--tx4); margin-left: 5px; font-size: 10px; font-variant-numeric: tabular-nums; }
+.cat.on .n { color: rgba(91, 140, 255, .7); }
+
+.preset-row {
+  flex: 1; display: flex; gap: 10px; overflow-x: auto; overflow-y: hidden;
+  padding: 4px 14px 14px; min-height: 0;
+}
+.pcard {
+  flex: 0 0 102px; height: 100%; border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 50% 108%, #1e2636 0%, #151922 52%, #101219 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+  cursor: pointer; position: relative; overflow: hidden;
+  transition: transform .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease);
+}
+.pcard:hover {
+  border-color: var(--line2); transform: translateY(-3px);
+  box-shadow: var(--sh-2);
+}
+.pcard.on {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 1px var(--acc), 0 6px 20px rgba(91, 140, 255, .3);
+}
+.pcard canvas {
+  width: 100%; height: 100%; display: block;
+  transition: filter .16s var(--ease);
+}
+/* 真人图卡面（2026-10-31）：图库条目直接贴「姿势真人图_233」的缩略图，
+   和 canvas 走**同一套尺寸/过渡**，两种卡混排时看不出差别。
+   cover 而不是 contain —— 真人图 240×330、卡片 102×~132，比例几乎一致，
+   cover 只是把边角多出来的几像素切掉；contain 反而会留出深色边、比人偶卡矮一截。 */
+.pcard img.pk-img {
+  width: 100%; height: 100%; display: block; object-fit: cover; object-position: center 42%;
+  transition: filter .16s var(--ease);
+}
+.pcard:hover img.pk-img { filter: brightness(1.07) saturate(1.04); }
+.pcard.on img.pk-img { filter: brightness(1.12) saturate(1.08); }
+.pcard:hover canvas { filter: brightness(1.14) saturate(1.06); }
+.pcard.on canvas { filter: brightness(1.22) saturate(1.1); }
+.pcard .nm {
+  /* 2026-10-30 用户报「名字字太小、看不清」：10px → 12px，并提到正文色。
+     渐变垫高到 26px 才起，保证 12px 的字压在深底上（原来 14px 起，字底发灰）。 */
+  position: absolute; left: 0; right: 0; bottom: 0;
+  font-size: 12px; line-height: 1.35; font-weight: 500; text-align: center;
+  padding: 26px 5px 6px;
+  color: var(--tx); background: linear-gradient(transparent, rgba(8, 9, 13, .72) 42%, rgba(8, 9, 13, .97));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .85);
+}
+/* 图库卡片的「拟合质量」角标：L2 = 关键点齐但没收敛，载入人偶会歪。
+   不挡缩略图主体，缩在右上角，暗到不抢戏但扫一眼能看出哪几张要当心。 */
+.pcard .qbad {
+  position: absolute; top: 4px; right: 4px;
+  font-size: 9px; font-style: normal; letter-spacing: .3px;
+  padding: 1px 4px; border-radius: 4px;
+  color: #ffd08a; background: rgba(120, 74, 20, .78);
+  border: 1px solid rgba(255, 190, 110, .35);
+  pointer-events: none;
+}
+/* 「半」= 原图只有上半身，人偶的腿是默认站姿。L2 也在右上，这条要往下让开 */
+.pcard .qbad-half {
+  top: 4px; right: auto; left: 4px;
+  color: #a9c8ff; background: rgba(28, 54, 96, .82);
+  border-color: rgba(140, 180, 255, .38);
+}
+/* 「不可用」= 实测这条姿势本身是错的（名字说扶腿、手却在空中 25cm 那种）。
+   2026-10-31 新增：红色、压在 **左下角**，不和 L2 / 半 抢位置。 */
+.pcard .qbad-bad {
+  top: auto; bottom: 20px; left: 4px; right: auto;
+  color: #ffd5d5; background: rgba(150, 30, 34, .88);
+  border-color: rgba(255, 130, 130, .5); font-weight: 700;
+}
+.pcard.on .nm { color: #fff; font-weight: 600; }
+/* 「已改」= 这张卡的动作被用户「替换」过（2026-11-03）。
+   压在**右下角**：L2 在右上、半在左上、不可用在左下，四个角各管一件事，互不遮挡。
+   ⚠️ 这一颗是唯一可点的角标（点了还原原厂），所以必须单独放开 pointer-events
+   —— .qbad 的基类是 none（角标不该挡卡片点击）。 */
+.pcard .qbad-ov {
+  top: auto; bottom: 20px; right: 4px; left: auto;
+  color: #ffe0b8; background: rgba(150, 92, 20, .9);
+  border-color: rgba(255, 200, 130, .55); font-weight: 700;
+  pointer-events: auto; cursor: pointer;
+}
+.pcard .qbad-ov:hover { background: rgba(192, 112, 26, .96); color: #fff; }
+.pcard .badge {
+  position: absolute; left: 5px; top: 5px; font-size: 9px;
+  padding: 1px 5px; border-radius: 999px;
+  background: linear-gradient(135deg, #5b8cff, #a06bff); color: #fff;
+  box-shadow: 0 2px 8px rgba(91, 140, 255, .45);
+}
+.pcard .own { position: absolute; right: 5px; top: 5px; font-size: 10px; color: var(--warm); }
+
+/* ── 素材库卡片（2026-10-31）─────────────────────────────────────────────
+ * 底部「素材库」页用的卡：卡面 = ov（真人 + 骨骼线 + 关节点叠加图）。
+ * 视觉语言沿用 .pcard（同一行里不能长得像两套 UI），但内容是 <img> 不是 canvas，
+ * 所以单独一套类名，不跟 .pcard 共用选择器。 */
+.mcard {
+  flex: 0 0 96px; height: 100%; border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 50% 108%, #1e2636 0%, #151922 52%, #101219 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+  cursor: pointer; position: relative; overflow: hidden;
+  padding: 0; text-align: left;
+  transition: transform .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease);
+}
+.mcard:hover {
+  border-color: var(--line2); transform: translateY(-3px);
+  box-shadow: var(--sh-2);
+}
+.mcard.on {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 1px var(--acc), 0 6px 20px rgba(91, 140, 255, .3);
+}
+/* 节点上勾了「参与出图」的卡：和左栏一致用蓝描边点出来 */
+.mcard.picked { border-color: var(--acc-line); box-shadow: 0 0 0 2px var(--acc-line); }
+.mcard img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: filter .16s var(--ease);
+}
+.mcard:hover img { filter: brightness(1.14) saturate(1.06); }
+.mcard.on img { filter: brightness(1.22) saturate(1.1); }
+.mcard .m-nm {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  font-size: 12px; line-height: 1.35; font-weight: 500;
+  padding: 26px 5px 6px;
+  color: var(--tx); background: linear-gradient(transparent, rgba(8, 9, 13, .72) 42%, rgba(8, 9, 13, .97));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .85);
+  pointer-events: none;
+}
+.mcard.on .m-nm { color: #fff; font-weight: 600; }
+/* 「方案」角标：组合卡（勾上才出图） */
+.mcard .m-kind {
+  position: absolute; left: 5px; top: 5px; font-size: 9px; font-style: normal;
+  padding: 1px 5px; border-radius: 999px;
+  background: linear-gradient(135deg, #5b8cff, #a06bff); color: #fff;
+  box-shadow: 0 2px 8px rgba(91, 140, 255, .45);
+  pointer-events: none;
+}
+/* 无图占位 */
+.mcard .m-none {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-size: 11px; color: var(--tx2); font-style: normal;
+}
+
+/* 镜头库：常用导演机位卡片。
+   和动作卡片用同一套视觉语言，但里面是「名称 + 用途 + 参数」而不是烘焙缩略图 ——
+   机位之间差的是角度和景别，画成小人偶图反而看不出区别，文字最直接。 */
+/* 2026-10-30：从「纯文字卡」改成「左图右文」—— 左边一张按该机位投影出来的
+   构图预览（画幅比例），右边名字 / 用途 / 参数。图是现场画的像素，不是外挂素材。 */
+.shot {
+  flex: 0 0 182px; height: 100%; border-radius: var(--r-lg);
+  border: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 50% 108%, #1e2636 0%, #151922 52%, #101219 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05);
+  cursor: pointer; position: relative; overflow: hidden; text-align: left;
+  padding: 8px; display: flex; flex-direction: row; gap: 8px; align-items: stretch;
+  transition: transform .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease);
+}
+/* 画布属性是 128×228（2 倍图），CSS 给 64×114 —— 比例 0.561，正好是画幅 720×1280，
+   所以图里看到的就是出图那一块。 */
+.shot-cv {
+  flex: 0 0 auto; width: 64px; height: 100%; display: block;
+  border-radius: 6px; background: #08090e;
+}
+.shot-tx {
+  flex: 1 1 auto; min-width: 0;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.shot:hover { border-color: var(--line2); transform: translateY(-3px); box-shadow: var(--sh-2); }
+.shot.on { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc), 0 6px 20px rgba(91, 140, 255, .3); }
+/* 2026-10-30 用户报「名字字太小、看不清」：三段文字统一放大一档并提亮
+   （12/10.5/9.5 → 14/12/11，tx4 → tx2），卡片同步加宽到 152px 容纳。 */
+.shot b { color: var(--tx); font-size: 14px; font-weight: 600; line-height: 1.3; }
+.shot.on b { color: var(--acc); }
+.shot i {
+  color: var(--tx2); font-size: 12px; font-style: normal; line-height: 1.42;
+  /* 卡片只有 114px 高，用途描述最多留 4 行 —— 再多就把参数行挤出卡片。 */
+  display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.shot em {
+  margin-top: auto; color: var(--tx3); font-size: 11px; font-style: normal;
+  font-variant-numeric: tabular-nums; letter-spacing: .1px;
+}
+.empty-tip { color: var(--tx3); font-size: 12px; align-self: center; margin: auto; }
+
+/* ═══════════════════════ 提示条 ═══════════════════════ */
+.toast-wrap {
+  /* ⚠️ 2026-10-15：原来 fixed 在画面底部（bottom:210px）—— 正好压在画布下缘挡人偶。
+     用户要求「提醒全部放顶部，永远不要占画布位置」，所以整块挪进顶栏、绝对居中。 */
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  z-index: 90; display: flex; flex-direction: row; gap: 8px; align-items: center;
+  pointer-events: none; max-width: 46%;
+}
+.toast {
+  background: rgba(31, 35, 44, .94);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid var(--line2);
+  border-radius: 999px; padding: 8px 18px; font-size: 12px; color: var(--tx);
+  box-shadow: var(--sh-3); animation: tin .2s var(--ease);
+}
+.toast.ok { border-color: rgba(52, 211, 153, .5); }
+.toast.warn { border-color: rgba(255, 170, 68, .5); }
+@keyframes tin { from { opacity: 0; transform: translateY(-10px) scale(.96); } }
+
+/* 滚动条 */
+::-webkit-scrollbar { width: 9px; height: 9px; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .09); border-radius: 5px;
+  border: 2px solid transparent; background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .18); background-clip: padding-box; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   场景列表（左栏）—— 一项两列：左「原图」、右「姿态骨骼图」
+   ═══════════════════════════════════════════════════════════════════ */
+.sc-head, .sc-head2 {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 12px 5px; font-size: 11px; color: var(--tx3);
+  letter-spacing: .2px;
+}
+.sc-head2 { border-top: 1px solid var(--line); margin-top: 8px; }
+.sc-head .pill, .sc-head2 .pill {
+  background: rgba(255, 255, 255, .07); border-radius: 999px; padding: 0 7px;
+  font-size: 10px; color: var(--tx2); font-variant-numeric: tabular-nums;
+}
+.sc-list { padding: 2px 10px 6px; }
+
+.sc-row {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+  padding: 6px; margin-bottom: 7px; cursor: pointer;
+  background: var(--panel2); border: 1px solid transparent;
+  border-radius: var(--r-lg); position: relative;
+  transition: background .14s var(--ease), border-color .14s var(--ease), box-shadow .14s var(--ease);
+}
+.sc-row:hover { background: var(--panel3); }
+.sc-row.on {
+  border-color: var(--acc-line);
+  background: linear-gradient(180deg, var(--acc-soft), rgba(91, 140, 255, .02));
+  box-shadow: var(--hi);
+}
+.sc-row.on::before {
+  content: ''; position: absolute; left: -1px; top: 14px; bottom: 14px;
+  width: 3px; border-radius: 0 3px 3px 0; background: var(--grad);
+  box-shadow: 0 0 10px rgba(91, 140, 255, .6);
+}
+
+.sc-col {
+  position: relative; aspect-ratio: 3 / 4; overflow: hidden;
+  border-radius: var(--r-sm); background: #0c0d13;
+  display: flex; align-items: center; justify-content: center;
+}
+.sc-col img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sc-col.sc-pose:hover { outline: 1.5px solid var(--warm); outline-offset: -1.5px; }
+.sc-tag {
+  position: absolute; left: 0; top: 0; z-index: 2;
+  font-size: 9px; line-height: 14px; padding: 0 5px;
+  background: rgba(10, 11, 15, .72);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  color: var(--tx2); border-bottom-right-radius: var(--r-sm);
+}
+.sc-col.sc-pose .sc-tag { color: var(--warm); }
+
+/* 来源徽章（2026-10-17 第 2 批）：素材 / 识别 / 手改 / 预设 / 自建 / 导入。
+   贴在行右上角 —— 那里本来就空着（两个 sc-tag 都在各自列的左上）。 */
+.sc-origin {
+  position: absolute; right: 6px; top: 6px; z-index: 3;
+  font-size: 9px; line-height: 14px; padding: 0 5px; border-radius: 999px;
+  font-weight: 700; letter-spacing: .2px; white-space: nowrap;
+  background: rgba(10, 11, 15, .74); color: var(--tx2);
+  border: 1px solid rgba(127, 127, 140, .34);
+  pointer-events: none;
+  transition: opacity .12s var(--ease);
+}
+/* 删除按钮：平时藏着，鼠标进这一行才出现在来源标签的位置上（两者不同时显示，
+   省得抢那 6px 的角落）。左栏原来只能看不能删，用户 2026-10-17 问「这里的怎么删除啊」。 */
+.sc-del {
+  position: absolute; right: 4px; top: 4px; z-index: 5;
+  width: 16px; height: 16px; line-height: 15px; text-align: center;
+  font-size: 10px; font-weight: 700; border-radius: 50%;
+  background: rgba(226, 88, 127, .95); color: #fff;
+  border: 1px solid rgba(255, 255, 255, .3);
+  opacity: 0; pointer-events: none; cursor: pointer;
+  transition: opacity .12s var(--ease);
+}
+.sc-row:hover .sc-del { opacity: 1; pointer-events: auto; }
+.sc-row:hover .sc-origin { opacity: 0; }
+/* 每张素材卡右上角「重识别」：平时藏着，鼠标进这一行才出现在删除键左侧
+   （和 ✕ 同款显隐逻辑，省得抢右上角那点空间）。点它只重跑这一张的姿态识别。 */
+.sc-redetect {
+  position: absolute; right: 26px; top: 4px; z-index: 5;
+  height: 16px; line-height: 15px; padding: 0 6px; font-size: 9px; font-weight: 700;
+  border-radius: 999px; white-space: nowrap; letter-spacing: .2px;
+  background: rgba(74, 158, 255, .95); color: #fff;
+  border: 1px solid rgba(255, 255, 255, .3);
+  opacity: 0; pointer-events: none; cursor: pointer;
+  transition: opacity .12s var(--ease);
+}
+.sc-row:hover .sc-redetect { opacity: 1; pointer-events: auto; }
+.sc-origin.detect  { color: #6fb3ff; border-color: rgba(74, 158, 255, .55); }
+.sc-origin.edit    { color: #ffb066; border-color: rgba(255, 157, 60, .55); }
+.sc-origin.preset  { color: #c39bff; border-color: rgba(176, 124, 255, .55); }
+.sc-origin.scratch { color: #5fd8c9; border-color: rgba(67, 198, 184, .55); }
+.sc-origin.import  { color: #6fd39a; border-color: rgba(76, 175, 125, .55); }
+.sc-origin.mt      { color: var(--tx4); }
+/* 素材行整体压暗一档：一眼分出"原料"和"成品" */
+.sc-row.is-mat { opacity: .78; }
+.sc-row.is-mat.on { opacity: 1; }
+.sc-none { font-size: 10px; color: var(--tx4); font-style: normal; text-align: center; }
+
+.sc-empty {
+  padding: 18px 12px; font-size: 11px; line-height: 2;
+  color: var(--tx3); text-align: center;
+}
+.sc-empty b { color: var(--tx2); font-weight: 500; }
+
+/* 当前人物：多人物编辑时切人用 */
+.person-row { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 12px 10px; }
+.pchip {
+  background: rgba(255, 255, 255, .045); border: 1px solid var(--line);
+  color: var(--tx2); border-radius: 999px; padding: 3px 11px;
+  font-size: 11px; cursor: pointer; transition: var(--t);
+}
+.pchip:hover { border-color: var(--line2); color: var(--tx); background: rgba(255, 255, 255, .075); }
+.pchip.on {
+  border-color: var(--acc-line); color: var(--acc);
+  background: var(--acc-soft); font-weight: 500;
+}
+
+/* ── 左栏收起：只留一条窄边，中间多出约 190px ── */
+#app.left-cl { grid-template-columns: minmax(0, 1fr) 460px; }
+#app.left-cl .side.left .sc-list,
+#app.left-cl .side.left .side-foot { display: none; }
+#app.left-cl .side.left .side-head {
+  flex-direction: column; gap: 8px; padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+#app.left-cl .side.left .sh-title,
+#app.left-cl .side.left .pill,
+#app.left-cl .side.left .sc-head,
+#app.left-cl .side.left .sc-head2 { display: none; }
+#app.left-cl .side.left .ibtn { transform: rotate(180deg); }
+
+/* ═══════════════════════════════════════════════════════════════════
+   底部模板库：动作库 / 镜头库 / 表情库 的空态
+   ═══════════════════════════════════════════════════════════════════ */
+.lib-empty {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 9px; width: 100%; height: 100%;
+  color: var(--tx4); font-size: 12px; text-align: center; line-height: 1.9;
+}
+.lib-empty::before {
+  content: ''; width: 34px; height: 34px; border-radius: 11px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px dashed var(--line2);
+  margin-bottom: 2px;
+}
+.lib-empty b { color: var(--tx2); font-weight: 500; font-size: 13px; }
+.lib-empty span { max-width: 620px; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   右面板顶部「当前操作」状态条（需求记录 §七）
+   ───────────────────────────────────────────────────────────────────
+   点骨骼 / 点人偶 / 点空白 → 这里跟着变色，随时知道现在在改什么。
+   sticky 吸在 .pane 顶部，滚动时不跑掉。
+   ═══════════════════════════════════════════════════════════════════ */
+/* 右面板顶部：分区按钮排成一行，点哪个，下面只画哪个分区。
+   ⚠️ 2026-10-14 用户要求：不要那串分类标题、「骨骼/手部/站位/镜头/画布」放一行、
+   点哪个展开哪个、「面板自动切换」删掉。原来这里堆了「当前操作：xxx」一行 +
+   四个操作台一行 + 自动切换开关一行，三行全并成这一行。
+   2026-10-15 加第 6 个「体型」（身高/四肢长短/头身比），`.op-tab` 是 flex:1 等分，
+   284px 可用宽度下每个约 44px，两个中文字放得下，不用改字号。 */
+.opbar {
+  position: sticky; top: -10px; z-index: 6;
+  margin: -10px -12px 10px; padding: 8px 12px;
+  background: var(--panel2);
+  border-bottom: 1px solid var(--line);
+  display: flex; align-items: center; gap: 7px;
+  box-shadow: 0 8px 16px -10px rgba(0, 0, 0, .8);
+}
+.op-tabs { display: flex; gap: 4px; flex: 1 1 auto; }
+.op-tab {
+  flex: 1 1 0; min-width: 0; padding: 5px 0;
+  font-size: 11px; cursor: pointer; white-space: nowrap;
+  background: var(--panel3); color: var(--tx2);
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  transition: var(--t);
+}
+.op-tab:hover { color: var(--tx); border-color: var(--line2); background: var(--panel4); }
+.op-tab.on { color: #fff; font-weight: 600; border-color: transparent; box-shadow: var(--sh-1); }
+.op-bone   .op-tab.on { background: linear-gradient(135deg, #ffb154, #ff8a2b); }
+.op-hand   .op-tab.on { background: linear-gradient(135deg, #63e0cb, #2bb49c); }
+.op-stance .op-tab.on { background: var(--grad); }
+.op-cam    .op-tab.on { background: linear-gradient(135deg, #b183ff, #7f4dff); }
+.op-frame  .op-tab.on { background: linear-gradient(135deg, #6fd08c, #2f9e5c); }
+/* 体型（2026-10-15 新增第 6 个分区）：粉，和上面五档都不撞色 */
+.op-body   .op-tab.on { background: linear-gradient(135deg, #ff9bb0, #e2587f); }
+
+/* 分区容器：没有标题栏（分类标题已删），只有内容 */
+.sec-b { padding: 2px 12px 12px; }
+
+/* ═══════════════════════════════════════════════════════════
+   素材放大预览（双击左栏场景素材 → 原图 + 姿态图并排看大图）
+   位置贴最左侧，浮在画布之上；点空白 / ✕ 关掉。
+   ═══════════════════════════════════════════════════════════ */
+/* 放大层（2026-11-01 改版）：三种定位，贴着来源区域出现。
+   left = 左栏原图双击；right = 右栏素材卡双击；bottom = 底部动作库双击。
+   ⚠️ base 里的 left/top 只给 left 用，right/bottom 各自覆盖 —— 三个都写全，
+      免得改了一个另一个跟着漂。 */
+.asset-zoom {
+  position: fixed; z-index: 92;
+  display: none; flex-direction: column; gap: 8px;
+  padding: 10px 12px 12px;
+  background: rgba(23, 26, 33, .97);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  border: 1px solid var(--line2); border-radius: var(--r-lg);
+  box-shadow: var(--sh-3);
+}
+.asset-zoom.show { display: flex; animation: tin .18s var(--ease); }
+/* 左：贴左栏（原来的位置） */
+.asset-zoom.az-left { left: 10px; top: 60px; width: min(660px, 50vw); }
+/* 右：贴右栏。右栏宽 308px，弹层比它宽 —— 直接压在右栏上、左缘还留在画面里，
+   用户双击右栏的卡，图就长在右手边，视线不用横跨整屏。 */
+.asset-zoom.az-right {
+  right: 10px; left: auto; top: 60px; width: min(660px, 50vw);
+}
+/* 底：浮在动作库上沿（高度由 JS 按 presetRow 的 top 现算，见 openZoom）
+   ⚠️ 这里不能用 tin 动画：它带 translateY，会把 translateX 抵消掉，弹层跑到右半边。 */
+.asset-zoom.az-bottom {
+  left: 50%; top: auto; bottom: 168px;
+  transform: translateX(-50%);
+  width: min(760px, 76vw); max-height: calc(100vh - 200px);
+  animation: fade .16s var(--ease);
+}
+@keyframes fade { from { opacity: 0; } }
+.asset-zoom.az-bottom .az-body { justify-content: center; }
+.asset-zoom.az-bottom figure { flex: 0 1 auto; }
+.asset-zoom.az-bottom img { width: auto; max-width: 100%; max-height: min(62vh, calc(100vh - 220px)); }
+.asset-zoom .az-head { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--tx); }
+.asset-zoom .az-head b { font-weight: 500; }
+.asset-zoom .sp { flex: 1; }
+.asset-zoom .az-x {
+  background: rgba(255, 255, 255, .06); border: 1px solid var(--line);
+  color: var(--tx2); width: 22px; height: 22px; line-height: 1;
+  border-radius: var(--r-sm); cursor: pointer; font-size: 12px; transition: var(--t);
+}
+.asset-zoom .az-x:hover { background: rgba(255, 95, 86, .18); border-color: rgba(255, 95, 86, .5); color: #ffd7d4; }
+.asset-zoom .az-body { display: flex; gap: 10px; align-items: flex-start; }
+.asset-zoom figure { flex: 1 1 0; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 5px; }
+/* 左/右那两档是「原图 + 姿态图」并排，原图是主角 —— 多给 60% 宽度，
+   否则两张平分之后照片只有 300px 宽，放大等于没放大。 */
+.asset-zoom.az-left figure:first-child,
+.asset-zoom.az-right figure:first-child { flex: 1.6 1 0; }
+.asset-zoom figcaption { font-size: 10px; color: var(--tx3); }
+.asset-zoom img {
+  display: block; width: 100%; max-height: 66vh; object-fit: contain;
+  background: #000; border-radius: var(--r-sm); border: 1px solid var(--line);
+}
+.asset-zoom .az-none {
+  display: block; padding: 34px 0; text-align: center; font-style: normal;
+  font-size: 11px; color: var(--tx4);
+  background: rgba(0, 0, 0, .34); border-radius: var(--r-sm); border: 1px solid var(--line);
+}
+.asset-zoom .az-tip { font-size: 10px; color: var(--tx4); }
+
+/* 左栏「当前人物」按钮上的颜色点：和画布上那个人偶是同一个颜色 */
+.pchip .pdot {
+  display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+  margin-right: 5px; vertical-align: middle;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .55);
+}
+
+/* ═════════════════ 右栏第二页：素材管理（2026-10-30 用户拍板重构） ═════════════════
+   两段结构：① 当前素材（是谁 / 改没改 / 存回） ② 输出清单（哪些出图）。
+
+   ⚠️ 这里原来是一套 348px 覆盖式抽屉。用户明确「精细控制和素材管理是两个完全
+   并列的一级模块，不存在谁包含谁」→ 抽屉整块删除，改成右栏第二页。
+   宽度只有 308px，所以这一页**不放全部素材浏览** —— 那是左栏场景列表的活。 */
+.am-wrap { display: flex; flex-direction: column; gap: 8px; padding: 9px 2px 16px; }
+
+/* ① 当前素材 */
+.am-cur {
+  position: relative; display: flex; gap: 8px; align-items: flex-start;
+  background: rgba(255, 255, 255, .035); border: 1px solid var(--line);
+  border-radius: var(--r); padding: 7px;
+}
+.am-cur.dirty { border-color: rgba(255, 176, 74, .45); }
+.am-th {
+  width: 46px; height: 60px; flex: 0 0 auto; border-radius: 5px;
+  background: #000; object-fit: cover; display: block;
+}
+.am-th.ph {
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: var(--tx4);
+}
+.am-i { flex: 1 1 auto; min-width: 0; padding-right: 26px; }
+.am-nm {
+  display: flex; align-items: center; gap: 5px; min-width: 0;
+  font-size: 11.5px; font-weight: 500; color: var(--tx);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.am-t {
+  flex: 1 1 auto; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.am-k {
+  flex: 0 0 auto; font-size: 9px; line-height: 13px; padding: 0 4px;
+  border-radius: 3px; font-weight: 700;
+  background: rgba(255, 255, 255, .1); color: var(--tx2);
+}
+.am-k.pose { background: rgba(67, 198, 184, .22); color: #7fe0d3; }
+.am-k.camera { background: rgba(176, 124, 255, .22); color: #c9a8ff; }
+.am-k.shot { background: rgba(74, 158, 255, .2); color: #8cc4ff; }
+.am-meta {
+  margin-top: 3px; font-size: 9.5px; color: var(--tx4);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.am-badge {
+  position: absolute; right: 6px; top: 6px;
+  font-size: 9px; line-height: 15px; padding: 0 5px; border-radius: 4px;
+  background: rgba(255, 176, 74, .18); color: #ffc985;
+  border: 1px solid rgba(255, 176, 74, .4);
+}
+.am-add { width: 100%; }
+.am-add[disabled] { opacity: .55; cursor: default; }
+.am-ops { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+.am-ops .btn { padding: 4px 0; font-size: 10.5px; }
+.am-mk {
+  display: grid; grid-template-columns: auto repeat(3, minmax(0, 1fr));
+  align-items: center; gap: 4px;
+}
+.am-lb { font-size: 9.5px; color: var(--tx4); }
+.am-mk .btn { padding: 4px 0; font-size: 10.5px; }
+.am-ops .btn.danger:hover {
+  color: #ffb4ae; border-color: rgba(255, 95, 86, .5); background: rgba(255, 95, 86, .14);
+}
+
+/* ② 输出清单 */
+.am-h {
+  display: flex; align-items: center; gap: 5px; margin-top: 3px;
+  font-size: 11px; font-weight: 600; color: var(--tx2);
+}
+.am-h .n {
+  font-size: 9.5px; line-height: 14px; padding: 0 5px; border-radius: 999px;
+  background: rgba(255, 255, 255, .1); color: var(--tx3); font-variant-numeric: tabular-nums;
+}
+.am-hint { font-size: 9.5px; font-weight: 400; color: var(--tx4); }
+.am-list { display: flex; flex-direction: column; gap: 5px; }
+.am-row {
+  display: flex; align-items: center; gap: 7px; cursor: pointer;
+  background: rgba(255, 255, 255, .035); border: 1px solid var(--line);
+  border-radius: var(--r-sm); padding: 4px 6px;
+}
+.am-row:hover { background: rgba(255, 255, 255, .07); border-color: var(--line2); }
+.am-row.on { border-color: var(--acc-line); background: var(--acc-soft); }
+.am-idx {
+  flex: 0 0 auto; font-size: 9.5px; color: var(--tx4);
+  font-variant-numeric: tabular-nums;
+}
+.am-mth {
+  flex: 0 0 auto; width: 19px; height: 25px; border-radius: 3px;
+  background: #000; object-fit: cover; display: block;
+}
+.am-rn {
+  flex: 1 1 auto; min-width: 0; font-size: 11px; color: var(--tx);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.am-x {
+  flex: 0 0 auto; width: 17px; height: 17px; padding: 0;
+  background: transparent; border: 1px solid var(--line);
+  border-radius: 4px; color: var(--tx4); font-size: 11px; line-height: 1;
+  cursor: pointer; transition: var(--t);
+}
+.am-x:hover {
+  color: #ffb4ae; border-color: rgba(255, 95, 86, .5); background: rgba(255, 95, 86, .12);
+}
+.am-empty {
+  padding: 10px 6px; border: 1px dashed var(--line); border-radius: var(--r);
+  font-size: 10.5px; color: var(--tx4); line-height: 1.8;
+}
+
+/* ═══════════ 素材管理 · 简化版（2026-10-31 用户重做） ═══════════
+ * 用户原话：「素材管理我要简单点就像左侧的场景素材一样。点击素材管理里边是
+ * 二级目录姿势、镜头、组合，姿势点开里边像场景素材一样两排 直接展示出来
+ * 双击放大，右上角可以删除。」
+ *
+ * 于是这一页只剩三件东西：二级页签 / 一条「存当前状态」/ 一张卡片网格。
+ * 原来的「当前素材 + 更新/另存/改名 + 输出清单」整块删除 —— 那些是给
+ * 「一张一张管卡」设计的，而用户要的是**一眼扫过去**。
+ * 三列而不是四列：右栏内容宽 284px，四列每张只有 66px 宽，
+ * 骨骼缩略图在那个尺寸下只剩几根线、认不出姿势；三列约 90px，正好两排可见。 */
+.am-simple { gap: 7px; }
+
+.am-tabs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px;
+  padding: 3px; background: var(--panel2);
+  border: 1px solid var(--line); border-radius: 8px;
+}
+.am-tab {
+  appearance: none; border: 0; background: transparent; color: var(--tx3);
+  font-size: 11.5px; font-weight: 600; font-family: inherit;
+  padding: 6px 0; border-radius: 6px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 4px;
+  transition: var(--t);
+}
+.am-tab:hover { color: var(--tx); background: rgba(255, 255, 255, .05); }
+.am-tab.on { background: var(--acc-soft); color: #9cc3ff; }
+.am-tab .n {
+  font-size: 9.5px; font-weight: 700; padding: 0 5px; border-radius: 999px;
+  background: rgba(255, 255, 255, .08); color: var(--tx4);
+}
+.am-tab.on .n { background: rgba(91, 140, 255, .3); color: #cfe0ff; }
+
+.am-new { width: 100%; }
+
+/* 2026-11-01 用户：「素材管理下边两排陈列素材」。
+   原来是自适应网格（有几张长几排，页面往下无限长），现在固定**两排**高度，
+   多出来的在格子里滚 —— 右栏就那么大，让它无限拉长会把「输出清单」挤没。
+   行高 96px + 列宽约 72px ≈ 3:4，和缩略图比例对得上。 */
+/* 素材格 2026-11-01 用户要求：「要求和右边的原图一样，两列显示，且可以显示多行」。
+   原来是 3 列 × 固定两排（max-height:198px）内部滚动 —— 一屏最多看 6 张，
+   素材多了要在一个小窗口里滚，很难受。
+   现在：2 列 + 行数不限，卡片按 3:4（人像是竖图，方块卡会上下裁掉），
+   整体交给右栏 .pane 滚动（那边本来就是 overflow-y:auto）。 */
+.am-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto; gap: 8px;
+  align-content: start; padding-right: 2px;
+}
+.am-card {
+  position: relative; height: auto; aspect-ratio: 3 / 4; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 7px;
+  background: #0d0f14; cursor: pointer; transition: var(--t);
+}
+/* 老数据的「纯姿势 / 纯镜头」卡（新流程不再产生）—— 左上角小标，别让人以为它出图 */
+.am-kind {
+  position: absolute; left: 3px; top: 3px; z-index: 3;
+  padding: 0 3px; border-radius: 3px;
+  background: rgba(0, 0, 0, .55); color: rgba(255, 255, 255, .72);
+  font-size: 8.5px; font-style: normal; line-height: 13px; font-weight: 700;
+}
+.am-card:hover { border-color: var(--line2); }
+.am-card.on { border-color: var(--acc-line); box-shadow: 0 0 0 1px var(--acc-line) inset; }
+/* 组合没勾选 = 不出图，和不勾的方案卡一样压暗 */
+.am-card.off { opacity: .52; }
+.am-card img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: contain; display: block; background: #0d0f14;
+}
+.am-nonepic {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 9.5px; font-style: normal; color: var(--tx4);
+}
+/* 名字压在底边，一段渐变托底，图再亮也看得清 */
+.am-cn {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  padding: 9px 4px 3px; font-size: 9.5px; line-height: 1.3; color: #dfe6f2;
+  background: linear-gradient(transparent, rgba(6, 8, 12, .88));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.am-del {
+  position: absolute; right: 2px; top: 2px; z-index: 4;
+  width: 16px; height: 16px; border-radius: 4px;
+  background: rgba(0, 0, 0, .62); color: #fff;
+  font-size: 10px; line-height: 16px; text-align: center;
+  /* 2026-10-31：原来 opacity:0（只在 hover 才出现）。用户要求「右上角可以删除」——
+     一个不悬停就看不见的按钮等于没有。改成常显 0.55，hover 才到 1。 */
+  opacity: .55; transition: var(--t);
+}
+.am-card:hover .am-del { opacity: 1; }
+.am-del:hover { background: rgba(255, 95, 86, .85); }
+.am-ck {
+  position: absolute; left: 3px; top: 3px; z-index: 4;
+  width: 15px; height: 15px; border-radius: 4px;
+  border: 1.5px solid rgba(255, 255, 255, .55);
+  background: rgba(0, 0, 0, .5); color: transparent;
+  font-size: 9px; line-height: 13px; text-align: center; font-weight: 700;
+}
+.am-ck.on { background: var(--acc); border-color: var(--acc); color: #fff; }
+
+.am-blank {
+  grid-column: 1 / -1; padding: 18px 8px; text-align: center;
+  border: 1px dashed var(--line); border-radius: 8px;
+  font-size: 10.5px; line-height: 1.9; color: var(--tx4);
+}
+.am-tip { font-size: 9.5px; line-height: 1.7; color: var(--tx4); padding: 0 2px; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   2026-11-03 · 顶栏「当前动作 ｜ 镜头」名字块
+   ───────────────────────────────────────────────────────────────────
+   用户要求：把画布右上角那块（姿势名 + 替换 + 添加）挪到顶栏空位，
+   画布上一个浮层都别留。所以这里是**唯一**显示当前动作名的地方。
+   ═══════════════════════════════════════════════════════════════════ */
+.tb-name {
+  display: flex; align-items: center; gap: 7px;
+  min-width: 0; max-width: 300px; height: 26px; padding: 0 10px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid var(--line); border-radius: 999px;
+  box-shadow: var(--hi);
+}
+.tb-nm {
+  font-size: 12px; color: var(--tx); letter-spacing: .2px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.tb-sub {
+  font-size: 10.5px; color: var(--tx3); white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+  padding-left: 7px; border-left: 1px solid var(--line2);
+}
+.tb-sub.hide { display: none; }
+
+/* ═══════════════════════════════════════════════════════════════════
+   2026-11-03 · 右栏第三页「库管理」
+   ───────────────────────────────────────────────────────────────────
+   面板宽 308px，内容宽约 288：网格固定三列（每列 ~90），缩略图 3:4。
+   操作条按「选中哪张卡」才出现 —— 没选中就别摆一排死按钮占地方。
+   ═══════════════════════════════════════════════════════════════════ */
+.lm-wrap { display: flex; flex-direction: column; gap: 8px; padding: 2px 0 20px; }
+
+/* 库切换（动作库 / 镜头库） */
+.lm-libs {
+  display: flex; gap: 2px; padding: 2px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid var(--line); border-radius: 999px;
+}
+.lm-lib {
+  flex: 1; display: flex; align-items: center; justify-content: center; gap: 5px;
+  background: transparent; border: 0; color: var(--tx3);
+  font-size: 11.5px; font-family: inherit; padding: 4px 0;
+  border-radius: 999px; cursor: pointer; transition: var(--t); white-space: nowrap;
+}
+.lm-lib:hover { color: var(--tx2); }
+.lm-lib.on { background: rgba(255, 255, 255, .1); color: var(--tx); box-shadow: var(--hi); }
+.lm-lib .n {
+  font-size: 9.5px; min-width: 14px; height: 14px; line-height: 14px;
+  padding: 0 4px; border-radius: 999px; text-align: center;
+  background: rgba(255, 255, 255, .1); color: var(--tx2);
+  font-variant-numeric: tabular-nums;
+}
+.lm-lib.on .n { background: var(--acc); color: #fff; }
+
+/* 工具行 */
+.lm-tools { display: flex; gap: 4px; align-items: center; }
+.lm-in {
+  flex: 1; min-width: 0; font-family: inherit;
+  background: rgba(255, 255, 255, .05); color: var(--tx);
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  font-size: 11.5px; padding: 4px 7px; outline: none; transition: var(--t);
+}
+.lm-in:focus { border-color: var(--acc-line); background: rgba(255, 255, 255, .07); }
+.lm-b {
+  font-family: inherit; white-space: nowrap; cursor: pointer;
+  background: rgba(255, 255, 255, .05); color: var(--tx2);
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  font-size: 11px; padding: 4px 8px; transition: var(--t);
+}
+.lm-b:hover { color: var(--tx); border-color: var(--line2); }
+.lm-b.on { background: var(--acc-soft); border-color: var(--acc-line); color: var(--acc); }
+.lm-b.off { opacity: .32; pointer-events: none; }
+
+/* 分类条（会换行，最多撑 3 行就滚动） */
+.lm-cats {
+  display: flex; flex-wrap: wrap; gap: 3px;
+  max-height: 82px; overflow-y: auto;
+}
+.lm-cat {
+  font-family: inherit; cursor: pointer; white-space: nowrap;
+  font-size: 10.5px; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid var(--line); background: transparent;
+  color: var(--tx3); transition: var(--t);
+}
+.lm-cat:hover { color: var(--tx2); }
+.lm-cat.on { background: rgba(255, 255, 255, .12); color: var(--tx); border-color: var(--line2); }
+.lm-cat .n { margin-left: 4px; opacity: .6; font-variant-numeric: tabular-nums; }
+
+/* 卡片网格
+   min-height:0 不能省：它是 .lm-wrap（flex column）的子项，
+   flex item 的 min-height 默认 auto = 内容高度，会把 max-height 架空，
+   结果 242 张卡全铺开、网格既滚不动也把下面的操作栏顶到看不见的地方。 */
+.lm-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
+  max-height: 40vh; min-height: 0; overflow-y: auto; padding-right: 2px;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .22) transparent;
+}
+/* 248 张卡要滚很久，滚动条得看得见，否则用户以为只有这 3 行 */
+.lm-grid::-webkit-scrollbar { width: 6px; }
+.lm-grid::-webkit-scrollbar-track { background: transparent; }
+.lm-grid::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, .22); border-radius: 3px;
+}
+.lm-grid::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .38); }
+/* 展开「分类管理」时把网格收窄 —— 这时用户在管分类，不需要看大网格，
+   腾出的高度正好让 13 行分类都落在面板可视区里。 */
+.lm-grid.sm { max-height: 132px; }
+.lm-card {
+  position: relative; cursor: pointer; overflow: hidden;
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: #0c0e14; transition: var(--t);
+}
+.lm-card:hover { border-color: var(--line2); }
+.lm-card.on { border-color: var(--acc); box-shadow: 0 0 0 1px var(--acc-line); }
+.lm-card.dead { opacity: .42; }
+.lm-th { aspect-ratio: 3 / 4; background: #0c0e14; display: flex; align-items: center; justify-content: center; }
+.lm-img, .lm-cv { width: 100%; height: 100%; object-fit: cover; display: block; }
+.lm-nop { font-size: 10px; color: var(--tx4); }
+.lm-nm {
+  display: block; font-size: 10px; color: var(--tx2);
+  padding: 2px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lm-card.dead .lm-nm { text-decoration: line-through; color: var(--tx4); }
+.lm-tag {
+  position: absolute; font-style: normal; line-height: 13px;
+  font-size: 9px; padding: 0 3px; border-radius: 3px;
+}
+.lm-tag.chg { top: 3px; right: 3px; background: var(--warm); color: #1a1208; }
+.lm-tag.del { top: 3px; right: 3px; background: var(--danger); color: #fff; }
+.lm-tag.me  { top: 3px; left: 3px; background: var(--acc); color: #fff; }
+.lm-empty { grid-column: 1 / -1; font-size: 11px; color: var(--tx4); padding: 14px 4px; text-align: center; }
+
+/* 新建 */
+.lm-new {
+  font-family: inherit; cursor: pointer; width: 100%;
+  background: var(--acc-soft); color: var(--acc);
+  border: 1px solid var(--acc-line); border-radius: var(--r);
+  font-size: 11.5px; padding: 6px 0; transition: var(--t);
+}
+.lm-new:hover { background: rgba(91, 140, 255, .2); }
+
+/* ── 详情页顶部：名字在上、大图在下（2026-11-03 用户要求）──
+ * 用户原话：「名字改到图片上边，图片再大一点，这太小了」。
+ * 所以改成纵向堆叠：名字 + 分类路径 + 徽章一行压顶，大图占满宽度、给到 300px 高。
+ * 面板宽度只有 250px 左右，图再宽也没意义，能给的都给了高度。 */
+.lm-hero {
+  display: block; padding: 4px;
+  border: 1px solid var(--line2); border-radius: var(--r);
+  background: rgba(255, 255, 255, .03);
+}
+.lm-hero-head { display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; }
+/* 名字 + 分类路径并排一行（2026-11-03 用户要求）。
+   名字可省略（超长打点），路径永不收缩也永不换行 —— 保证「动作库 › 站姿」始终完整跟着名字。 */
+.lm-headline { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+.lm-hero-img {
+  width: 100%; height: min(64vh, 640px); min-height: 440px;
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  background: #0c0e14; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+}
+.lm-bigimg, .lm-bigcv { width: 100%; height: 100%; object-fit: contain; display: block; }
+.lm-bignop {
+  font-style: normal; font-size: 10.5px; line-height: 1.7;
+  color: var(--tx4); text-align: center;
+}
+.lm-hero-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.lm-hero-nm {
+  flex: 0 1 auto; min-width: 0;
+  font-size: 14.5px; font-weight: 600; line-height: 1.35;
+  color: var(--tx);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lm-path {
+  flex: 0 0 auto; white-space: nowrap;
+  font-size: 10.5px; color: var(--tx4);
+}
+.lm-path span { opacity: .5; margin: 0 2px; }
+.lm-hero-tags { display: flex; flex-wrap: wrap; gap: 3px; }
+.lm-hero-tags .lm-tag { position: static; }
+
+/* 还没点过任何卡时的引导（不在这儿重复摆一整套库） */
+.lm-hero-empty {
+  border: 1px dashed var(--line2); border-radius: var(--r);
+  background: rgba(255, 255, 255, .02); padding: 16px 12px;
+}
+.lm-hero-empty b {
+  display: block; font-size: 12px; font-weight: 500;
+  color: var(--tx2); margin-bottom: 7px;
+}
+.lm-hero-empty p { margin: 0; font-size: 11px; line-height: 1.75; color: var(--tx4); }
+.lm-hero-empty em { font-style: normal; color: var(--tx2); }
+
+/* 选中条 */
+.lm-selbar {
+  border: 1px solid var(--line2); border-radius: var(--r);
+  background: rgba(255, 255, 255, .035); padding: 7px;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.lm-selname {
+  font-size: 12px; color: var(--tx); font-weight: 500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lm-editrow { display: flex; gap: 4px; align-items: center; }
+.lm-ops { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+.lm-op {
+  font-family: inherit; cursor: pointer; white-space: nowrap;
+  background: rgba(255, 255, 255, .05); color: var(--tx2);
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  font-size: 11px; padding: 5px 4px; transition: var(--t);
+}
+.lm-op:hover { color: var(--tx); border-color: var(--line2); }
+.lm-op.pri { color: var(--acc); border-color: var(--acc-line); background: var(--acc-soft); }
+.lm-op.danger { color: var(--danger); }
+.lm-op.danger:hover { border-color: rgba(255, 95, 86, .5); }
+.lm-sel {
+  font-family: inherit; cursor: pointer; width: 100%; min-width: 0;
+  background: rgba(255, 255, 255, .05); color: var(--tx2);
+  border: 1px solid var(--line); border-radius: var(--r-sm);
+  font-size: 11px; padding: 5px 4px;
+}
+/* ── 名称 + 分类一行直改 / 单一主操作按钮（2026-11-04 用户任务书） ── */
+.lm-namerow { display: flex; gap: 5px; align-items: center; margin-top: 8px; }
+.lm-namein {
+  flex: 1 1 auto; min-width: 0;
+  font-size: 12.5px; font-weight: 600; padding: 5px 7px;
+}
+.lm-catsel { flex: 0 0 40%; max-width: 44%; font-size: 11px; }
+.lm-hero-head { margin-top: 7px; margin-bottom: 0; }
+.lm-mainact {
+  display: flex; flex-direction: column; gap: 7px;
+  border: 1px solid var(--line2); border-radius: var(--r);
+  background: rgba(255, 255, 255, .035); padding: 8px;
+}
+.lm-bigact {
+  width: 100%; font-family: inherit; cursor: pointer; text-align: center;
+  font-size: 12px; font-weight: 500; padding: 9px 10px;
+  border-radius: var(--r-sm); transition: var(--t);
+  color: var(--acc); border: 1px solid var(--acc-line); background: var(--acc-soft);
+}
+.lm-bigact:hover { filter: brightness(1.18); }
+.lm-bigact.go { color: var(--danger); border-color: rgba(255, 95, 86, .5); background: rgba(255, 95, 86, .12); }
+.lm-asktxt { font-size: 10.5px; line-height: 1.7; color: var(--tx3); }
+.lm-askbtns { display: flex; gap: 5px; align-items: center; }
+.lm-askbtns .lm-bigact { flex: 1 1 auto; }
+.lm-mini {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  font-size: 10.5px; color: var(--tx4);
+}
+.lm-mini i { font-style: normal; opacity: .4; }
+.lm-mini-b {
+  font-family: inherit; cursor: pointer; background: none; border: 0; padding: 0;
+  font-size: 10.5px; color: var(--tx4); transition: var(--t);
+}
+.lm-mini-b:hover { color: var(--tx2); text-decoration: underline; }
+.lm-mini-b.danger { color: var(--danger); opacity: .85; }
+.lm-mini-x { opacity: .45; }
+
+.lm-note { font-size: 10.5px; color: var(--tx4); line-height: 1.5; }
+
+/* 分类管理 */
+.lm-catbox { border-top: 1px solid var(--line); padding-top: 5px; }
+.lm-fold {
+  font-family: inherit; cursor: pointer; width: 100%; text-align: left;
+  background: transparent; border: 0; color: var(--tx3);
+  font-size: 11px; padding: 3px 0;
+}
+.lm-fold:hover { color: var(--tx2); }
+.lm-catlist { display: flex; flex-direction: column; gap: 2px; margin-top: 3px; }
+.lm-catrow { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--tx2); padding: 1px 0; }
+.lm-catn { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lm-catc { font-size: 10px; color: var(--tx4); font-variant-numeric: tabular-nums; }
+/* 「＋ 新建卡」的输入行（2026-11-03）：不弹原生 prompt，直接在面板里填 */
+.lm-newrow { display: flex; gap: 4px; align-items: center; }
+/* ── 底部多行展开态 + 高频手型快捷栏 + 缺模型轻提示 ── */
+#app.lib-exp {
+  grid-template-rows: 52px minmax(0, 1fr) min(56vh, 456px);
+}
+#app.lib-exp .preset-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  grid-auto-rows: 130px;
+  gap: 8px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  align-content: start;
+}
+#app.lib-exp .preset-row .pcard {
+  flex: none;
+  width: 100%;
+  height: 100%;
+}
+.lib-exp-btn {
+  flex: 0 0 auto;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--line2);
+  background: rgba(255, 255, 255, .05);
+  color: var(--tx2);
+  font-size: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--t);
+}
+.lib-exp-btn:hover { color: var(--tx); border-color: var(--acc-line); background: var(--acc-soft); }
+.lib-exp-btn.on { color: #fff; background: var(--accd); border-color: transparent; }
+
+.qhand-bar {
+  display: none !important; /* 2026-12-20：手势管理已统一收归右侧「精细控制 → 手部」 */
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  flex: 1 1 auto;
+  min-width: 0;
+  scrollbar-width: none;
+}
+.qhand-bar::-webkit-scrollbar { display: none; }
+.qhand-sep { width: 1px; height: 14px; background: var(--line2); margin: 0 3px; flex: 0 0 auto; }
+.qhand-side, .qhand-btn {
+  flex: 0 0 auto;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, .045);
+  color: var(--tx2);
+  font-size: 10.5px;
+  line-height: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--t);
+}
+.qhand-side:hover, .qhand-btn:hover {
+  color: var(--tx);
+  border-color: var(--line2);
+  background: rgba(255, 255, 255, .1);
+}
+.qhand-side.on {
+  color: #fff;
+  background: rgba(91, 140, 255, .28);
+  border-color: var(--acc-line);
+  font-weight: 600;
+}
+.qhand-btn:active { background: var(--acc-soft); border-color: var(--acc); }
+.model-warn {
+  flex: 0 0 auto;
+  font-size: 10px;
+  color: #ffd08a;
+  background: rgba(120, 74, 20, .38);
+  border: 1px solid rgba(255, 190, 110, .35);
+  border-radius: 999px;
+  padding: 1px 7px;
+  white-space: nowrap;
+}
+.stage-foot .ftag.dim { display: none; }
+
+.lm-newrow .lm-in { flex: 1; min-width: 0; }

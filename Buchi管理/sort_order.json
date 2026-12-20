@@ -1,0 +1,18 @@
+{
+  "loras_folder": {
+    "Krea2_LoRA/视觉风格": 1,
+    "Krea2_LoRA/写实": 2,
+    "Krea2_LoRA/脸模": 3,
+    "Krea2_LoRA/奇幻科幻": 4,
+    "Krea2_LoRA/CC": 5,
+    "Krea2_LoRA/MJ": 6,
+    "Krea2_LoRA/动漫-2D": 7,
+    "Krea2_LoRA/动漫2.5-3D": 8
+  },
+  "loras_file": {
+    "Krea2_LoRA/视觉风格/krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors": 1,
+    "Krea2_LoRA/视觉风格/Krea_2_zidiusArt_Melancholy_v2【忧郁冷调】.safetensors": 2,
+    "Krea2_LoRA/视觉风格/krea2_瓷肌朦胧柔雾ethereal-porcelain-mist.safetensors": 3,
+    "Krea2_LoRA/视觉风格/Krea2-Beautiful_V2【美丽人像】.safetensors": 4
+  }
+}

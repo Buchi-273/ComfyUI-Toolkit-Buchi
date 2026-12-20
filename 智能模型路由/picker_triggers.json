@@ -1,0 +1,321 @@
+{
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\滑块\\Krea2-滑块-湿度wetness_krea2_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\滑块\\Realism 真实感.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\FLUX-2-klein\\F2K_9b-万物转动漫AnythingtoAnime .safetensors": [
+    "artwork in illustyle",
+    "保持画面元素不变"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\FLUX-2-klein\\F2K_9b-图像融合fusion2250.safetensors": [
+    "Blend the object into the image seamlessly"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\FLUX-2-klein\\F2K_9b-电影光Cinematic Chiaroscuro Lighting.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\FLUX-2-klein\\Flux_2-Turbo-LoRA_comfyui.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\FLUX-2-klein\\Klein 一致性增强.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\FLUX-2-klein\\Klein_9B-漫转真AnythingtoRealCharacters.safetensors": [
+    "realistic style of a young Asian girl"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\FLUX-2-klein\\一致性Flux2-Klein-9B-consistency-V2（大熊 场景）.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\FLUX-2-klein\\一致性f2k_9B_lcs_consist_20260415（小志 换脸）.safetensors": [
+    "transform the image to realistic photograph. add realistic details to the corrupted image. restore high frequence details from the corrupted image."
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\CC\\krea2-Cc-Ins风-人像.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\CC\\krea2-Cc-MJ-影视柔光.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\CC\\krea2-Cc-MJ-风格滤镜.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\CC\\krea2-Cc-丰盈-人像.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\CC\\krea2-Cc-天魔-身材.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\CC\\krea2-Cc风情万种-人像.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\CC\\krea2-Cc风情万种-风格.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea-2-Turbo_Soft_Glossy_Style_Mugi_v1.0_c1-st8000.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-KREA2turboNSW.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-MysticXXX_v2.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-NSW+.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-nud3.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-realism-V2.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-realism_engine_v3.1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-N\\Krea2-snofs_v1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-编辑\\Krea2-编辑identity_edit_v1_2.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-编辑\\krea2_anypaint_rank32.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-编辑\\krea2_general_edit_v2.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-编辑\\krea2_general_edit_v2_r128.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-编辑\\krea2_identity_edit_v2.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2-编辑\\krea2_identity_edit_v2_r128.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\Krea2_CyberStructure_Isometric_c1-st10000.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\skindetails_krea2_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\youhuabanben_c1-st10000.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\zy_Cinematic_Shot_K2.safetensors": [
+    "zy_cinematic"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-MISSILE228风格_c1-st5000.safetensors": [
+    "MISSILE228 style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-Nikki_Style_Anime_NSW.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-asia_cosplay_krea_2.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-gpt anime render.safetensors": [
+    "gpt anime render style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-动漫umina_krea2_v1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-动漫yukan-style.safetensors": [
+    "yukan style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-动漫角色融合Anime Character Fusion.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-奇幻现实FantasyRealism.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-更好的动漫BetterAnimeStyle_Krea2_v1.safetensors": [
+    "A high-quality anime screencap of..."
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-朋克现实CYPERPUNK_KREA_2.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-漫画书Comic Book V2T2.safetensors": [
+    "Bradhamel art style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-漫画白鲸记风格_NSW.safetensors": [
+    "moby_d1ck,"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-漫画风格ogipote-ep63.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\Krea2-绘画美学风格painterly render style.safetensors": [
+    "Painterly render style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫-2D\\krea2_紫调复古旧动漫retroanime.safetensors": [
+    "Purple retro anime style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫2.5-3D\\Krea2-25D动漫Semi_Real_Anime_V2_NSW.safetensors": [
+    "semireal"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫2.5-3D\\Krea2-2D动漫Anime_Flat_V10_nnegret.safetensors": [
+    "线条动漫"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫2.5-3D\\Krea2-2D动漫Anime_Flat_V20_nnegret.safetensors": [
+    "线条动漫"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫2.5-3D\\Krea2_PhantomGlow_3DCG.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\五官\\Krea2-单双眼皮monolid_krea2_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\五官\\eyebrow浓眉哥.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\五官\\hair_volume卷发.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\年龄\\age年龄.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\皮肤\\Krea2-滑块-肤色skintone_krea2_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\皮肤\\Skin Detail皮肤细节.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\皮肤\\Skin Tone肤色.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\细节\\Krea2-滑块-细节PornMaster_Detail_Slider_Krea2_V1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\细节\\detail细节.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\身材\\Krea2-BBW型thickness.safetensors": [
+    "thicc"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\身材\\Krea2-nice_body.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\身材\\Krea2-滑块-胸尺寸breast_size_krea2_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\身材\\Krea2-腰T比pawg_krea2.safetensors": [
+    "big ass and narrow waist",
+    "wide hips and narrow waist"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\身材\\breast胸膛.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\身材\\head_size头部尺寸.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\身材\\height身高.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\捏人\\身材\\klein_slider_bodyweight_50身体胖瘦.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\效果风格\\Krea2-炭笔素描.safetensors": [
+    "炭笔素描"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\效果风格\\krea2_style_reference.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\效果风格\\krea2_单色水墨画风darkbrush.safetensors": [
+    "monochrome ink wash style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\效果风格\\krea2_单色点刻版画dotmatrix.safetensors": [
+    "Monochrome stippling style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\效果风格\\krea2_复古塔罗牌插画vintagetarot.safetensors": [
+    "vintage tarot style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\效果风格\\krea2_抽象流体neondrip.safetensors": [
+    "Textured abstract style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\效果风格\\krea2_柔光动态模糊sunsetblur.safetensors": [
+    "ethereal motion blur style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\效果风格\\krea2_柔和水彩softwatercolor.safetensors": [
+    "Art Deco watercolor style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\效果风格\\krea2_童趣写意手绘速写kidsdrawing.safetensors": [
+    "naive expressive sketch style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\效果风格\\krea2_雨雾玻璃朦胧质感rainywindow.safetensors": [
+    "rainy window style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\滑块\\Amateur业余拍摄.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\滑块\\Krea2-滑块-锐化图像PornMaster_Sharpen_portrait_slider_Krea2_V1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\滑块\\Krea2-足美学Barphot_K2_V1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\滑块\\zoom变焦.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\滑块\\衣服MS_clothing_slider_KR2_v1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\脸模\\Kera-Face-Dy-16_c1-st8000.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\脸模\\Kera-Face-Dy-24_c1-st8000.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\脸模\\Krea2-glnz-test_c1-st8000.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\脸模\\Krea2Turbo-JT-V1_c1-st6000.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\脸模\\hina_krea2Turbo_lora_tqd_v4.0亚洲.safetensors": [
+    "asian woman"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\脸模\\krea2_Enhancer.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\脸模\\majicbeauty_krea2_c1-st6000.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\Krea-2-Turbo_Style_midjourney_GildedLuminous_Mugi_v1.0_c1-st6000.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\Krea_2_zidiusArt_Melancholy_v2.safetensors": [
+    "zidiusArt"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\krea2_bloomGirlsUltraRealism(BloomGirls超写实)-coolstrad-1.0.safetensors": [
+    "bl00m"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\krea2_lenovoUltraReal(联想UltraReal)-Narugoku-1.0.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\krea2_暗底空灵发光dark-ethereal-luminous.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\krea2_液态铬全息iridescent-chrome-holographic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\krea2_瓷肌朦胧柔雾ethereal-porcelain-mist.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\midjourney_8_2_k2_epoch_20.safetensors": [
+    "midjourney"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\小红书经典款.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\转真人\\Krea2_Anything2RealCharacters-V3.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Moss\\MOSS-Image-Base-8-steps.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Moss\\MOSS-Image-SFT-8-steps.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Moss\\Moss-RealismEnhancer-V1[Moss] 真实感增强器.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Moss\\Moss-漫转真real2anime.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Moss\\moss_image_edit_lora_rank_64_bf16.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\Qwen2.1 一致性无偏移_GH_V1.0.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\Qwen2.1_万物移除Remove_GH.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\Qwen2.1_扩图_GH_3750.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\Qwen2.1_换脸换头(2合1)_GH_v1.0.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\Qwen21-亚洲hina_QwenImage2.1_asianMix_Lora_v3.0-rank64.safetensors": [
+    "asian woman"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\Qwen21-图像扩展qwen-image-2.1-outpaint-v2.safetensors": [
+    "Outpaint the image: replace the solid gray areas with a seamless continuation of the scene, keeping the existing picture unchanged."
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\Qwen21-图像融合Fusion_2000.safetensors": [
+    "Blend the object into the image seamlessly"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\Qwen21-换头bfs_head_v1.1_qwen_2.1.safetensors": [
+    "head_swap: start with <image1> as the base image, keeping its lighting, environment, and background. remove the head from <image1> completely and replace it with the head from <image2>, strictly preserving the hair, eye color, nose structure from <image2>. copy the direction of the eye, head rotation, micro expressions from <image1>, high quality, sharp details, 4k"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\Qwen21-换身bfs_body_swap_v1.0_qwen_2.1.safetensors": [
+    "body_swap: start with <image1> as the base image, keeping its lighting, environment, and background. replace the body from <image1> with the body from <image2>, strictly preserving the clothing, body shape and proportions from <image2>. strictly replicate the exact pose, arm positions, leg positions, hand gestures, head rotation, eye direction and micro expressions from <image1>"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\Qwen21-水印移除watermark_remover_v2.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\Qwen21-漫转真Anime2Real _Alpha.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\qwen2.1角色卡-4.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\w配合原版模型使用\\Qwen-Image-2.1 NSW Image Edit.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\w配合原版模型使用\\Qwen21-NSW Qwen by TheseAlpacas V2.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\任意转漫画\\Qwen21-任转漫Nick_2anime_QwenImage2.1.safetensors": [
+    "2anime"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\任意转漫画\\Qwen21-任转真Anything2RealCharacters.safetensors": [
+    "photorealistic,transform the image to realistic photograph"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\任意转漫画\\Qwen21-任转真MoreReal.safetensors": [
+    "photorealistic"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\任意转漫画\\Qwen21-任转真SinoX_QW2.1_Anything2Real_v1.1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\任意转漫画\\Qwen21-任转真a2real_qwen_image21_lora_v1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\加速\\Qwen-Image-2.1-LR-8step-lora-r128.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\加速\\Qwen-Image-2.1-viggle-turbo-4step-lora-r64.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\加速\\Qwen-Image-2.1-viggle-turbo-v0.2-5step-lora-r256.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\加速\\p_q_image_2.1_6_steps_v0.2_comfyui_bf16.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\加速\\p_qwen_image_2.1_8step_v0.1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Qwen\\姿态控制\\VNCCS_QI2_PoseStudioV1.1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\Kook_Zimage_真实幻想_Turbo.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIB-电影光Chiaroscuro and Cinematic Lighting Style.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-Mystic-XXX-ZIT-V6.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-伦勃朗光线rembrandt_ZIT_tyler_x_harris.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-影棚摄影photolab_v2.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-手脚身体皮肤v1.1.safetensors": [
+    "ultra detailed",
+    "cinematic",
+    "detailed photorealistic cinematic style",
+    "detailed skin pore",
+    "realism style",
+    "incredibly lifelike",
+    "incredibly lifelike cinematic style",
+    "sharp",
+    "realistic style"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-滑块-上方视角from-above_max8_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-滑块-下方视角from-below_max8_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-滑块-电影感cinematic_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-滑块-肤色skintone_v2_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-滑块-衣服naked_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-电影光Cinematic Chiaroscuro Lighting.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-电影黑暗MschCine26_V1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-身材body-BBW.safetensors": [
+    "hourglass_bodyshape",
+    "thick_thighs, wide_hips, slim_waist"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\ZIT-高质量肖像ELLIE_TLOU_ZIT_000002000电子游戏.safetensors": [
+    "ellie_tlou"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块-事业线cleavage_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块-侧脸side_view_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块-哭泣红眼post_cry_2_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块-年龄age_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块-微笑smile_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块-杯尺寸breast_size_v2_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块-皮肤细节skindetails_mild_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块-眼睛eye_size_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块-纹身tattoo_normal_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块-肌肉muscle_tone_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块-脸红red_face_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块-青橙teal-orange_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Z-image\\人\\ZIT-滑块骨感soft_body_loraholic.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax-H3-image\\minimax-H3-image-高清放大_GH.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax-H3-image\\minimax_h3_pdmd_2nfe_comfyui.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax-H3-image\\moss_sft_4step_chk60000_rank_64_lora_comfyui.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\DaSiWa-MMH3-Motion-Combat-Reasoning_r128_r.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\H3_VBVR_Pro_attn_only_r.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\H3电影感V2.0.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\H3真实质感影帝表演lora.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\MMH3-MPOV第一视角.safetensors": [
+    "mpov, first-person perspective pov video"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\MinimaxH3_皮肤细节增强(毛孔皱纹)一十七12.5.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\Motion_Repair_V2（连续动作修复）.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\NSFW\\MysticXXX_MMH3-V4.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\h3-realism-people-t2v-i2v-r2v（去油）.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\h3_character_swap_v1.5（视频换人）.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\minimax_h3_flf2v_360orbit_lora_v1.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\加速\\minimax_h3_dmad_full_dareties_v4_step600_comfy_fro（金鱼推）.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\加速\\minimax_h3_fl2v_turbo_4step_v1.3_768p_comfyui_bf16（11.13）.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\加速\\minimax_h3_fl2v_turbo_8step_v1.2_768p_comfyui_bf16011.13.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\加速\\minimax_h3_turbo_4step_ema_ckpt850_pruned_comfyui.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\加速\\pika_h3_flex_turbo_4step_fl2va 11.13.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\加速\\pika_h3_flex_turbo_4step_ref2va 11.13.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\加速\\taomate_h3_3step_comfy.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\打斗\\H3_Fight_Flow_V1（打斗流畅度）.safetensors": [
+    "Unarmed combat interaction",
+    "Melee weapon interaction,",
+    "Gun-fu interaction"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\打斗\\JOKER141 Bunny_weapon_combatV1（武器战斗）.safetensors": [
+    "BUNNY"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\打斗\\JOKER141H3_Combat_V2（基础战斗）.safetensors": [
+    "prfight2",
+    "prfin1"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\打斗\\乔乔KungFu_MiniMaxH3_LoRA_step4500_fl2va_no-adaln.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\minimax_h3\\打斗\\乔乔wushu_action_h3_lora_v5_3000_fl2va_no-adaln.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\MJ\\Krea-2-Turbo_Style_midjourney_GildedLuminous_Mugi_v1.0_c1-st6000.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\MJ\\krea2-Cc-MJ-影视柔光.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\MJ\\krea2-Cc-MJ-风格滤镜.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\MJ\\midjourney_8_2_k2_epoch_20.safetensors": [
+    "midjourney"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\写实\\krea2_bloomGirlsUltraRealism(BloomGirls超写实)-coolstrad-1.0.safetensors": [
+    "bl00m"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫2.5-3D\\Japanese-semi-realistic-anime-Krea2-v1.safetensors": [
+    "Japanese semi-realistic anime"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\动漫2.5-3D\\Krea-2-Turbo_Soft_Glossy_Style_Mugi_v1.0_c1-st8000.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\机甲\\Ornate-Silver-Armor-dual-structure.safetensors": [
+    "Ornate Silver Armor",
+    "Full Plate",
+    "Precision Exoskeleton"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\滑块\\Defocus.safetensors": [],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\Iridescent-Glossy-Neo-Anime.safetensors": [
+    "Iridescent Glossy Neo-Anime"
+  ],
+  "F:\\ComfyUI-aki-v3\\ComfyUI\\models\\loras\\Krea2_LoRA\\视觉风格\\zy_Cinematic_Shot_K2（电影镜头）.safetensors": [
+    "zy_cinematic"
+  ]
+}

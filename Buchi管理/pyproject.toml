@@ -1,0 +1,5 @@
+[project]
+name = "ComfyUI-Toolkit-Buchi-Beautifier-Prototype"
+version = "0.1.0"
+description = "P1 隔离原型：智能功能识别、自动分区、节点尺寸调整、三种布局方案、预览/应用/撤销。不接入生产插件。"
+authors = [{ name = "Buchi" }]

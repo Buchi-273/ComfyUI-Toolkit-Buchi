@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "updated": "2026-11-07",
+  "_说明": "功能 → 模型自动匹配注册表。task_types 里的类型名 → 推荐模型。优先级：用户手动覆盖(skill_models) > Skill 自带 recommended_model > 本表 > 全局模型。新增/修改匹配 = 改本文件，不用改代码。vision=true 表示该模型具备视觉能力（能看图）。",
+
+  "matches": [
+    {
+      "task_type": "image_caption",
+      "model": "qwen3-vl:4b",
+      "vision": true,
+      "note": "图片反推提示词：Qwen3-VL 原生视觉模型，看图写字能力最强；4B 量化版兼顾速度与显存。需 Ollama 已 pull 该模型。"
+    },
+    {
+      "task_type": "prompt_optimization",
+      "model": "",
+      "vision": false,
+      "note": "纯文本优化：留空 = 跟随全局模型（一般是文本最强的 qwen3.5-4b）。"
+    },
+    {
+      "task_type": "moss_image_prompt",
+      "model": "",
+      "vision": false,
+      "note": "MOSS-Image 提示词是纯文本改写 / 长 caption 生成：留空跟随全局模型，不需要视觉模型（MOSS 本身也不接受参考图）。"
+    }
+  ],
+
+  "vision_model_hints": ["qwen3-vl", "qwen2.5-vl", "llava", "minicpm-v", "gemma3", "vl"]
+}

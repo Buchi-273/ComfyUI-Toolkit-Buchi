@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-batch-buchi"
+version = "1.0.0"
+description = "卡片式提示词流水线：图片批量加载 → 反推 → 文本批量处理（拆分/去重/双导出/批量生图），附文本批量加载。"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+
+# 本项目未设公开代码仓库，故不声明 Repository / project.urls 字段。
+
+[tool.comfy]
+PublisherId = "buchi"
+DisplayName = "不吃谢谢😊 batch-Buchi"
+Icon = ""
+models = []
