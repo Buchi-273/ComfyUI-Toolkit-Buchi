@@ -60,8 +60,16 @@
 | **插件管理** | 已装插件统一查看与管理 | 查看插件状态、缺失节点排查与统一管理 |
 
 <p align="center">
-  <img src="docs/images/01-buchi-manager.jpg" alt="Buchi管理台" width="840" />
+  <img src="docs/images/01-buchi-manager.jpg" alt="Buchi管理台 - 图片管理" width="840" />
 </p>
+
+| LoRA管理（库 / 重复与清理 / 对比 / C站来源） | 模型管理（库 / 重复与清理 / 节点数 / 备注） |
+| :---: | :---: |
+| <img src="docs/images/01b-lora-manager.jpg" alt="LoRA管理" width="420" /> | <img src="docs/images/01c-model-manager.jpg" alt="模型管理" width="420" /> |
+
+| 工作流管理（缺模型 / 缺节点自动标记 / 收藏） | 插件管理（插件库 / 节点收藏 / 热度 / 工作流引用） |
+| :---: | :---: |
+| <img src="docs/images/01d-workflow-manager.jpg" alt="工作流管理" width="420" /> | <img src="docs/images/01e-plugin-manager.jpg" alt="插件管理" width="420" /> |
 
 ---
 
@@ -205,5 +213,6 @@ git pull
 <div align="center">
   <sub>更多文档：<a href="插件使用说明书.md">插件使用说明书.md</a> · <a href="docs/素材库溯源.md">素材库溯源.md</a> · <a href="manifest.json">manifest.json</a></sub>
 </div>
+
 
 
