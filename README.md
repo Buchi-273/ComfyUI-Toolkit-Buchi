@@ -378,3 +378,11 @@ SAM 3D Body 权重，或数据根 models 目录缺 `yolox_l.onnx`。获取与安
 后端自动探测 `ComfyUI/models/image`，也可用环境变量 `BUCHI_GALLERY_DIR` 指定；
 旧位置用 `BUCHI_GALLERY_LEGACY_DIRS` 声明后会自动跟随。
 最简单的是点「图片例库 → 选择库目录」手动指定一次，设置会记住。
+
+---
+
+## 第三方素材库溯源与合规声明
+
+- 本仓库及对外发布包**不包含** `图片导演台` 使用的任何第三方参考图、姿态图、服装图、人像图或衍生发型图（已通过 `.gitignore` 排除）。
+- 完整原作者、上游仓库（**ギア / あぎ**、`anhao/ai-pose-gallery-zh`、`Deeyu/ai-costume-gallery-zh`、**孤海FOTO / goohai**）与下载指引请见：[docs/素材库溯源.md](docs/素材库溯源.md)。
+- 请勿将第三方图片打包进公开仓库或压缩包二次分发；商用或分发前请自行取得原作者授权。
