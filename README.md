@@ -33,7 +33,21 @@
 
 ## 三、界面与节点截图
 
-> *当前仓库尚未上传节点截图。将截图放入 `docs/images/` 后可在此处展示。*
+### 1. Buchi管理台（工作流 / 模型 / LoRA / 图片 / 插件统一管理）
+<p align="center"><img src="docs/images/01-buchi-manager.jpg" alt="Buchi管理台" width="820" /></p>
+
+### 2. 智能模型路由（智能路由 / 智能模型加载 / 智能Lora加载）
+| 智能路由节点 | 智能模型加载 | 智能Lora加载 |
+| :---: | :---: | :---: |
+| <img src="docs/images/04-smart-router.png" alt="智能路由节点" width="270" /> | <img src="docs/images/05-smart-model.png" alt="智能模型加载" width="270" /> | <img src="docs/images/03-smart-lora.png" alt="智能Lora加载" width="270" /> |
+
+### 3. 图文批量处理（图片批量加载 / 文本批量处理 / 文本）
+| 图片批量加载 | 文本批量处理 | 文本节点 |
+| :---: | :---: | :---: |
+| <img src="docs/images/02-image-batch.jpg" alt="图片批量加载" width="270" /> | <img src="docs/images/06-text-batch.jpg" alt="文本批量处理" width="270" /> | <img src="docs/images/07-text-node.jpg" alt="文本节点" width="270" /> |
+
+### 4. Skill总监（自动识别模型方言 & AI 提示词改写）
+<p align="center"><img src="docs/images/08-skill-director.png" alt="Skill总监" width="540" /></p>
 
 ---
 
@@ -85,6 +99,7 @@
 - [插件使用说明书.md](插件使用说明书.md) — 完整操作手册
 - `docs/` — 各模块单独说明文档
 - `manifest.json` — 机器可读插件清单与节点定义
+
 
 
 
