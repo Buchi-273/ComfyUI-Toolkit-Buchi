@@ -1,4 +1,4 @@
-# -*- coding: utf-8 -*-
+﻿# -*- coding: utf-8 -*-
 """
 ComfyUI-Toolkit-Buchi —— 自家插件工具箱（V3.1 加载器）
 =====================================================
@@ -642,9 +642,11 @@ def _boot():
         print("[%s] 以下插件未正常加载：%s"
               % (TOOLKIT_TAG, "、".join("%s(%s)" % (r["directory"], r["status"]) for r in bad)))
     print("[%s] 用户数据根：%s" % (TOOLKIT_TAG, data_root))
+    print("[%s] 作者：Buchi / 不吃谢谢 | 官方仓库：https://github.com/Buchi-273/ComfyUI-Toolkit-Buchi | 个人免费/非商业使用，禁止倒卖与未授权商用" % TOOLKIT_TAG)
     _write_status()
 
 
 _boot()
 
 __all__ = ["NODE_CLASS_MAPPINGS", "NODE_DISPLAY_NAME_MAPPINGS", "LOADED", "FAILED", "STATUS"]
+

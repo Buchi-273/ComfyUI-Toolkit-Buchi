@@ -1,4 +1,4 @@
-// views/about.js —— 关于
+﻿// views/about.js —— 关于
 
 import { el, div, btn, icon } from "../ui-kit.js";
 
@@ -25,6 +25,9 @@ export class AboutView {
       ["阶段", "P1 隔离原型"],
       ["运行环境", "8199 隔离端口，未接入正式插件"],
       ["安全保证", "仅调整节点位置/尺寸/Group 视觉属性，不改变节点结构、连接与参数"],
+      ["作者", "Buchi / 不吃谢谢"],
+      ["官方仓库", "https://github.com/Buchi-273/ComfyUI-Toolkit-Buchi"],
+      ["授权许可", "个人免费 / 非商业使用；禁止倒卖、收费打包及未授权商用（详见 LICENSE）"],
     ];
     const table = el("table", "buchi-bf-table");
     for (const [k, v] of info) {
@@ -44,3 +47,4 @@ export class AboutView {
     root.appendChild(noteCard);
   }
 }
+
