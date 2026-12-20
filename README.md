@@ -1,4 +1,8 @@
-﻿# ComfyUI-Toolkit-Buchi · 不吃谢谢 Buchi 插件工具箱（V4.0）
+﻿<p align="center">
+  <img src="docs/images/buchi-logo.png" alt="Buchi管理 V4" width="260" />
+</p>
+
+# ComfyUI-Toolkit-Buchi · 不吃谢谢 Buchi 插件工具箱（V4.0）
 
 **把 ComfyUI 最折腾的 5 件事打包到一起**：工作流/模型统一管理、智能换模与 LoRA 联动路由、图文批量跑图、姿态/服装/人像导演台、AI Skill 提示词总监。
 
@@ -81,4 +85,5 @@
 - [插件使用说明书.md](插件使用说明书.md) — 完整操作手册
 - `docs/` — 各模块单独说明文档
 - `manifest.json` — 机器可读插件清单与节点定义
+
 
