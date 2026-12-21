@@ -6,6 +6,8 @@
 
 **不吃谢谢 Buchi · 个人 ComfyUI 资源管理与出图效率工具箱（V4.0）**
 
+*All-in-one ComfyUI toolkit: LoRA / Model / Workflow / Image Manager, Smart Model Router, Batch Processor, Skill Director & Pose Gallery.*
+
 把 **资源管理 · 个人知识库 · 引用关系反查 · 智能模型路由 · 图文批量 · Skill总监 · 图片导演台** 打通成一套可联动的系统
 
 <p>
