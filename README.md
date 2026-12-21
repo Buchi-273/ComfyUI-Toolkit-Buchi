@@ -217,5 +217,5 @@ git pull
 ---
 
 <div align="center">
-  <sub>插件更新关注抖音：<b>66953312173</b> · <a href="docs/Buchi管理_V2.0_完整项目书_20261215.md">完整项目书</a> · <a href="插件使用说明书.md">插件使用说明书</a> · <a href="docs/素材库溯源.md">素材库溯源</a></sub>
+  <sub>插件更新关注抖音：<b>66953312173</b> · <a href="插件使用说明书.md">插件使用说明书</a> · <a href="docs/素材库溯源.md">素材库溯源</a></sub>
 </div>

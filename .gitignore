@@ -40,3 +40,7 @@ skill总监/logs/executions.json
 *.pt
 *.pth
 *.onnx
+
+# 内部项目书与打包维护规则（不公开上传）
+docs/*项目书*.md
+PACKAGING_RULES.md
